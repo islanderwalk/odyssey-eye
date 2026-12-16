@@ -175,7 +175,7 @@ animation:scan 2.2s ease-in-out infinite}
 
 <section class="card" aria-label="AI 深度搜尋">
   <button class="btn primary" id="deepsearch" disabled style="font-size:20px;padding:20px;background:var(--accent);color:#171106">👁️ AI 深度搜尋（雲端）</button>
-  <button class="btn primary" id="cloudsearch" disabled style="margin-top:12px;background:linear-gradient(90deg,#6ea8fe,#f5c451);color:#10131a">☁️ 雲端深度搜尋（免安裝）</button>
+  <button class="btn primary" id="cloudsearch" disabled style="margin-top:12px;background:linear-gradient(90deg,#6ea8fe,#f5c451);color:#10131a">👁️ AI 深度搜尋</button>
   <div class="hint" style="text-align:center">免 GitHub、免安裝；雲端查公開平台，登入型平台不代登入</div>
     <pre id="console" style="display:none"></pre>
     <div class="guard">按下後雲端即時爬取公開來源，逐筆顯示進度與證據。只查公開或你有權存取的內容；
@@ -236,10 +236,9 @@ function render(){
   const s=state(),e=validate(s);
   $("err").textContent=e;
   
-  $("deepsearch").disabled=$("cloudsearch").disabled=!!e;}
+  $("cloudsearch").disabled=!!e;}
 document.addEventListener("input",render);render();
 
-$("deepsearch").onclick=()=>$("cloudsearch").click();
 
 $("cloudsearch").onclick=async()=>{
   const s=state(),box=$("console");
