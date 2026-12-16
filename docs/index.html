@@ -130,13 +130,17 @@ a{color:var(--accent2)}
   <div class="err" id="err" role="alert"></div>
 </section>
 
-<section class="card" aria-label="產生的研究指令">
-  <label style="margin-top:0">研究指令預覽</label>
-  <pre id="out">填完上面的表單，這裡會即時產生研究指令。</pre>
-  <button class="btn primary" id="copy" disabled>複製研究指令</button>
-  <button class="btn secondary" id="download" disabled>下載 run.json（給 CLI 用）</button>
-  <div class="guard">使用限制（固定寫入指令，不可修改）：只查公開或你有權存取的內容；
-  不繞過登入牆、私人社團或存取控制；不在此表單輸入密碼、卡號或護照號碼；
+<section class="card" aria-label="AI 深度搜尋">
+  <button class="btn primary" id="deepsearch" disabled style="font-size:20px;padding:20px;background:var(--accent);color:#171106">👁️ AI 深度搜尋</button>
+  <div class="hint" id="bridgestatus" style="text-align:center;margin-top:10px">正在偵測你的本機 agent bridge…</div>
+  <pre id="console" style="display:none"></pre>
+  <div class="row" style="margin-top:12px">
+    <button class="btn secondary" id="copy" disabled style="flex:1">複製指令</button>
+    <button class="btn secondary" id="download" disabled style="flex:1">下載 run.json</button>
+  </div>
+  <div class="guard">按下後連接你本機的 Odyssey Eye bridge，逐平台顯示路由與進度，
+  run 寫入你自己的 agent queue 執行。只查公開或你有權存取的內容；
+  不繞過登入牆、私人社團或存取控制；不在此輸入密碼、卡號或護照號碼；
   證據分級 A–E，查不到要明說。完整流程見
   <a href="https://github.com/islanderwalk/odyssey-eye">GitHub repo</a>。</div>
 </section>
@@ -199,7 +203,7 @@ function render(){
   const s=state(),e=validate(s);
   $("err").textContent=e;
   $("copy").disabled=$("download").disabled=$("openchatgpt").disabled=$("openclaude").disabled=!!e;
-  $("out").textContent=e?"填完上面的表單，這裡會即時產生研究指令。":instruction(s);}
+  $("deepsearch").disabled=!!e;}
 document.addEventListener("input",render);render();
 
 $("copy").onclick=async()=>{
@@ -220,6 +224,42 @@ $("copymcp").onclick=async()=>{
   $("copymcp").textContent="已複製 ✓";setTimeout(()=>$("copymcp").textContent="複製一鍵安裝指令",2000);};
 $("openchatgpt").onclick=()=>window.open("https://chatgpt.com/?q="+encodeURIComponent(instruction(state())),"_blank");
 $("openclaude").onclick=()=>window.open("https://claude.ai/new?q="+encodeURIComponent(instruction(state())),"_blank");
+
+const BRIDGE="http://127.0.0.1:8765";
+async function checkBridge(){
+  try{const r=await fetch(BRIDGE+"/health",{signal:AbortSignal.timeout(1500)});
+    $("bridgestatus").innerHTML=r.ok?'<span class="ok">● 已連接你的本機 agent bridge</span>':"bridge 回應異常";
+    return r.ok;
+  }catch{ $("bridgestatus").innerHTML="○ 未連接本機 bridge — 先安裝：<code>curl -fsSL https://raw.githubusercontent.com/islanderwalk/odyssey-eye/master/install.sh | bash</code>，再執行 <code>python3 -m core.bridge</code>";
+    return false;}}
+checkBridge();
+$("deepsearch").onclick=async()=>{
+  const s=state(),box=$("console");
+  box.style.display="block";box.textContent="";
+  const log=m=>{box.textContent+=m+"\n";box.scrollTop=box.scrollHeight;};
+  log("👁️ AI 深度搜尋啟動");
+  log(`目的地：${s.dest}｜問題：${s.q}`);
+  log(`平台：${s.platforms.join("、")}`);
+  if(!await checkBridge()){
+    log("⚠️ 找不到本機 bridge，無法真的開始爬取（不假裝執行）。");
+    log("安裝後執行 python3 -m core.bridge，再按一次。");
+    log("或用下方按鈕在 ChatGPT／Claude 開啟本次研究。");
+    return;}
+  log("連接 bridge 中…");
+  const resp=await fetch(BRIDGE+"/run",{method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({destination:s.dest,question:s.q,range:s.range,
+      traveler:s.traveler,depth:s.depth,
+      platforms:s.routing.map(r=>r.platform)})});
+  const reader=resp.body.getReader(),dec=new TextDecoder();let buf="";
+  for(;;){const{done,value}=await reader.read();if(done)break;
+    buf+=dec.decode(value,{stream:true});
+    const parts=buf.split("\n\n");buf=parts.pop();
+    for(const part of parts){
+      if(part.startsWith("data: ")){
+        const ev=JSON.parse(part.slice(6));
+        log((ev.stage==="done"?"✅ ":"🔎 ")+ev.message);}}}
+};
 </script>
 </body>
 </html>

@@ -57,5 +57,7 @@ if [ "$wired" = "0" ]; then
   echo "未偵測到 Claude Code / Codex / Cursor。手動設定見 $DEST/docs/AGENT_INTEGRATION.md"
 fi
 echo ""
-echo "完成。重開你的 agent，然後跟它說："
+echo "完成。啟動本機 bridge（讓前端按鈕能真的開始搜尋）："
+echo "  cd $DEST && python3 -m core.bridge"
+echo "或重開你的 agent，然後跟它說："
 echo "  爬蟲查：台灣發行的 Visa 卡能否在阿富汗 ATM 提款？"
