@@ -368,13 +368,19 @@ $("reloadBtn").onclick=()=>location.reload(true);
 
 $("iosAppBtn").onclick=()=>{
   $("installHint").innerHTML=
-   "免電腦真 App 安裝（iOS 27+）：<br>"+
-   "1. App Store 裝 a-Shell mini + WireGuard<br>"+
-   "2. 設定→隱私與安全性→開發者模式 開啟重開機<br>"+
-   "3. 開 <a href='https://sideinstaller.net/' target='_blank'>sideinstaller.net</a> 照步驟貼一行指令<br>"+
-   "4. SideStore 裝好後，安裝 ODYSSEY EYE IPA<br>"+
-   "只用官方 sideinstaller.net，勿用 sideinstaller.com（惡意假站）";
-  window.open("https://sideinstaller.net/","_blank");
+   "<b>照順序點，每步一鍵：</b><br>"+
+   "1. <a href='https://apps.apple.com/app/a-shell-mini/id1543537943' target='_blank'>裝 a-Shell mini</a> + "+
+   "<a href='https://apps.apple.com/app/wireguard/id1441195209' target='_blank'>裝 WireGuard</a><br>"+
+   "2. 設定→隱私與安全性→開發者模式 開啟重開機（系統規定，無法代按）<br>"+
+   "3. <button type='button' id='copyCmd'>📋 複製安裝指令</button> 貼到 a-Shell mini 執行<br>"+
+   "4. 開 SideInstaller 登入 Apple ID → Install SideStore<br>"+
+   "5. SideStore 安裝 ODYSSEY EYE IPA<br>"+
+   "只用官方 sideinstaller.net";
+  $("copyCmd").onclick=()=>{
+    navigator.clipboard.writeText(
+      "curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh");
+    $("copyCmd").textContent="✅ 已複製，去 a-Shell mini 貼上";
+  };
 };
 </script>
 </body>
