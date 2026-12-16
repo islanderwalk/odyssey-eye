@@ -11,6 +11,8 @@ PLATFORMS = {
                     "auth": "user session", "notes": "裸連結缺 xsec_token 會回安全限制；從站內搜尋/主頁點入。見 xiaohongshu_note_extraction skill。"},
     "backpackers_tw": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/chinese_platforms.md",
                        "auth": "none", "notes": "背包客棧：台灣旅客第一手串，查更新日期與回覆串。"},
+    "backpackers": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/chinese_platforms.md",
+                    "auth": "none", "notes": "背包客棧 alias。"},
     "mafengwo": {"group": "chinese", "strategies": ["B", "C"], "adapter": "adapters/chinese_platforms.md", "auth": "none"},
     "zhihu": {"group": "chinese", "strategies": ["B", "C"], "adapter": "adapters/chinese_platforms.md", "auth": "optional"},
     "tieba": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/chinese_platforms.md", "auth": "none"},
