@@ -83,6 +83,10 @@ animation:scan 2.2s ease-in-out infinite}
 @keyframes login{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ODYSSEY EYE">
+<link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
 <main>
@@ -186,6 +190,12 @@ animation:scan 2.2s ease-in-out infinite}
 
 
 <footer>ODYSSEY EYE · AI Travel Intelligence</footer>
+<section class="card" id="installApp">
+  <h2>👀 安裝 ODYSSEY EYE</h2>
+  <p class="hint">一鍵加到手機主畫面，免電腦、免 App Store。</p>
+  <div class="row"><button id="installBtn" type="button" style="font-size:18px;padding:16px 28px">👀 一鍵安裝</button></div>
+  <div class="hint" id="installHint"></div>
+</section>
 <section class="card" id="loginCenter">
   <h2>🔐 登入中心（App 版）</h2>
   <p class="hint">小紅書／Facebook／Threads／Instagram 在 App 內親自登入，
@@ -335,6 +345,18 @@ document.querySelectorAll("[data-login]").forEach(b=>b.onclick=()=>{
   }
 });
 paintLogin();
+
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;});
+$("installBtn").onclick=async()=>{
+  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;return;}
+  const ua=navigator.userAgent;
+  if(/iPhone|iPad/.test(ua)){
+    $("installHint").textContent="iPhone：點 Safari 下方分享按鈕 →「加入主畫面」→ 新增，桌面就會出現 ODYSSEY EYE。";
+  }else{
+    $("installHint").textContent="點瀏覽器選單 →「安裝應用程式／加入主畫面」。";
+  }
+};
 </script>
 </body>
 </html>
