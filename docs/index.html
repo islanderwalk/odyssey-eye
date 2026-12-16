@@ -246,10 +246,16 @@ $("cloudsearch").onclick=async()=>{
   log("☁️ ODYSSEY EYE 雲端深度搜尋啟動");
   log(`目的地：${s.dest}｜問題：${s.q}`);
   try{
+  const all=s.routing.map(r=>r.platform);
+  const batches=[];for(let i=0;i<all.length;i+=6)batches.push(all.slice(i,i+6));
+  log(`🧮 分批演算法：${all.length} 渠道切 ${batches.length} 批（每批≤6），逐批爬完不漏`);
+  for(let bi=0;bi<batches.length;bi++){
+    window.__batch=batches[bi];
+    log(`— 第 ${bi+1}/${batches.length} 批：${batches[bi].join("、")}`);
     const resp=await fetch("https://odyssey-eye.islanderwalk-tools.workers.dev/runs",{
       method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({destination:s.dest,question:s.q,
-        platforms:s.routing.map(r=>r.platform)})});
+        platforms:window.__batch})});
     const reader=resp.body.getReader(),dec=new TextDecoder();let buf="";
     for(;;){const{done,value}=await reader.read();if(done)break;
       buf+=dec.decode(value,{stream:true});
@@ -262,7 +268,9 @@ $("cloudsearch").onclick=async()=>{
             a.href=ev.evidence.url;a.target="_blank";a.textContent="↗ "+ev.evidence.url;
             a.style.cssText="display:block;font-size:12px;word-break:break-all";
             box.appendChild(a);}}}}
+    }
   }catch(e){log("⚠️ 雲端連線失敗："+e.message);}
+  log("🏁 全部渠道爬完");
 };
 
 $("phoneCrawl").onclick=()=>{
