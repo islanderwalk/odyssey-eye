@@ -11,7 +11,10 @@ const SITE_QUERIES = {
   lonely_planet: "site:lonelyplanet.com", caravanistan: "site:caravanistan.com",
   wikivoyage: "site:wikivoyage.org", mafengwo: "site:mafengwo.cn",
   zhihu: "site:zhihu.com", bilibili: "site:bilibili.com",
-  google_maps: "site:google.com/maps", official: "",
+  google_maps: "site:google.com/maps", tieba: "site:tieba.baidu.com",
+  wechat: "site:mp.weixin.qq.com", x: "site:x.com",
+  telegram: "site:t.me", horizons: "site:horizonsunlimited.com",
+  flyertalk: "site:flyertalk.com", blogs: "", official: "",
   web_official_forums: "",
 };
 const OFFICIAL = [".gov", ".gov.", "embassy", "consulate", "immigration"];
@@ -80,6 +83,36 @@ async function browserCrawl(env, platform, q) {
     const page = await browser.newPage();
     await page.goto(BROWSER_URLS[platform](q),
                     {waitUntil: "networkidle2", timeout: 25000});
+    if (platform === "reddit" || platform === "zhihu") {
+      const api = platform === "reddit"
+        ? "/search.json?limit=10&q=" + encodeURIComponent(q)
+        : "/api/v4/search_v3?t=general&q=" + encodeURIComponent(q);
+      const posts = await page.evaluate(async url => {
+        const r = await fetch(url);
+        if (!r.ok) return [];
+        const j = await r.json();
+        if (j.data?.children)
+          return j.data.children.map(c => ({title: c.data.title,
+            url: "https://www.reddit.com" + c.data.permalink}));
+        return (j.data || []).filter(x => x.object).map(x => ({
+          title: (x.object.title || x.object.excerpt || "").replace(/<[^>]+>/g, ""),
+          url: x.object.url || ""})).filter(x => x.url);
+      }, api);
+      if (posts.length) return posts.slice(0, 4).map(x => ({...x, api: true}));
+    }
+    if (platform === "dcard") {
+      // Q technique: replay the platform API from inside the page context.
+      const posts = await page.evaluate(async query => {
+        const r = await fetch("/service/api/v2/search/posts?limit=10&query=" +
+                              encodeURIComponent(query));
+        if (!r.ok) return [];
+        const j = await r.json();
+        return (j || []).map(post => ({
+          title: post.title,
+          url: `https://www.dcard.tw/f/${post.forumAlias}/p/${post.id}`}));
+      }, q);
+      if (posts.length) return posts.slice(0, 4).map(x => ({...x, api: true}));
+    }
     await new Promise(r => setTimeout(r, 3000));
     const links = await page.evaluate(() =>
       [...document.querySelectorAll("a[href]")]
@@ -87,7 +120,12 @@ async function browserCrawl(env, platform, q) {
         .filter(x => x.title.length >= 6));
     const PATTERNS = {dcard: /\/f\/[^/]+\/p\/\d+/,
       backpackers: /showthread/, reddit: /\/comments\//,
-      bilibili: /\/video\//};
+      bilibili: /\/video\//,
+      mafengwo: /mafengwo\.cn\/(i|poi)\//, zhihu: /zhihu\.com\/(question|p)\//,
+      tieba: /tieba\.baidu\.com\/p\//, wechat: /mp\.weixin\.qq\.com\/s/,
+      flyertalk: /flyertalk\.com\/forum\/.+\.html/,
+      tripadvisor: /tripadvisor\.com\/(Restaurant|Attraction|Hotel)_Review/,
+      google_maps: /google\.com\/maps\/place\//};
     const seen = new Set(), out = [];
     for (const l of links) {
       if (PATTERNS[platform] && !PATTERNS[platform].test(l.url)) continue;
@@ -159,18 +197,99 @@ const ADAPTERS = {
       title: c.data.title, url: "https://www.reddit.com" + c.data.permalink}));
   },
   async backpackers(q) {
-    const html = await fetchText(
-      "https://www.backpackers.com.tw/forum/search.php?query=" +
-      encodeURIComponent(q));
+    // Zero-cost public channel: the forum RSS feed is not bot-walled.
+    const xml = await fetchText(
+      "https://www.backpackers.com.tw/forum/external.php?type=RSS2");
+    const kw = [...q.split(" ").filter(w => w.length >= 2),
+      ...[...q.replace(/\s/g, "")].slice(0, -1)
+        .map((c, i, a) => c + a[i + 1])];
     const out = [];
-    for (const m of html.matchAll(/href="(showthread\.php\?[^"]+)"[^>]*>([^<]{4,})<\/a>/g)) {
-      out.push({title: m[2].trim(),
-                url: "https://www.backpackers.com.tw/forum/" + m[1]});
+    for (const m of xml.matchAll(/<item>.*?<title>(.*?)<\/title>.*?<link>(.*?)<\/link>/gs)) {
+      const title = m[1].replace(/&amp;/g, "&").trim();
+      if (kw.some(w => title.includes(w)))
+        out.push({title, url: m[2].trim(), api: true});
       if (out.length >= 4) break;
     }
+    if (!out.length) throw new Error("RSS 無相關新文");
     return out;
   },
 };
+
+
+// Generic real-crawl adapters for remaining public platforms:
+// direct fetch of the platform search page, link extraction by pattern.
+const SEARCH_URLS = {
+  mafengwo: q => "https://www.mafengwo.cn/search/q.php?q=" + encodeURIComponent(q),
+  zhihu: q => "https://www.zhihu.com/search?type=content&q=" + encodeURIComponent(q),
+  tieba: q => "https://tieba.baidu.com/mo/q/search?word=" + encodeURIComponent(q),
+  wechat: q => "https://weixin.sogou.com/weixin?type=2&query=" + encodeURIComponent(q),
+  x: q => "https://x.com/search?q=" + encodeURIComponent(q),
+  telegram: q => "https://t.me/s/" + encodeURIComponent(q.replace(/\s/g, "")),
+  lonely_planet: q => "https://www.lonelyplanet.com/search?q=" + encodeURIComponent(q),
+  caravanistan: q => "https://caravanistan.com/?feed=rss2&s=" + encodeURIComponent(q),
+  flyertalk: q => "https://www.flyertalk.com/forum/search.php?query=" + encodeURIComponent(q),
+  horizons: q => "https://www.horizonsunlimited.com/search/node/" + encodeURIComponent(q),
+  tripadvisor: q => "https://www.tripadvisor.com/Search?q=" + encodeURIComponent(q),
+  google_maps: q => "https://www.google.com/maps/search/" + encodeURIComponent(q),
+};
+const URL_PATTERNS = {
+  mafengwo: /mafengwo\.cn\/(i|poi)\//, zhihu: /zhihu\.com\/(question|p)\//,
+  tieba: /tieba\.baidu\.com\/p\//, wechat: /mp\.weixin\.qq\.com\/s/,
+  lonely_planet: /lonelyplanet\.com\/(articles|destinations)\//,
+  caravanistan: /caravanistan\.com\/(?!wp-|category|tag)[a-z0-9-]+\//,
+  flyertalk: /flyertalk\.com\/forum\/.+\.html/,
+  horizons: /horizonsunlimited\.com\/(hubb|travellers|destinations)\//,
+  tripadvisor: /tripadvisor\.com\/(Restaurant|Attraction|Hotel)_Review/,
+  google_maps: /google\.com\/maps\/place\//, x: /x\.com\/\w+\/status\//,
+  telegram: /t\.me\/[a-z0-9_]+\/\d+/i,
+};
+function genericAdapter(platform) {
+  return async q => {
+    const html = await fetchText(SEARCH_URLS[platform](q));
+    const out = [], seen = new Set();
+    for (const m of html.matchAll(/<item>.*?<title>(.*?)<\/title>.*?<link>(.*?)<\/link>/gs)) {
+      out.push({title: m[1].replace(/&amp;/g, "&").trim(), url: m[2].trim(), api: true});
+      if (out.length >= 4) return out;
+    }
+    for (const m of html.matchAll(/href="(https?:\/\/[^"]+)"[^>]*>([^<]{6,80})<\/a>/g)) {
+      const title = m[2].trim();
+      if (URL_PATTERNS[platform] && !URL_PATTERNS[platform].test(m[1])) continue;
+      if (seen.has(m[1]) || /login|sign|註冊|登入/i.test(title)) continue;
+      seen.add(m[1]); out.push({title, url: m[1]});
+      if (out.length >= 4) break;
+    }
+    if (!out.length) throw new Error("頁面無文章連結");
+    return out;
+  };
+}
+ADAPTERS.tieba = async q => {
+  const kw = q.split(" ")[0];
+  const j = JSON.parse(await fetchText(
+    "https://tieba.baidu.com/mg/f/getFrsData?rn=10&kw=" + encodeURIComponent(kw)));
+  const posts = j.data?.thread_list || [];
+  const out = posts.slice(0, 4).map(post => ({
+    title: post.title, api: true,
+    url: "https://tieba.baidu.com/p/" + post.tid}));
+  if (!out.length) throw new Error("貼吧 API 無帖");
+  return out;
+};
+ADAPTERS.lonely_planet = async q => {
+  const html = await fetchText(SEARCH_URLS.lonely_planet(q));
+  const out = [], seen = new Set();
+  for (const m of html.matchAll(/href="(\/(?:articles|destinations)\/[^"]+)"[^>]*>([^<]{6,80})</g)) {
+    const url = "https://www.lonelyplanet.com" + m[1];
+    if (seen.has(url)) continue; seen.add(url);
+    out.push({title: m[2].trim(), url});
+    if (out.length >= 4) break;
+  }
+  if (!out.length) throw new Error("LP 頁面無文章連結");
+  return out;
+};
+for (const p of Object.keys(SEARCH_URLS))
+  if (!ADAPTERS[p]) ADAPTERS[p] = genericAdapter(p);
+// Browser fallback URLs for every public platform
+for (const [p, fn] of Object.entries(SEARCH_URLS))
+  if (!BROWSER_URLS[p]) BROWSER_URLS[p] = fn;
 
 async function enrich(item) {
   // Open the original: extract publish date + text snippet. Failure is
@@ -245,13 +364,13 @@ export default {
               try {
                 let hits;
                 if (adapter) {
-                  try { hits = await adapter(shortQuery(question)); }
+                  try { hits = await adapter(platform === 'tieba' ? dest : shortQuery(question)); }
                   catch (err) {
                     send({stage: "browser", platform,
                           message: `${platform} 直連被擋（${err.message}），開雲端瀏覽器真爬…`});
                     try {
                       hits = (await browserCrawl(env, platform, shortQuery(question)))
-                        .filter(h => shortQuery(question).split(" ")
+                        .filter(h => h.api || shortQuery(question).split(" ")
                           .some(w => w.length >= 2 && h.title.includes(w)));
                       send({stage: "browser", platform,
                             message: `${platform} 雲端瀏覽器抓回 ${hits.length} 筆文章連結`});
@@ -265,10 +384,13 @@ export default {
                     }
                   }
                 } else hits = await search(q, 4);
+                const siteMatch = q.match(/site:([a-z0-9.-]+)/i);
+                if (siteMatch)
+                  hits = hits.filter(h => h.url.includes(siteMatch[1]));
                 coverage[platform] = (coverage[platform] || 0);
                 const kw = shortQuery(question).split(" ").filter(w => w.length >= 2);
                 for (const item of hits) {
-                  if (kw.length && !kw.some(w => item.title.includes(w))) continue;
+                  if (!item.api && kw.length && !kw.some(w => item.title.includes(w))) continue;
                   const key = normTitle(item.title);
                   if (seenUrl.has(item.url) || seenTitle.has(key)) continue;
                   seenUrl.add(item.url); seenTitle.add(key);
