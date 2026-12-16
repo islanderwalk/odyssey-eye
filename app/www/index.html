@@ -382,6 +382,16 @@ $("iosAppBtn").onclick=()=>{
     $("copyCmd").textContent="✅ 已複製，去 a-Shell mini 貼上";
   };
 };
+
+// Auto-update: if deployed version changed, reload once.
+(async()=>{
+  try{
+    const v=(await (await fetch("version.txt?ts="+Date.now())).text()).trim();
+    const cur=localStorage.getItem("oe-version");
+    if(cur&&cur!==v){localStorage.setItem("oe-version",v);location.reload(true);}
+    else localStorage.setItem("oe-version",v);
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
