@@ -65,9 +65,28 @@ async function bing(query, limit = 5) {
   }
   return out;
 }
+async function brave(query, limit = 5) {
+  const resp = await fetch(
+    "https://search.brave.com/search?q=" + encodeURIComponent(query),
+    {headers: {"User-Agent": "Mozilla/5.0"}});
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const html = await resp.text();
+  const out = [], seen = new Set();
+  for (const m of html.matchAll(/href="(https?:\/\/[^"]+)"[^>]*>(?:<[^>]+>)*([^<]{6,90})/g)) {
+    if (seen.has(m[1]) || /brave\.com/.test(m[1])) continue;
+    seen.add(m[1]);
+    out.push({url: m[1], title: m[2].trim()});
+    if (out.length >= limit) break;
+  }
+  return out;
+}
 async function search(query, limit = 4) {
-  const hits = await ddg(query, limit).catch(() => []);
-  return hits.length ? hits : bing(query, limit);
+  // Index rotation: DDG -> Brave -> Bing, first with hits wins.
+  for (const fn of query.includes('site:') ? [brave, ddg, bing] : [ddg, brave, bing]) {
+    const hits = await fn(query, limit).catch(() => []);
+    if (hits.length) return hits;
+  }
+  return [];
 }
 
 const BROWSER_URLS = {
