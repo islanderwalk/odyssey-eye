@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Odyssey Eye 旅行天眼 — Travel Intelligence 查詢產生器</title>
+<title>ODYSSEY EYE — AI Travel Intelligence Deep Search</title>
 <meta name="description" content="跨平台旅遊情報查證：填表產生研究指令，找第一手正反案例。">
 <style>
 :root{--bg:#0b0e14;--card:#151a24;--card2:#1b2230;--text:#eef2f8;--muted:#9aa7ba;
@@ -44,14 +44,57 @@ font-size:17px;font-weight:750;cursor:pointer;margin-top:12px}
 padding-top:12px;margin-top:16px}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px}
 a{color:var(--accent2)}
+
+/* --- ODYSSEY EYE animated hero --- */
+.hero{position:relative;padding:34px 0 8px;overflow:hidden}
+.eye-wrap{position:relative;width:132px;height:132px;margin:0 auto}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(245,196,81,.55);
+animation:ringpulse 2.6s ease-out infinite}
+.ring:nth-child(2){animation-delay:.85s}.ring:nth-child(3){animation-delay:1.7s}
+@keyframes ringpulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.eye-ball{position:absolute;inset:26px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#fff8e1,#f5c451 45%,#8a5a12 100%);
+box-shadow:0 0 44px rgba(245,196,81,.55);animation:floaty 3.2s ease-in-out infinite}
+.iris{position:absolute;inset:24px;border-radius:50%;
+background:radial-gradient(circle at 50% 50%,#0b0e14 0 34%,#27436e 36% 62%,#6ea8fe 100%);
+animation:look 5s ease-in-out infinite}
+.iris::after{content:"";position:absolute;top:16%;left:20%;width:22%;height:22%;
+border-radius:50%;background:rgba(255,255,255,.9)}
+@keyframes look{0%,100%{transform:translate(0,0)}25%{transform:translate(7px,-3px)}
+55%{transform:translate(-7px,3px)}80%{transform:translate(0,5px)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.brand{font-size:44px;font-weight:900;letter-spacing:.14em;margin:14px 0 2px;
+background:linear-gradient(90deg,#f5c451,#fff3d6,#6ea8fe,#f5c451);
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.tagline{color:var(--muted);letter-spacing:.28em;font-size:12px;text-transform:uppercase}
+.scanline{height:2px;margin:18px auto 0;max-width:420px;
+background:linear-gradient(90deg,transparent,var(--accent),transparent);
+animation:scan 2.2s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:scaleX(.25);opacity:.35}50%{transform:scaleX(1);opacity:1}}
+#deepsearch{box-shadow:0 0 0 0 rgba(245,196,81,.55);animation:btnpulse 2s infinite}
+@keyframes btnpulse{70%{box-shadow:0 0 0 16px rgba(245,196,81,0)}100%{box-shadow:0 0 0 0 rgba(245,196,81,0)}}
+#deepsearch:hover:not(:disabled){transform:translateY(-1px) scale(1.01)}
+.chip{transition:all .18s ease}.chip:hover{transform:translateY(-1px);border-color:var(--accent)}
+.card{animation:rise .6s ease both}.card:nth-of-type(2){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.logline{animation:login .35s ease both;white-space:pre-wrap}
+@keyframes login{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <main>
-<header>
-  <div class="eye" aria-hidden="true">👁️</div>
-  <h1>Odyssey Eye 旅行天眼</h1>
-  <div class="sub">Travel Intelligence 查詢產生器 — 填表，產生可直接交給 AI agent 的研究指令</div>
+<header class="hero">
+  <div class="eye-wrap" aria-hidden="true">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+    <div class="eye-ball"><div class="iris"></div></div>
+  </div>
+  <h1 class="brand">ODYSSEY EYE</h1>
+  <div class="tagline">AI Travel Intelligence · Deep Search</div>
+  <div class="sub" style="margin-top:8px">旅行天眼 — 填表，按下深度搜尋，agent 自動跨平台查證</div>
+  <div class="scanline"></div>
 </header>
 
 <section class="card" aria-label="查詢表單">
@@ -235,8 +278,8 @@ async function checkBridge(){
 checkBridge();
 $("deepsearch").onclick=async()=>{
   const s=state(),box=$("console");
-  box.style.display="block";box.textContent="";
-  const log=m=>{box.textContent+=m+"\n";box.scrollTop=box.scrollHeight;};
+  box.style.display="block";box.innerHTML="";
+  const log=m=>{const d=document.createElement("div");d.className="logline";d.textContent=m;box.appendChild(d);box.scrollTop=box.scrollHeight;};
   log("👁️ AI 深度搜尋啟動");
   log(`目的地：${s.dest}｜問題：${s.q}`);
   log(`平台：${s.platforms.join("、")}`);
