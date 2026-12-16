@@ -510,6 +510,8 @@ export default {
                       (e.publish_date ? `｜日期 ${e.publish_date}` : "｜日期未標示")});
             }
             const opened = evidence.filter(e => e.fetch_status === "opened").length;
+            for (const lp of skipped) coverage[lp] = "跳過(登入型)";
+            if (requested.includes("official") && !("official" in coverage)) coverage.official = coverage.web_official_forums || 0;
             send({stage: "coverage", coverage,
                   message: "覆蓋：" + Object.entries(coverage)
                     .map(([p, n]) => `${p} ${n}`).join("、")});
