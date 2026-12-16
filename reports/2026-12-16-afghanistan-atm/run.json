@@ -1,0 +1,23 @@
+{
+  "research_run_id": "2026-12-16-afghanistan-atm",
+  "research_query": "台灣發行的 Visa 或 Mastercard 信用卡能否在阿富汗 ATM 提款？",
+  "target_country": "Afghanistan",
+  "target_cities": [
+    "Kabul",
+    "Kunduz",
+    "Mazar-i-Sharif",
+    "Herat"
+  ],
+  "traveler_profile": "台灣護照持有人、自由行旅客",
+  "date_range": "最近12個月，優先最近90天",
+  "languages": [
+    "zh",
+    "en",
+    "ru"
+  ],
+  "research_depth": "Deep",
+  "output_language": "zh-TW",
+  "status": "scaffolded_not_executed",
+  "database": "Google Drive: Travel-Intelligence-Agent-DB/01_runs/<research_run_id>/",
+  "topic": "atm"
+}

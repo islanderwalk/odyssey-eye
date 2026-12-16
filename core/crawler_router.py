@@ -1,0 +1,66 @@
+# Platform registry + strategy routing (spec sections 03 and 05).
+# Strategy A official/authorized API, B public web, C browser automation,
+# D authenticated research with the user's own authorized session.
+# Hard rule: CAPTCHA, account verification, private groups the user has not
+# joined, or any access control -> stop that path, record it, use other sources.
+from __future__ import annotations
+
+PLATFORMS = {
+    # Chinese platforms
+    "xiaohongshu": {"group": "chinese", "strategies": ["D", "C"], "adapter": "adapters/rednote.md",
+                    "auth": "user session", "notes": "裸連結缺 xsec_token 會回安全限制；從站內搜尋/主頁點入。見 xiaohongshu_note_extraction skill。"},
+    "backpackers_tw": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/chinese_platforms.md",
+                       "auth": "none", "notes": "背包客棧：台灣旅客第一手串，查更新日期與回覆串。"},
+    "mafengwo": {"group": "chinese", "strategies": ["B", "C"], "adapter": "adapters/chinese_platforms.md", "auth": "none"},
+    "zhihu": {"group": "chinese", "strategies": ["B", "C"], "adapter": "adapters/chinese_platforms.md", "auth": "optional"},
+    "tieba": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/chinese_platforms.md", "auth": "none"},
+    "wechat_public": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/chinese_platforms.md", "auth": "none"},
+    "bilibili": {"group": "chinese", "strategies": ["B", "C"], "adapter": "adapters/chinese_platforms.md",
+                 "auth": "none", "notes": "影片字幕與留言分開擷取；標題黨不等於實測。"},
+    # International social
+    "facebook": {"group": "social", "strategies": ["D", "C"], "adapter": "adapters/facebook.md",
+                 "auth": "user session", "notes": "只查公開貼文與使用者已加入的社團；未加入的私人社團不繞過。留言級證據通常 C/D 級。"},
+    "threads": {"group": "social", "strategies": ["D", "C", "B"], "adapter": "adapters/threads.md", "auth": "user session"},
+    "reddit": {"group": "social", "strategies": ["A", "B"], "adapter": "adapters/reddit.md", "auth": "none/api"},
+    "instagram": {"group": "social", "strategies": ["D", "C"], "adapter": "adapters/threads.md", "auth": "user session"},
+    "youtube": {"group": "social", "strategies": ["A", "B"], "adapter": "adapters/reddit.md",
+                "auth": "none", "notes": "字幕 + 留言 + 影片發布日 vs 旅行日分開。"},
+    "x_twitter": {"group": "social", "strategies": ["B", "C"], "adapter": "adapters/threads.md", "auth": "optional"},
+    "telegram_public": {"group": "social", "strategies": ["B"], "adapter": "adapters/threads.md", "auth": "none"},
+    # Travel forums
+    "lonely_planet": {"group": "forums", "strategies": ["B"], "adapter": "adapters/travel_forums.md",
+                      "auth": "none", "notes": "Thorn Tree 已關閉刪檔（2021）；只剩文章與歷史殘留，查不到要明說。"},
+    "caravanistan": {"group": "forums", "strategies": ["B"], "adapter": "adapters/travel_forums.md", "auth": "none"},
+    "tripadvisor": {"group": "forums", "strategies": ["B"], "adapter": "adapters/travel_forums.md", "auth": "none"},
+    "horizons_unlimited": {"group": "forums", "strategies": ["B"], "adapter": "adapters/travel_forums.md", "auth": "none"},
+    "wikivoyage": {"group": "forums", "strategies": ["A", "B"], "adapter": "adapters/travel_forums.md", "auth": "none"},
+    "flyertalk": {"group": "forums", "strategies": ["B"], "adapter": "adapters/travel_forums.md", "auth": "none"},
+    "independent_blogs": {"group": "forums", "strategies": ["B"], "adapter": "adapters/travel_forums.md", "auth": "none"},
+    # Official / professional
+    "official": {"group": "official", "strategies": ["B", "A"], "adapter": "adapters/official_sources.md",
+                 "auth": "none", "notes": "政府/使館/移民局/銀行/支付網路/航空公司。官方說法 = C 級，不證明現場可行。"},
+}
+
+DEFAULT_PLATFORMS = list(PLATFORMS.keys())
+
+
+def route(platforms=None):
+    names = platforms or DEFAULT_PLATFORMS
+    plan = []
+    for name in names:
+        info = PLATFORMS.get(name)
+        if not info:
+            plan.append({"platform": name, "status": "unknown_platform",
+                         "action": "agent must add adapter + registry entry before claiming coverage"})
+            continue
+        plan.append({"platform": name, "group": info["group"],
+                     "strategy_order": info["strategies"], "adapter": info["adapter"],
+                     "auth": info["auth"], "notes": info.get("notes", ""),
+                     "status": "planned"})
+    return plan
+
+
+def coverage_skeleton(platforms=None):
+    return [{"platform": p["platform"], "status": "planned", "attempted": 0,
+             "retrieved": 0, "relevant": 0, "blocked_reason": None,
+             "queries_run": []} for p in route(platforms)]

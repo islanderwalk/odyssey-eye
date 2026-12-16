@@ -1,0 +1,200 @@
+[
+  {
+    "platform": "xiaohongshu",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "backpackers_tw",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "mafengwo",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "zhihu",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "tieba",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "wechat_public",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "bilibili",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "facebook",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "threads",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "reddit",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "instagram",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "youtube",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "x_twitter",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "telegram_public",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "lonely_planet",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "caravanistan",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "tripadvisor",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "horizons_unlimited",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "wikivoyage",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "flyertalk",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "independent_blogs",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "official",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": null,
+    "queries_run": []
+  }
+]

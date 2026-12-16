@@ -1,0 +1,560 @@
+[
+  {
+    "query": "台灣發行的 Visa 或 Mastercard 信用卡能否在阿富汗 ATM 提款？",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan 取現",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul 取現",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz 取現",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif 取現",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat 取現",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan ATM實測",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul ATM實測",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz ATM實測",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif ATM實測",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat ATM實測",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan 信用卡提款",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul 信用卡提款",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz 信用卡提款",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif 信用卡提款",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat 信用卡提款",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan Visa取款失敗",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul Visa取款失敗",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz Visa取款失敗",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif Visa取款失敗",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat Visa取款失敗",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan 萬事達卡取現",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul 萬事達卡取現",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz 萬事達卡取現",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif 萬事達卡取現",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat 萬事達卡取現",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan 銀行卡",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul 銀行卡",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz 銀行卡",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif 銀行卡",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat 銀行卡",
+    "language": "zh",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan 取現 成功",
+    "language": "zh",
+    "intent": "success",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan 取現 實測可以",
+    "language": "zh",
+    "intent": "success",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan 取現 親測",
+    "language": "zh",
+    "intent": "success",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan 取現 失敗",
+    "language": "zh",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan 取現 被拒",
+    "language": "zh",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan 取現 不行",
+    "language": "zh",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan 取現 不能",
+    "language": "zh",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan 取現 踩雷",
+    "language": "zh",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan foreign card ATM withdrawal",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul foreign card ATM withdrawal",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz foreign card ATM withdrawal",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif foreign card ATM withdrawal",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat foreign card ATM withdrawal",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan Visa cash advance",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul Visa cash advance",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz Visa cash advance",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif Visa cash advance",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat Visa cash advance",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan Mastercard withdrawal",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul Mastercard withdrawal",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz Mastercard withdrawal",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif Mastercard withdrawal",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat Mastercard withdrawal",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan ATM foreign card",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul ATM foreign card",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz ATM foreign card",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif ATM foreign card",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat ATM foreign card",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan card declined",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul card declined",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz card declined",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif card declined",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat card declined",
+    "language": "en",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan foreign card ATM withdrawal successfully",
+    "language": "en",
+    "intent": "success",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan foreign card ATM withdrawal it worked",
+    "language": "en",
+    "intent": "success",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan foreign card ATM withdrawal confirmed",
+    "language": "en",
+    "intent": "success",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan foreign card ATM withdrawal failed",
+    "language": "en",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan foreign card ATM withdrawal declined",
+    "language": "en",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan foreign card ATM withdrawal denied",
+    "language": "en",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan foreign card ATM withdrawal does not work",
+    "language": "en",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan foreign card ATM withdrawal not allowed",
+    "language": "en",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan банкомат иностранная карта",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul банкомат иностранная карта",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz банкомат иностранная карта",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif банкомат иностранная карта",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat банкомат иностранная карта",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan снятие наличных Visa",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul снятие наличных Visa",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz снятие наличных Visa",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif снятие наличных Visa",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat снятие наличных Visa",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan Mastercard банкомат",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kabul Mastercard банкомат",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Kunduz Mastercard банкомат",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Mazar-i-Sharif Mastercard банкомат",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Herat Mastercard банкомат",
+    "language": "ru",
+    "intent": "base",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan банкомат иностранная карта получилось",
+    "language": "ru",
+    "intent": "success",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan банкомат иностранная карта работает",
+    "language": "ru",
+    "intent": "success",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan банкомат иностранная карта не работает",
+    "language": "ru",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan банкомат иностранная карта отказ",
+    "language": "ru",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "Afghanistan банкомат иностранная карта нельзя",
+    "language": "ru",
+    "intent": "failure",
+    "round": 1
+  },
+  {
+    "query": "[LOCAL:Dari] agent must translate topic keywords, institution names and place spellings before searching",
+    "language": "Dari",
+    "intent": "local_slot",
+    "round": 1
+  }
+]

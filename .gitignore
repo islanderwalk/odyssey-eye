@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+*.cookie
+*session*
+*token*
+reports/*/evidence_lane_*.jsonl
+.DS_Store

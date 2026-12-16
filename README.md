@@ -1,0 +1,55 @@
+# Odyssey Eye — Travel Intelligence Agent
+
+旅行天眼：Odyssey（漫長旅程）＋ Eye（全視查證）。
+
+跨平台、多語言、第一手證據查證的旅遊情報研究系統。
+不是整理攻略，而是回答實際旅遊問題：簽證、陸路過境、ATM 提款、交通、
+機場轉機、旅行許可、SIM 卡——附正反案例、證據分級與原始連結。
+
+## 架構
+- **GitHub（本 repo）**：流程、程式、adapters、schemas、prompts、測試。
+- **Google Drive `Travel-Intelligence-Agent-DB/`**：database。
+  每 run 一資料夾，evidence.jsonl 一行一筆，global index 可重建。
+  佈局與寫入規則見 `persistence/drive_layout.md`。
+- **執行者**：Muse（客製化 skill 自動觸發）或其他 agent（讀 `SKILL.md` +
+  `prompts/master_prompt.md`）。三路平行：中文平台／Meta 社群／論壇＋官方。
+
+## 目錄
+```
+SKILL.md                  agent 入口與硬規則
+prompts/master_prompt.md  可直接交給 agent 的完整 spec
+adapters/                 每平台存取策略與已知限制
+core/                     query_planner / crawler_router / evidence / metrics
+                          self_improvement / cli（stdlib only）
+schemas/                  evidence JSON schema
+templates/                12 節最終報告模板
+persistence/              Drive database 佈局
+examples/                 範例參數（未執行）
+tests/                    unit tests
+reports/                  本機 run scaffold（權威副本在 Drive）
+```
+
+## 使用
+開新研究（產生 run scaffold、展開查詢、平台路由、報告模板）：
+```sh
+python3 -m core.cli new --query "台灣發行的 Visa 信用卡能否在阿富汗 ATM 提款？" \
+  --country Afghanistan --cities Kabul,Kunduz,Mazar-i-Sharif,Herat \
+  --local-language Dari
+```
+驗證證據與算指標：
+```sh
+python3 -m core.cli validate reports/<run>/evidence.jsonl
+python3 -m core.cli metrics reports/<run>/evidence.jsonl --coverage reports/<run>/coverage.json
+python3 -m unittest discover -s tests
+```
+
+一句話觸發（給 Muse）：「爬蟲查 <問題>」或
+「執行 Travel Intelligence Agent：國家 X，問題 Y，時間 Z，旅客條件 W」。
+
+## 硬規則
+- 成功與失敗案例都要找；官方規定與現場實測分開；發文日與事件日分開。
+- 證據分級 A–E；同一篇轉載只算一份；矛盾保留雙方；缺欄位填 null。
+- CAPTCHA、未加入的私人社團、存取限制、429：停該路並記錄，不繞過。
+- 憑證、cookie、session token 永不進 repo、Drive 或報告。
+- 關鍵平台無法存取時，不宣稱完成該平台研究。
+- 設計原則：不只越來越會爬，而是越來越懂得辨別哪些資料值得相信。
