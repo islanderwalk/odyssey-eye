@@ -29,6 +29,13 @@ tests/                    unit tests
 reports/                  本機 run scaffold（權威副本在 Drive）
 ```
 
+## 前端查詢產生器
+**[islanderwalk.github.io/odyssey-eye](https://islanderwalk.github.io/odyssey-eye/)**
+填目的地、問題、時間範圍、旅客條件與平台，產生受模板限制的研究指令
+（複製貼給 AI agent，或下載 run.json 給 CLI）。欄位與選項受限，
+使用限制固定寫入指令不可修改。GitHub Issue 也走受限表單
+（.github/ISSUE_TEMPLATE/research-request.yml，blank issue 已關閉）。
+
 ## 使用
 開新研究（產生 run scaffold、展開查詢、平台路由、報告模板）：
 ```sh

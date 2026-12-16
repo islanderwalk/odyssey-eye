@@ -12,3 +12,4 @@
   telemetry（自適應節流）、verify 閘門、Meta GraphQL 與 PTT adapters、
   整合地圖、客製化文件與 config 範例。個人資料與原始資料集未進 repo。
 - 加 MIT 授權。
+- 前端查詢產生器 docs/index.html（GitHub Pages）＋受限 Issue Form。

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odyssey Eye 旅行天眼 — Travel Intelligence 查詢產生器</title>
+<meta name="description" content="跨平台旅遊情報查證：填表產生研究指令，找第一手正反案例。">
+<style>
+:root{--bg:#0b0e14;--card:#151a24;--card2:#1b2230;--text:#eef2f8;--muted:#9aa7ba;
+--accent:#f5c451;--accent2:#6ea8fe;--border:#2a3446;--ok:#4ade80;--err:#f87171}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 50% -100px,#1d2a44,var(--bg));
+color:var(--text);font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+header{text-align:center;margin:18px 0 26px}
+.eye{font-size:44px;line-height:1}
+h1{margin:8px 0 4px;font-size:30px;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;
+padding:22px;margin:16px 0;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+label{display:block;font-weight:650;margin:18px 0 8px}
+label:first-child{margin-top:0}
+.hint{color:var(--muted);font-size:13px;font-weight:400}
+input[type=text],textarea,select{width:100%;background:var(--card2);color:var(--text);
+border:1px solid var(--border);border-radius:14px;padding:13px 15px;font-size:16px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);border-color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--border);background:var(--card2);border-radius:999px;
+padding:9px 15px;cursor:pointer;font-size:15px;user-select:none}
+.chip input{display:none}
+.chip:has(input:checked){background:var(--accent);color:#171106;border-color:var(--accent);font-weight:700}
+.presets button{background:none;border:1px solid var(--border);color:var(--accent2);
+border-radius:999px;padding:7px 13px;cursor:pointer;font-size:14px}
+pre{background:#0d1119;border:1px solid var(--border);border-radius:16px;
+padding:18px;white-space:pre-wrap;word-break:break-word;font-size:15px;min-height:150px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px;
+font-size:17px;font-weight:750;cursor:pointer;margin-top:12px}
+.primary{background:#f4f6fb;color:#111}
+.secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--err);font-size:14px;min-height:20px;margin-top:8px}
+.ok{color:var(--ok)}
+.guard{color:var(--muted);font-size:13px;border-top:1px dashed var(--border);
+padding-top:12px;margin-top:16px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px}
+a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eye" aria-hidden="true">👁️</div>
+  <h1>Odyssey Eye 旅行天眼</h1>
+  <div class="sub">Travel Intelligence 查詢產生器 — 填表，產生可直接交給 AI agent 的研究指令</div>
+</header>
+
+<section class="card" aria-label="查詢表單">
+  <div class="row presets" aria-label="範例">
+    <button type="button" data-preset="atm">範例：ATM 提款</button>
+    <button type="button" data-preset="border">範例：陸路過境</button>
+    <button type="button" data-preset="transit">範例：機場轉機</button>
+    <button type="button" data-preset="visa">範例：簽證資格</button>
+  </div>
+
+  <label for="dest">目的地 <span class="hint">（國家，可加城市，必填）</span></label>
+  <input id="dest" type="text" maxlength="60" placeholder="例：阿富汗（Kabul、Kunduz）" autocomplete="off">
+
+  <label for="q">旅遊研究問題 <span class="hint">（10–200 字，問一件能查證的事）</span></label>
+  <textarea id="q" maxlength="200" placeholder="例：台灣發行的 Visa 或 Mastercard 信用卡能否在 ATM 提款？"></textarea>
+
+  <label>研究時間範圍</label>
+  <div class="row" id="range">
+    <label class="chip"><input type="radio" name="range" value="最近 30 天">最近 30 天</label>
+    <label class="chip"><input type="radio" name="range" value="最近 90 天">最近 90 天</label>
+    <label class="chip"><input type="radio" name="range" value="最近一年，優先 90 天" checked>最近一年，優先 90 天</label>
+    <label class="chip"><input type="radio" name="range" value="不限時間，優先最新資料">不限時間</label>
+  </div>
+
+  <label for="traveler">旅客條件</label>
+  <select id="traveler">
+    <option>台灣護照、自由行</option>
+    <option>台灣護照、台灣發行銀行卡、自由行</option>
+    <option>香港護照、自由行</option>
+    <option>中國護照、自由行</option>
+    <option>其他（在問題裡註明護照與條件）</option>
+  </select>
+
+  <label>搜尋平台 <span class="hint">（至少選一個）</span></label>
+  <div class="row" id="platforms">
+    <label class="chip"><input type="checkbox" value="小紅書" checked>小紅書</label>
+    <label class="chip"><input type="checkbox" value="Facebook 社團" checked>Facebook</label>
+    <label class="chip"><input type="checkbox" value="Threads" checked>Threads</label>
+    <label class="chip"><input type="checkbox" value="Reddit" checked>Reddit</label>
+    <label class="chip"><input type="checkbox" value="Lonely Planet" checked>Lonely Planet</label>
+    <label class="chip"><input type="checkbox" value="Caravanistan" checked>Caravanistan</label>
+    <label class="chip"><input type="checkbox" value="背包客棧" checked>背包客棧</label>
+    <label class="chip"><input type="checkbox" value="PTT">PTT</label>
+    <label class="chip"><input type="checkbox" value="官方來源" checked>官方來源</label>
+  </div>
+
+  <label for="depth">研究深度</label>
+  <select id="depth">
+    <option value="Deep">Deep（完整管線：正反案例＋分級＋覆蓋率）</option>
+    <option value="Quick">Quick（快速查證：關鍵平台＋結論）</option>
+  </select>
+
+  <div class="err" id="err" role="alert"></div>
+</section>
+
+<section class="card" aria-label="產生的研究指令">
+  <label style="margin-top:0">研究指令預覽</label>
+  <pre id="out">填完上面的表單，這裡會即時產生研究指令。</pre>
+  <button class="btn primary" id="copy" disabled>複製研究指令</button>
+  <button class="btn secondary" id="download" disabled>下載 run.json（給 CLI 用）</button>
+  <div class="guard">使用限制（固定寫入指令，不可修改）：只查公開或你有權存取的內容；
+  不繞過登入牆、私人社團或存取控制；不在此表單輸入密碼、卡號或護照號碼；
+  證據分級 A–E，查不到要明說。完整流程見
+  <a href="https://github.com/islanderwalk/odyssey-eye">GitHub repo</a>。</div>
+</section>
+
+<footer>Odyssey Eye — 不只越來越會爬，而是越來越懂得辨別哪些資料值得相信。<br>
+MIT License · 每位旅人用自己的帳號與自己的 Drive database</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const PRESETS={
+ atm:{dest:"阿富汗（Kabul、Kunduz、Mazar-i-Sharif、Herat）",
+      q:"台灣發行的 Visa 或 Mastercard 信用卡能否在 ATM 提款？"},
+ border:{dest:"塔吉克斯坦 → 阿富汗（Panji Poyon–Sher Khan Bandar）",
+      q:"台灣護照能否陸路入境？落地簽證實際怎麼辦？"},
+ transit:{dest:"印度德里 DEL Terminal 3",
+      q:"分開出票、無後續登機證，能否空側轉機不入境？"},
+ visa:{dest:"阿富汗",
+      q:"台灣護照申請簽證需要邀請函與強制導遊嗎？"}};
+document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.preset];$("dest").value=p.dest;$("q").value=p.q;render();});
+
+function state(){
+  return{dest:$("dest").value.trim(),q:$("q").value.trim(),
+    range:document.querySelector("input[name=range]:checked").value,
+    traveler:$("traveler").value,depth:$("depth").value,
+    platforms:[...document.querySelectorAll("#platforms input:checked")].map(i=>i.value)};}
+function validate(s){
+  if(!s.dest)return"請填目的地。";
+  if(s.q.length<10)return"問題至少 10 個字，問一件能查證的事。";
+  if(!s.platforms.length)return"至少選一個搜尋平台。";
+  if(/(密碼|password|卡號|護照號碼)/i.test(s.q))return"不要在問題裡放密碼、卡號或護照號碼。";
+  return"";}
+function instruction(s){
+  return `執行 Odyssey Eye（Travel Intelligence Agent）v1.1
+國家／目的地：${s.dest}
+問題：${s.q}
+時間：${s.range}
+旅客條件：${s.traveler}
+研究深度：${s.depth}
+搜尋${s.platforms.join("、")}。使用授權登入或公開 API，重用 GitHub repo islanderwalk/odyssey-eye 的爬蟲能力（SKILL.md、adapters、core），提取第一手正反案例，證據分級 A–E、去重、交叉驗證，附原始連結、平台覆蓋率與爬蟲優化報告。官方規定與現場實測分開，發文日與事件日分開，缺欄位標 null，查不到明說查不到，不繞過存取控制。結果存入我自己的 Drive database（Travel-Intelligence-Agent-DB）。`;}
+function render(){
+  const s=state(),e=validate(s);
+  $("err").textContent=e;
+  $("copy").disabled=$("download").disabled=!!e;
+  $("out").textContent=e?"填完上面的表單，這裡會即時產生研究指令。":instruction(s);}
+document.addEventListener("input",render);render();
+
+$("copy").onclick=async()=>{
+  await navigator.clipboard.writeText(instruction(state()));
+  $("copy").textContent="已複製 ✓ 貼給你的 AI agent 執行";
+  setTimeout(()=>$("copy").textContent="複製研究指令",2500);};
+$("download").onclick=()=>{
+  const s=state();
+  const run={research_query:s.q,target_country:s.dest,date_range:s.range,
+    traveler_profile:s.traveler,research_depth:s.depth,platforms:s.platforms,
+    output_language:"zh-TW",status:"scaffolded_not_executed",
+    database:"Google Drive: Travel-Intelligence-Agent-DB/"};
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(run,null,2)],{type:"application/json"}));
+  a.download="run.json";a.click();URL.revokeObjectURL(a.href);};
+</script>
+</body>
+</html>

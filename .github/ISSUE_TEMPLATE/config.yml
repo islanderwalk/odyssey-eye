@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Odyssey Eye 查詢產生器
+    url: https://islanderwalk.github.io/odyssey-eye/
+    about: 先填表產生研究指令，再貼給你的 AI agent 執行

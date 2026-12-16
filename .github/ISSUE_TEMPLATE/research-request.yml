@@ -1,0 +1,72 @@
+name: 旅遊研究請求
+description: 用 Odyssey Eye 管線查證一個旅遊問題（格式受限，請勿改欄位）
+title: "[研究] "
+labels: ["research-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先用查詢產生器填表：https://islanderwalk.github.io/odyssey-eye/
+        不要在此輸入密碼、卡號或護照號碼。只查公開或你有權存取的內容。
+  - type: input
+    id: destination
+    attributes:
+      label: 目的地
+      placeholder: 例：阿富汗（Kabul、Kunduz）
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 旅遊研究問題
+      description: 一件能查證的事，10–200 字
+    validations:
+      required: true
+  - type: dropdown
+    id: range
+    attributes:
+      label: 研究時間範圍
+      options:
+        - 最近 30 天
+        - 最近 90 天
+        - 最近一年，優先 90 天
+        - 不限時間，優先最新資料
+    validations:
+      required: true
+  - type: dropdown
+    id: traveler
+    attributes:
+      label: 旅客條件
+      options:
+        - 台灣護照、自由行
+        - 台灣護照、台灣發行銀行卡、自由行
+        - 香港護照、自由行
+        - 中國護照、自由行
+        - 其他（在問題裡註明）
+    validations:
+      required: true
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: 搜尋平台
+      options:
+        - label: 小紅書
+        - label: Facebook 社團
+        - label: Threads
+        - label: Reddit
+        - label: Lonely Planet
+        - label: Caravanistan
+        - label: 背包客棧
+        - label: PTT
+        - label: 官方來源
+    validations:
+      required: true
+  - type: checkboxes
+    id: guardrails
+    attributes:
+      label: 使用限制確認
+      options:
+        - label: 我確認不要求繞過登入牆、私人社團或存取控制
+          required: true
+        - label: 我確認未輸入密碼、卡號或護照號碼
+          required: true
