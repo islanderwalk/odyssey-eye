@@ -29,3 +29,15 @@
 
 ## 裝好之後
 開 App → 登入中心點平台登入 → cookie 驗證亮綠燈 → 搜尋自動爬登入型平台
+
+## 方法零：免電腦（iOS 27+，SideInstaller）
+2026 年新技術：手機自己配對自己、自己簽名，完全不用電腦。
+1. App Store 裝 a-Shell mini + WireGuard（免費）
+2. WireGuard 匯入 Loopback.conf（sideinstaller.net 下載）
+3. 設定 → 隱私與安全性 → 開發者模式 開啟並重開機
+4. 開 WireGuard Loopback，a-Shell mini 貼上執行：
+   curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh
+5. 開 SideInstaller，登入免費 Apple ID，點 Install SideStore + LiveContainer
+6. SideStore 內安裝 ODYSSEY EYE IPA，之後手機自動續簽
+注意：只用官方 sideinstaller.net / github.com/FrizzleM/SideInstaller，
+假站 sideinstaller.com 是惡意站。iOS 26 以下仍需電腦做 pairing file。
