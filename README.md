@@ -30,7 +30,11 @@ reports/                  本機 run scaffold（權威副本在 Drive）
 ```
 
 ## 串接你自己的 Agent
-MCP server 是主串接面：`claude mcp add odyssey-eye -- python3 /path/to/odyssey-eye/mcp_server.py`
+MCP server 是主串接面，一鍵安裝：
+```sh
+curl -fsSL https://raw.githubusercontent.com/islanderwalk/odyssey-eye/master/install.sh | bash
+```
+自動下載、偵測 Claude Code／Codex／Cursor 並寫好設定、測試工具箱。示範見 `docs/DEMO.md`。
 之後 agent 自動呼叫工具（create_run、expand_queries、route_platforms、
 validate_evidence、compute_metrics、verify_run）。Codex／Cursor 設定與
 架構說明見 `docs/AGENT_INTEGRATION.md`。

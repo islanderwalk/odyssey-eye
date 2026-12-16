@@ -147,9 +147,8 @@ a{color:var(--accent2)}
   <p class="hint" style="font-size:14px">不要複製貼上。把 Odyssey Eye 加進你的 agent 一次，
   之後它自動呼叫 MCP 工具開 run、路由平台、驗證證據。你的帳號 session 與
   Drive database 都留在你自己手上。</p>
-  <pre id="mcpconfig">git clone https://github.com/islanderwalk/odyssey-eye.git
-claude mcp add odyssey-eye -- python3 /path/to/odyssey-eye/mcp_server.py</pre>
-  <button class="btn secondary" id="copymcp">複製 MCP 安裝指令（Claude Code）</button>
+  <pre id="mcpconfig">curl -fsSL https://raw.githubusercontent.com/islanderwalk/odyssey-eye/master/install.sh | bash</pre>
+  <button class="btn secondary" id="copymcp">複製一鍵安裝指令</button>
   <button class="btn secondary" id="openchatgpt" disabled>在 ChatGPT 開啟本次研究</button>
   <button class="btn secondary" id="openclaude" disabled>在 Claude 開啟本次研究</button>
   <div class="guard">Codex／Cursor 設定與完整架構見
@@ -218,7 +217,7 @@ $("download").onclick=()=>{
   a.download="run.json";a.click();URL.revokeObjectURL(a.href);};
 $("copymcp").onclick=async()=>{
   await navigator.clipboard.writeText($("mcpconfig").textContent.trim());
-  $("copymcp").textContent="已複製 ✓";setTimeout(()=>$("copymcp").textContent="複製 MCP 安裝指令（Claude Code）",2000);};
+  $("copymcp").textContent="已複製 ✓";setTimeout(()=>$("copymcp").textContent="複製一鍵安裝指令",2000);};
 $("openchatgpt").onclick=()=>window.open("https://chatgpt.com/?q="+encodeURIComponent(instruction(state())),"_blank");
 $("openclaude").onclick=()=>window.open("https://claude.ai/new?q="+encodeURIComponent(instruction(state())),"_blank");
 </script>
