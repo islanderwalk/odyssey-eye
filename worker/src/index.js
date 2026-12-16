@@ -83,6 +83,19 @@ async function browserCrawl(env, platform, q) {
     const page = await browser.newPage();
     await page.goto(BROWSER_URLS[platform](q),
                     {waitUntil: "networkidle2", timeout: 25000});
+    if (platform === "bilibili") {
+      const posts = await page.evaluate(async query => {
+        const r = await fetch("https://api.bilibili.com/x/web-interface/search/all/v2?keyword=" +
+                              encodeURIComponent(query), {credentials: "include"});
+        if (!r.ok) return [];
+        const j = await r.json();
+        const v = (j.data?.result || []).find(x => x.result_type === "video");
+        return (v?.data || []).map(x => ({
+          title: x.title.replace(/<[^>]+>/g, ""),
+          url: "https://www.bilibili.com/video/" + x.bvid}));
+      }, q);
+      if (posts.length) return posts.slice(0, 4).map(x => ({...x, api: true}));
+    }
     if (platform === "reddit" || platform === "zhihu") {
       const api = platform === "reddit"
         ? "/search.json?limit=10&q=" + encodeURIComponent(q)
@@ -114,6 +127,8 @@ async function browserCrawl(env, platform, q) {
       if (posts.length) return posts.slice(0, 4).map(x => ({...x, api: true}));
     }
     await new Promise(r => setTimeout(r, 3000));
+    await page.evaluate(() => window.scrollBy(0, 1500)).catch(() => {});
+    await new Promise(r => setTimeout(r, 2000));
     const links = await page.evaluate(() =>
       [...document.querySelectorAll("a[href]")]
         .map(a => ({title: (a.textContent || "").trim().slice(0, 80), url: a.href}))
@@ -285,8 +300,43 @@ ADAPTERS.lonely_planet = async q => {
   if (!out.length) throw new Error("LP 頁面無文章連結");
   return out;
 };
+
+ADAPTERS.bilibili = async q => {
+  // WBI signature: nav API gives keys, mixin reorder, md5 sign.
+  const spi = JSON.parse(await fetchText("https://api.bilibili.com/x/frontend/finger/spi"));
+  const cookie = `buvid3=${spi.data.b_3}; buvid4=${spi.data.b_4}`;
+  const bfetch = async url => {
+    const r = await fetch(url, {headers: {...UA, Cookie: cookie,
+      Referer: "https://www.bilibili.com/"}});
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.text();
+  };
+  const nav = JSON.parse(await bfetch("https://api.bilibili.com/x/web-interface/nav"));
+  const img = nav.data.wbi_img.img_url.split("/").pop().split(".")[0];
+  const sub = nav.data.wbi_img.sub_url.split("/").pop().split(".")[0];
+  const table = [46,47,18,2,53,8,23,32,15,50,10,31,58,3,45,35,27,43,5,49,33,9,42,19,29,28,14,39,12,38,41,13,37,48,7,16,24,55,40,61,26,17,0,1,60,51,30,4,22,25,54,21,56,59,6,63,57,62,11,36,20,34,44,52];
+  const mixin = table.map(i => (img + sub)[i]).join("").slice(0, 32);
+  const params = new URLSearchParams({search_type: "video", keyword: q,
+    wts: String(Math.floor(Date.now() / 1000))});
+  const sorted = [...params.entries()].sort().map(([k, v]) =>
+    `${k}=${encodeURIComponent(v.replace(/[!'()*]/g, ""))}`).join("&");
+  const hash = await crypto.subtle.digest("MD5",
+    new TextEncoder().encode(sorted + mixin)).catch(() => null);
+  if (!hash) throw new Error("MD5 不支援");
+  const w_rid = [...new Uint8Array(hash)]
+    .map(b => b.toString(16).padStart(2, "0")).join("");
+  const j = JSON.parse(await bfetch(
+    `https://api.bilibili.com/x/web-interface/search/type?${sorted}&w_rid=${w_rid}`));
+  const out = (j.data?.result || []).slice(0, 4).map(v => ({
+    title: v.title.replace(/<[^>]+>/g, ""), api: true,
+    url: "https://www.bilibili.com/video/" + v.bvid}));
+  if (!out.length) throw new Error("bilibili WBI 無結果");
+  return out;
+};
+
 for (const p of Object.keys(SEARCH_URLS))
-  if (!ADAPTERS[p]) ADAPTERS[p] = genericAdapter(p);
+  if (!ADAPTERS[p] && p !== "telegram" && p !== "x")
+    ADAPTERS[p] = genericAdapter(p);
 // Browser fallback URLs for every public platform
 for (const [p, fn] of Object.entries(SEARCH_URLS))
   if (!BROWSER_URLS[p]) BROWSER_URLS[p] = fn;
@@ -385,8 +435,15 @@ export default {
                   }
                 } else hits = await search(q, 4);
                 const siteMatch = q.match(/site:([a-z0-9.-]+)/i);
-                if (siteMatch)
+                if (siteMatch) {
                   hits = hits.filter(h => h.url.includes(siteMatch[1]));
+                  if (!hits.length) {
+                    const alt = await search(
+                      shortQuery(question) + " " + siteMatch[1], 8)
+                      .catch(() => []);
+                    hits = alt.filter(h => h.url.includes(siteMatch[1]));
+                  }
+                }
                 coverage[platform] = (coverage[platform] || 0);
                 const kw = shortQuery(question).split(" ").filter(w => w.length >= 2);
                 for (const item of hits) {
