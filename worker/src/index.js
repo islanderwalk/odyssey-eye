@@ -414,16 +414,25 @@ export default {
             if (skipped.length)
               send({stage: "skip",
                     message: `登入型平台雲端不代登入，跳過：${skipped.join("、")}`});
-            const seenUrl = new Set(), seenTitle = new Set();
+            const seenUrl = new Set(), seenTitle = new Set(); let browserUsed = 0;
             const evidence = [], coverage = {};
             const jobs = [];
             // General web queries first, then one site query per platform.
-            for (const q of queries.slice(1, 4))
+            for (const q of queries.slice(1, 3))
               jobs.push(["web_official_forums", q]);
-            for (const p of publicPlatforms) {
+            const PRIORITY = ["ptt","dcard","backpackers","youtube","bilibili",
+              "tieba","wikivoyage","caravanistan","reddit","zhihu","mafengwo",
+              "lonely_planet","tripadvisor","flyertalk","wechat","horizons",
+              "google_maps","x","telegram"];
+            const ordered = [...publicPlatforms].sort((a, b) =>
+              PRIORITY.indexOf(a) - PRIORITY.indexOf(b));
+            for (const p of ordered.slice(0, 12)) {
               if (p === "web_official_forums" || p === "official") continue;
               jobs.push([p, `${SITE_QUERIES[p]} ${shortQuery(question)}`]);
             }
+            if (ordered.length > 12)
+              send({stage: "budget",
+                    message: `免費額度預算：本次先爬優先 12 個平台，其餘下次分批`});
             for (const [platform, q] of jobs) {
               const adapter = ADAPTERS[platform];
               send({stage: "crawl", platform,
@@ -435,6 +444,12 @@ export default {
                 if (adapter) {
                   try { hits = await adapter(platform === 'tieba' ? dest : shortQuery(question)); }
                   catch (err) {
+                    if (browserUsed >= 4) {
+                      send({stage: "budget", platform,
+                            message: `${platform} 瀏覽器額度用完，改索引備援`});
+                      hits = await search(q, 4);
+                    } else {
+                    browserUsed++;
                     send({stage: "browser", platform,
                           message: `${platform} 直連被擋（${err.message}），開雲端瀏覽器真爬…`});
                     try {
@@ -450,6 +465,7 @@ export default {
                       send({stage: "inaccessible", platform,
                             message: `${platform} 瀏覽器真爬失敗（${berr.message}），改索引備援`});
                       hits = await search(q, 4);
+                    }
                     }
                   }
                 } else hits = await search(q, 4);
@@ -485,8 +501,8 @@ export default {
               }
             }
             send({stage: "enrich",
-                  message: `開原文驗證前 ${Math.min(8, evidence.length)} 筆（日期／片段）…`});
-            for (const e of evidence.slice(0, 8)) {
+                  message: `開原文驗證前 ${Math.min(4, evidence.length)} 筆（日期／片段）…`});
+            for (const e of evidence.slice(0, 4)) {
               const rich = await enrich(e);
               Object.assign(e, rich);
               send({stage: "enriched", evidence: e,
