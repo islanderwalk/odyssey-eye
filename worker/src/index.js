@@ -1,19 +1,35 @@
-// ODYSSEY EYE Cloudflare Worker API.
-// POST /runs {destination, question, platforms} -> SSE progress + evidence.
+import puppeteer from "@cloudflare/puppeteer";
+// ODYSSEY EYE Cloudflare Worker API v2.
+// POST /runs -> SSE: per-platform site queries, original-page fetch for
+// dates/snippets, dedupe, relevance ranking, honest coverage table.
 // Public platforms only; login-session platforms are never crawled in cloud.
-const PUBLIC = ["reddit", "lonely_planet", "caravanistan", "official",
-  "backpackers", "ptt", "dcard", "wikivoyage", "youtube", "tripadvisor",
-  "web_official_forums"];
 const LOGIN_ONLY = ["xiaohongshu", "facebook", "threads", "instagram"];
-const OFFICIAL = [".gov", ".gov.", "embassy", "consulate", "immigration", "visa"];
+const SITE_QUERIES = {
+  ptt: "site:ptt.cc", dcard: "site:dcard.tw",
+  backpackers: "site:backpackers.com.tw", reddit: "site:reddit.com",
+  tripadvisor: "site:tripadvisor.com", youtube: "site:youtube.com",
+  lonely_planet: "site:lonelyplanet.com", caravanistan: "site:caravanistan.com",
+  wikivoyage: "site:wikivoyage.org", mafengwo: "site:mafengwo.cn",
+  zhihu: "site:zhihu.com", bilibili: "site:bilibili.com",
+  google_maps: "site:google.com/maps", official: "",
+  web_official_forums: "",
+};
+const OFFICIAL = [".gov", ".gov.", "embassy", "consulate", "immigration"];
 
+function shortQuery(question) {
+  return question.replace(/[？?，。、！!]/g, " ")
+    .replace(/我想吃|我想|哪裡可以吃到|哪裡|可以|請問|有沒有|怎麼|如何/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
 function expandQueries(question, dest) {
-  const topic = /atm|提款|取款|visa|mastercard/i.test(question) ? "atm" : "general";
-  const en = topic === "atm"
+  const short = shortQuery(question);
+  const atm = /atm|提款|取款|visa|mastercard/i.test(question);
+  const base = atm
     ? [`${dest} ATM foreign card`, `${dest} Visa cash advance`,
-       `${dest} Mastercard withdrawal`, `${dest} foreign card ATM withdrawal failed`]
-    : [`${dest} ${question}`, `${dest} travel experience ${question}`];
-  return [question, ...en];
+       `${dest} Mastercard withdrawal`, `${dest} foreign card ATM failed`]
+    : [`${short} 推薦`, `${short} 評價`, `${short} 2026`,
+       `${short} 踩雷`, `${dest} ${short}`];
+  return [question, ...base];
 }
 
 async function ddg(query, limit = 5) {
@@ -26,23 +42,168 @@ async function ddg(query, limit = 5) {
   const re = /href="\/\/duckduckgo\.com\/l\/\?uddg=([^&"]+)[^"]*" class='result-link'>(.*?)<\/a>/g;
   for (const m of html.matchAll(re)) {
     out.push({url: decodeURIComponent(m[1]),
-              title: m[2].replace(/<[^>]+>/g, "").trim()});
+              title: m[2].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim()});
     if (out.length >= limit) break;
   }
   return out;
 }
 
+async function bing(query, limit = 5) {
+  const resp = await fetch(
+    "https://www.bing.com/search?format=rss&q=" + encodeURIComponent(query),
+    {headers: {"User-Agent": "Mozilla/5.0"}});
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const xml = await resp.text();
+  const out = [];
+  for (const m of xml.matchAll(/<item>.*?<title>(.*?)<\/title>.*?<link>(.*?)<\/link>/gs)) {
+    out.push({url: m[2].trim(),
+              title: m[1].replace(/&amp;/g, "&").trim()});
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+async function search(query, limit = 4) {
+  const hits = await ddg(query, limit).catch(() => []);
+  return hits.length ? hits : bing(query, limit);
+}
+
+const BROWSER_URLS = {
+  dcard: q => "https://www.dcard.tw/search?query=" + encodeURIComponent(q),
+  backpackers: q => "https://www.backpackers.com.tw/forum/search.php?query=" + encodeURIComponent(q),
+  reddit: q => "https://www.reddit.com/search/?q=" + encodeURIComponent(q),
+  bilibili: q => "https://search.bilibili.com/all?keyword=" + encodeURIComponent(q),
+};
+async function browserCrawl(env, platform, q) {
+  if (!env.BROWSER || !BROWSER_URLS[platform]) throw new Error("no browser binding");
+  const browser = await puppeteer.launch(env.BROWSER);
+  try {
+    const page = await browser.newPage();
+    await page.goto(BROWSER_URLS[platform](q),
+                    {waitUntil: "networkidle2", timeout: 25000});
+    await new Promise(r => setTimeout(r, 3000));
+    const links = await page.evaluate(() =>
+      [...document.querySelectorAll("a[href]")]
+        .map(a => ({title: (a.textContent || "").trim().slice(0, 80), url: a.href}))
+        .filter(x => x.title.length >= 6));
+    const PATTERNS = {dcard: /\/f\/[^/]+\/p\/\d+/,
+      backpackers: /showthread/, reddit: /\/comments\//,
+      bilibili: /\/video\//};
+    const seen = new Set(), out = [];
+    for (const l of links) {
+      if (PATTERNS[platform] && !PATTERNS[platform].test(l.url)) continue;
+      if (seen.has(l.url)) continue; seen.add(l.url);
+      out.push(l); if (out.length >= 4) break;
+    }
+    return out;
+  } finally { await browser.close(); }
+}
+// ---- Real per-platform adapters: fetch the platform itself. ----
+const UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"};
+async function fetchText(url) {
+  const r = await fetch(url, {headers: UA, signal: AbortSignal.timeout(8000)});
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.text();
+}
+const ADAPTERS = {
+  async wikivoyage(q) {
+    const j = JSON.parse(await fetchText(
+      "https://en.wikivoyage.org/w/api.php?action=query&list=search&format=json&srsearch=" +
+      encodeURIComponent(q)));
+    return j.query.search.slice(0, 4).map(s => ({
+      title: s.title,
+      url: "https://en.wikivoyage.org/wiki/" + encodeURIComponent(s.title)}));
+  },
+  async bilibili(q) {
+    const j = JSON.parse(await fetchText(
+      "https://api.bilibili.com/x/web-interface/search/all/v2?keyword=" +
+      encodeURIComponent(q)));
+    const videos = (j.data.result || []).find(r => r.result_type === "video");
+    return (videos?.data || []).slice(0, 4).map(v => ({
+      title: v.title.replace(/<[^>]+>/g, ""),
+      url: "https://www.bilibili.com/video/" + v.bvid}));
+  },
+  async youtube(q) {
+    const html = await fetchText(
+      "https://www.youtube.com/results?search_query=" + encodeURIComponent(q));
+    const out = [], seen = new Set();
+    for (const m of html.matchAll(/"videoId":"([\w-]{11})".*?"title":\{"runs":\[\{"text":"([^"]+)"/g)) {
+      if (seen.has(m[1])) continue; seen.add(m[1]);
+      out.push({title: m[2], url: "https://www.youtube.com/watch?v=" + m[1]});
+      if (out.length >= 4) break;
+    }
+    return out;
+  },
+  async ptt(q) {
+    const board = /吃|餐廳|美食|麵|咖啡/.test(q) ? "Food" : "Travel";
+    const html = await fetchText(
+      `https://www.ptt.cc/bbs/${board}/search?q=` + encodeURIComponent(q));
+    const out = [];
+    for (const m of html.matchAll(/<a href="(\/bbs\/[^"]+)">([^<]+)<\/a>/g)) {
+      out.push({title: m[2].trim(), url: "https://www.ptt.cc" + m[1]});
+      if (out.length >= 4) break;
+    }
+    return out;
+  },
+  async dcard(q) {
+    const j = JSON.parse(await fetchText(
+      "https://www.dcard.tw/service/api/v2/search/posts?limit=5&query=" +
+      encodeURIComponent(q)));
+    return (j || []).slice(0, 4).map(post => ({
+      title: post.title,
+      url: `https://www.dcard.tw/f/${post.forumAlias}/p/${post.id}`}));
+  },
+  async reddit(q) {
+    const j = JSON.parse(await fetchText(
+      "https://www.reddit.com/search.json?limit=5&q=" + encodeURIComponent(q)));
+    return j.data.children.slice(0, 4).map(c => ({
+      title: c.data.title, url: "https://www.reddit.com" + c.data.permalink}));
+  },
+  async backpackers(q) {
+    const html = await fetchText(
+      "https://www.backpackers.com.tw/forum/search.php?query=" +
+      encodeURIComponent(q));
+    const out = [];
+    for (const m of html.matchAll(/href="(showthread\.php\?[^"]+)"[^>]*>([^<]{4,})<\/a>/g)) {
+      out.push({title: m[2].trim(),
+                url: "https://www.backpackers.com.tw/forum/" + m[1]});
+      if (out.length >= 4) break;
+    }
+    return out;
+  },
+};
+
+async function enrich(item) {
+  // Open the original: extract publish date + text snippet. Failure is
+  // recorded, never invented.
+  try {
+    const resp = await fetch(item.url, {headers: {"User-Agent": "Mozilla/5.0"},
+                                        signal: AbortSignal.timeout(6000)});
+    if (!resp.ok) return {...item, fetch_status: `HTTP ${resp.status}`};
+    const html = (await resp.text()).slice(0, 200000);
+    const date = (html.match(/20\d\d[-/]\d{1,2}[-/]\d{1,2}/) || [null])[0];
+    const text = html.replace(/<script[\s\S]*?<\/script>/gi, " ")
+                     .replace(/<style[\s\S]*?<\/style>/gi, " ")
+                     .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    return {...item, fetch_status: "opened", publish_date: date,
+            snippet: text.slice(0, 220)};
+  } catch (e) {
+    return {...item, fetch_status: `inaccessible: ${e.name}`};
+  }
+}
+
 const grade = url => OFFICIAL.some(h => url.toLowerCase().includes(h)) ? "C" : "D";
+const normTitle = t => t.toLowerCase().replace(/[\s｜|!！:：\-—]/g, "").slice(0, 24);
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const cors = {"Access-Control-Allow-Origin": "*",
                   "Access-Control-Allow-Headers": "Content-Type",
                   "Access-Control-Allow-Methods": "GET, POST, OPTIONS"};
     if (request.method === "OPTIONS") return new Response(null, {headers: cors});
     if (url.pathname === "/health")
-      return Response.json({ok: true, service: "odyssey-eye"}, {headers: cors});
+      return Response.json({ok: true, service: "odyssey-eye", version: 2},
+                           {headers: cors});
     if (url.pathname === "/runs" && request.method === "POST") {
       const body = await request.json().catch(() => ({}));
       const dest = (body.destination || "").slice(0, 60);
@@ -50,8 +211,9 @@ export default {
       if (!dest || question.length < 5)
         return Response.json({error: "destination and question required"},
                              {status: 400, headers: cors});
-      const requested = body.platforms || PUBLIC;
+      const requested = body.platforms || Object.keys(SITE_QUERIES);
       const skipped = requested.filter(p => LOGIN_ONLY.includes(p));
+      const publicPlatforms = requested.filter(p => p in SITE_QUERIES);
       const queries = expandQueries(question, dest);
       const stream = new ReadableStream({
         async start(controller) {
@@ -59,31 +221,88 @@ export default {
           const send = obj => controller.enqueue(
             enc.encode(`data: ${JSON.stringify(obj)}\n\n`));
           try {
-            send({stage: "expand", message: `展開 ${queries.length} 組查詢`});
+            send({stage: "expand",
+                  message: `展開 ${queries.length} 組查詢，逐平台 site 查詢 ${publicPlatforms.length} 個公開平台`});
             if (skipped.length)
               send({stage: "skip",
                     message: `登入型平台雲端不代登入，跳過：${skipped.join("、")}`});
-            const seen = new Set(), evidence = [];
-            for (const q of queries.slice(1, 4)) {
-              send({stage: "crawl", message: `🔎 正在爬取公開來源：${q}`});
+            const seenUrl = new Set(), seenTitle = new Set();
+            const evidence = [], coverage = {};
+            const jobs = [];
+            // General web queries first, then one site query per platform.
+            for (const q of queries.slice(1, 4))
+              jobs.push(["web_official_forums", q]);
+            for (const p of publicPlatforms) {
+              if (p === "web_official_forums" || p === "official") continue;
+              jobs.push([p, `${SITE_QUERIES[p]} ${shortQuery(question)}`]);
+            }
+            for (const [platform, q] of jobs) {
+              const adapter = ADAPTERS[platform];
+              send({stage: "crawl", platform,
+                    message: adapter
+                      ? `🕷️ 真爬 ${platform}：${shortQuery(question)}`
+                      : `🔎 索引查 ${platform}：${q}`});
               try {
-                for (const item of await ddg(q)) {
-                  if (seen.has(item.url)) continue;
-                  seen.add(item.url);
-                  const e = {...item, grade: grade(item.url), query: q,
-                             platform: "web_official_forums"};
-                  evidence.push(e);
+                let hits;
+                if (adapter) {
+                  try { hits = await adapter(shortQuery(question)); }
+                  catch (err) {
+                    send({stage: "browser", platform,
+                          message: `${platform} 直連被擋（${err.message}），開雲端瀏覽器真爬…`});
+                    try {
+                      hits = (await browserCrawl(env, platform, shortQuery(question)))
+                        .filter(h => shortQuery(question).split(" ")
+                          .some(w => w.length >= 2 && h.title.includes(w)));
+                      send({stage: "browser", platform,
+                            message: `${platform} 雲端瀏覽器抓回 ${hits.length} 筆文章連結`});
+                      if (!hits.length) hits = await search(q, 4);
+                      await new Promise(r => setTimeout(r, 11000));
+                    }
+                    catch (berr) {
+                      send({stage: "inaccessible", platform,
+                            message: `${platform} 瀏覽器真爬失敗（${berr.message}），改索引備援`});
+                      hits = await search(q, 4);
+                    }
+                  }
+                } else hits = await search(q, 4);
+                coverage[platform] = (coverage[platform] || 0);
+                const kw = shortQuery(question).split(" ").filter(w => w.length >= 2);
+                for (const item of hits) {
+                  if (kw.length && !kw.some(w => item.title.includes(w))) continue;
+                  const key = normTitle(item.title);
+                  if (seenUrl.has(item.url) || seenTitle.has(key)) continue;
+                  seenUrl.add(item.url); seenTitle.add(key);
+                  const e = {...item, grade: grade(item.url), query: q, platform};
+                  evidence.push(e); coverage[platform]++;
                   send({stage: "evidence", evidence: e,
-                        message: `[${e.grade}] ${e.title}`});
+                        message: `[${e.grade}] (${platform}) ${e.title}`});
                 }
+                if (!hits.length)
+                  send({stage: "empty", platform,
+                        message: `${platform}：查無結果`});
               } catch (err) {
-                send({stage: "inaccessible",
-                      message: `公開搜尋暫時不可達：${err.message}`});
+                coverage[platform] = coverage[platform] || 0;
+                send({stage: "inaccessible", platform,
+                      message: `${platform}：inaccessible（${err.message}）`});
               }
             }
-            send({stage: "done", evidence_count: evidence.length,
+            send({stage: "enrich",
+                  message: `開原文驗證前 ${Math.min(8, evidence.length)} 筆（日期／片段）…`});
+            for (const e of evidence.slice(0, 8)) {
+              const rich = await enrich(e);
+              Object.assign(e, rich);
+              send({stage: "enriched", evidence: e,
+                    message: `📄 ${e.title}｜${e.fetch_status}` +
+                      (e.publish_date ? `｜日期 ${e.publish_date}` : "｜日期未標示")});
+            }
+            const opened = evidence.filter(e => e.fetch_status === "opened").length;
+            send({stage: "coverage", coverage,
+                  message: "覆蓋：" + Object.entries(coverage)
+                    .map(([p, n]) => `${p} ${n}`).join("、")});
+            send({stage: "done", evidence_count: evidence.length, coverage,
                   message: evidence.length
-                    ? `✅ 雲端研究完成，${evidence.length} 筆證據片段（原文未驗證不升級分級）`
+                    ? `✅ 完成：${evidence.length} 筆證據，${opened} 筆已開原文。` +
+                      "搜尋片段級證據未驗證第一手性前不升級分級；SEO 懶人包不等於實測。"
                     : "查不到可用證據，明說：無證據，不得推論可行。"});
           } finally { controller.close(); }
         }});
