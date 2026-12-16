@@ -194,7 +194,10 @@ animation:scan 2.2s ease-in-out infinite}
 <section class="card" id="installApp">
   <h2>👀 安裝 ODYSSEY EYE</h2>
   <p class="hint">一鍵加到手機主畫面，免電腦、免 App Store。</p>
-  <div class="row"><button id="installBtn" type="button" style="font-size:18px;padding:16px 28px">👀 一鍵安裝</button></div>
+  <div class="row">
+    <button id="installBtn" type="button" style="font-size:18px;padding:16px 28px">👀 一鍵安裝（主畫面）</button>
+    <button id="iosAppBtn" type="button" style="font-size:18px;padding:16px 28px">🍎 安裝真 App 到 iOS</button>
+  </div>
   <div class="hint" id="installHint"></div>
   <div class="hint">真 App 免電腦安裝（iOS 27+）：<a href="https://sideinstaller.net/" target="_blank">SideInstaller</a> 手機自己簽名安裝，教學見 GitHub docs/IOS_SIDELOAD.md</div>
 </section>
@@ -361,6 +364,17 @@ $("installBtn").onclick=async()=>{
 };
 
 $("reloadBtn").onclick=()=>location.reload(true);
+
+$("iosAppBtn").onclick=()=>{
+  $("installHint").innerHTML=
+   "免電腦真 App 安裝（iOS 27+）：<br>"+
+   "1. App Store 裝 a-Shell mini + WireGuard<br>"+
+   "2. 設定→隱私與安全性→開發者模式 開啟重開機<br>"+
+   "3. 開 <a href='https://sideinstaller.net/' target='_blank'>sideinstaller.net</a> 照步驟貼一行指令<br>"+
+   "4. SideStore 裝好後，安裝 ODYSSEY EYE IPA<br>"+
+   "只用官方 sideinstaller.net，勿用 sideinstaller.com（惡意假站）";
+  window.open("https://sideinstaller.net/","_blank");
+};
 </script>
 </body>
 </html>
