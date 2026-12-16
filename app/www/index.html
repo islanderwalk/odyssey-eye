@@ -190,6 +190,7 @@ animation:scan 2.2s ease-in-out infinite}
 
 
 <footer>ODYSSEY EYE · AI Travel Intelligence</footer>
+<div style="text-align:right"><button id="reloadBtn" type="button">🔄 重新整理</button></div>
 <section class="card" id="installApp">
   <h2>👀 安裝 ODYSSEY EYE</h2>
   <p class="hint">一鍵加到手機主畫面，免電腦、免 App Store。</p>
@@ -357,6 +358,8 @@ $("installBtn").onclick=async()=>{
     $("installHint").textContent="點瀏覽器選單 →「安裝應用程式／加入主畫面」。";
   }
 };
+
+$("reloadBtn").onclick=()=>location.reload(true);
 </script>
 </body>
 </html>
