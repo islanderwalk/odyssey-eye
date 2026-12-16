@@ -303,7 +303,7 @@ $("phoneCrawl").onclick=()=>{
 function paintLogin(){
   document.querySelectorAll("[data-login]").forEach(b=>{
     const on=localStorage.getItem("oe-login-"+b.dataset.platform)==="1";
-    b.textContent=(on?"🟢 ":"⚪ ")+b.textContent.replace(/^[🟢⚪] /,"");
+    b.textContent=(on?"🟢 ":"⚪ ")+b.textContent.replace(/^(🟢|⚪|\s)+/,"");
     b.style.borderColor=on?"#3fb950":"";
   });
 }
