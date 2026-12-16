@@ -1,0 +1,1 @@
+{"auth":{"facebook":"own_session_joined_groups_only","threads":"own_session","xiaohongshu":"own_session"},"database":{"folder_name":"Travel-Intelligence-Agent-DB","type":"google_drive"},"enabled_platforms":["xiaohongshu","backpackers_tw","ptt","facebook","threads","reddit","caravanistan","lonely_planet","official"],"notes":"只勾選你有權存取的平台；沒帳號就移除並在 coverage 標 inaccessible。"}

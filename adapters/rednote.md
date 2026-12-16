@@ -6,3 +6,11 @@ xiaohongshu_note_extraction skill，不重寫。
 先在首頁／主頁驗證登入狀態。未登入 fetch 只有 JS 空殼或登入牆，不是原文。
 擷取：逐字正文、圖片 URL 逐張、留言與作者回覆分開；pilot 小批次驗證後才放大；
 摘要冒充全文或編造 token 整批退回。商家／行銷帳號與真人實測分開標記。
+
+## 整合自 Rednote-agent 的管線紀律
+Playwright persistent context、官方 matched-version Docker、non-root、
+Chromium sandbox 與上游 seccomp profile；no custom stealth browser。
+Discovery 先行（站內搜尋拿 token 連結）、queue 狀態機管理逐篇擷取
+（core/queue_state.py）、search ledger 留痕（core/search_ledger.py）、
+date registry 分開發文日與事件日、kb 索引誠實標示 summary_only。
+上游授權：GPL 專案只作設計參考不 vendoring（見 docs/INTEGRATION_MAP.md）。

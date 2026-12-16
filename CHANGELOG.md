@@ -6,3 +6,8 @@
 - 架構決策：GitHub repo 存流程與程式；Google Drive 存 database；
   Supabase 不採用（專案暫停且 Drive 為使用者指定）。
 - 專案定名 odyssey-eye（旅行天眼），GitHub 公開 repo islanderwalk/odyssey-eye。
+
+## v1.1.0 — 2026-12-16
+- 整合 Rednote-agent 與 Q 的既有爬蟲技術：queue_state、search_ledger、
+  telemetry（自適應節流）、verify 閘門、Meta GraphQL 與 PTT adapters、
+  整合地圖、客製化文件與 config 範例。個人資料與原始資料集未進 repo。

@@ -46,6 +46,12 @@ python3 -m unittest discover -s tests
 一句話觸發（給 Muse）：「爬蟲查 <問題>」或
 「執行 Travel Intelligence Agent：國家 X，問題 Y，時間 Z，旅客條件 W」。
 
+## 整合與客製化
+既有爬蟲技術整合地圖見 `docs/INTEGRATION_MAP.md`
+（Rednote-agent 小紅書管線＋Q 的 Meta GraphQL／PTT／telemetry／verify）。
+其他旅人客製化見 `docs/CUSTOMIZE.md` 與 `config/*.example.json`：
+自己的 Drive database、自己的帳號 session、自己的旅客條件。
+
 ## 硬規則
 - 成功與失敗案例都要找；官方規定與現場實測分開；發文日與事件日分開。
 - 證據分級 A–E；同一篇轉載只算一份；矛盾保留雙方；缺欄位填 null。
