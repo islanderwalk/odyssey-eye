@@ -186,6 +186,18 @@ animation:scan 2.2s ease-in-out infinite}
 
 
 <footer>ODYSSEY EYE · AI Travel Intelligence</footer>
+<section class="card" id="loginCenter">
+  <h2>🔐 登入中心（App 版）</h2>
+  <p class="hint">小紅書／Facebook／Threads／Instagram 在 App 內親自登入，
+  session 只留手機，雲端不碰帳密。登入後搜尋自動用你的 IP 和帳號爬。</p>
+  <div class="row">
+    <button type="button" data-login="https://www.xiaohongshu.com/login">小紅書登入</button>
+    <button type="button" data-login="https://www.facebook.com/login">Facebook 登入</button>
+    <button type="button" data-login="https://www.threads.net/login">Threads 登入</button>
+    <button type="button" data-login="https://www.instagram.com/accounts/login/">Instagram 登入</button>
+  </div>
+  <div class="hint" id="loginStatus">網頁版無法保留登入 session，請在 ODYSSEY EYE App 內登入。</div>
+</section>
 <section class="card" id="phoneNode">
   <h2>📱 手機節點（App 版）</h2>
   <p class="hint">被擋/登入平台（小紅書、馬蜂窩、TripAdvisor…）用你手機的 IP 和登入狀態爬，
@@ -287,6 +299,18 @@ $("phoneCrawl").onclick=()=>{
     $("phoneStatus").textContent="目前是網頁版：請在 App 內開啟，或先用雲端深度搜尋查公開平台。";
   }
 };
+
+document.querySelectorAll("[data-login]").forEach(b=>b.onclick=()=>{
+  const url=b.dataset.login;
+  if(window.OdysseyEye&&window.OdysseyEye.openLogin){
+    window.OdysseyEye.openLogin(url);
+  }else if(window.webkit&&window.webkit.messageHandlers.odysseyEye){
+    window.webkit.messageHandlers.odysseyEye.postMessage({type:"login",url});
+  }else{
+    $("loginStatus").textContent="請在 App 內登入；網頁版登入不會被爬蟲使用。";
+    window.open(url,"_blank");
+  }
+});
 </script>
 </body>
 </html>
