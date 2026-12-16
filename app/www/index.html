@@ -187,6 +187,15 @@ animation:scan 2.2s ease-in-out infinite}
 
 
 <footer>ODYSSEY EYE · AI Travel Intelligence</footer>
+<section class="card" id="phoneNode">
+  <h2>📱 手機節點（App 版）</h2>
+  <p class="hint">被擋/登入平台（小紅書、馬蜂窩、TripAdvisor…）用你手機的 IP 和登入狀態爬，
+  證據回傳雲端分級。憑證不離開手機。</p>
+  <div class="row">
+    <button id="phoneCrawl" type="button">📱 用手機 IP 爬勾選平台</button>
+  </div>
+  <div class="hint" id="phoneStatus">網頁版無法跨站讀取，請在 ODYSSEY EYE App 內使用此功能。</div>
+</section>
 </main>
 
 <script>
@@ -256,6 +265,21 @@ $("cloudsearch").onclick=async()=>{
             a.style.cssText="display:block;font-size:12px;word-break:break-all";
             box.appendChild(a);}}}}
   }catch(e){log("⚠️ 雲端連線失敗："+e.message);}
+};
+
+$("phoneCrawl").onclick=()=>{
+  const s=state();
+  const payload={platforms:s.routing.map(r=>r.platform),
+    destination:s.dest,question:s.q};
+  if(window.OdysseyEye&&window.OdysseyEye.submit){
+    window.OdysseyEye.submit("phone",JSON.stringify(payload));
+    $("phoneStatus").textContent="已交給手機節點爬取，證據將回傳雲端。";
+  }else if(window.webkit&&window.webkit.messageHandlers.odysseyEye){
+    window.webkit.messageHandlers.odysseyEye.postMessage(payload);
+    $("phoneStatus").textContent="已交給手機節點爬取，證據將回傳雲端。";
+  }else{
+    $("phoneStatus").textContent="目前是網頁版：請在 App 內開啟，或先用雲端深度搜尋查公開平台。";
+  }
 };
 </script>
 </body>
