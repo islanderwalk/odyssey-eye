@@ -196,7 +196,18 @@ animation:scan 2.2s ease-in-out infinite}
   Drive database 都留在你自己手上。</p>
   <pre id="mcpconfig">curl -fsSL https://raw.githubusercontent.com/islanderwalk/odyssey-eye/master/install.sh | bash</pre>
   <button class="btn secondary" id="copymcp">複製一鍵安裝指令</button>
-  <button class="btn secondary" id="openchatgpt" disabled>在 ChatGPT 開啟本次研究</button>
+  
+  <div class="row" style="flex-wrap:wrap">
+    <a class="btn secondary" style="flex:1;text-align:center;text-decoration:none"
+       href="cursor://anysphere.cursor-deeplink/mcp/install?name=odyssey-eye&config=eyJjb21tYW5kIjogInB5dGhvbjMiLCAiYXJncyI6IFsifi9vZHlzc2V5LWV5ZS9tY3Bfc2VydmVyLnB5Il19">⚡ Cursor 一鍵安裝</a>
+    <button class="btn secondary" id="dlmac" style="flex:1">⬇️ macOS 安裝檔（雙擊）</button>
+    <button class="btn secondary" id="dlwin" style="flex:1">⬇️ Windows 安裝檔（雙擊）</button>
+    <button class="btn secondary" id="agentinstall" style="flex:1">🤖 讓你的 Agent 自動安裝</button>
+  </div>
+  <p class="hint">瀏覽器不能直接在你的電腦執行指令，這是安全邊界；
+  上面四種都是一鍵：深連結喚起編輯器安裝、下載檔雙擊執行、
+  或把安裝任務交給你的 agent 自己完成。</p>
+<button class="btn secondary" id="openchatgpt" disabled>在 ChatGPT 開啟本次研究</button>
   <button class="btn secondary" id="openclaude" disabled>在 Claude 開啟本次研究</button>
   <div class="guard">Codex／Cursor 設定與完整架構見
   <a href="https://github.com/islanderwalk/odyssey-eye/blob/master/docs/AGENT_INTEGRATION.md">AGENT_INTEGRATION.md</a>。
@@ -303,6 +314,17 @@ $("deepsearch").onclick=async()=>{
         const ev=JSON.parse(part.slice(6));
         log((ev.stage==="done"?"✅ ":"🔎 ")+ev.message);}}}
 };
+
+function downloadFile(name,content){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type:"text/plain"}));
+  a.download=name;a.click();}
+$("dlmac").onclick=()=>downloadFile("install-odyssey-eye.command",
+"#!/bin/bash\ncurl -fsSL https://raw.githubusercontent.com/islanderwalk/odyssey-eye/master/install.sh | bash\ncd ~/odyssey-eye && python3 -m core.bridge\n");
+$("dlwin").onclick=()=>downloadFile("install-odyssey-eye.bat",
+"@echo off\r\ngit clone https://github.com/islanderwalk/odyssey-eye.git %USERPROFILE%\\odyssey-eye\r\ncd %USERPROFILE%\\odyssey-eye\r\npython -m core.bridge\r\npause\r\n");
+$("agentinstall").onclick=()=>window.open("https://claude.ai/new?q="+
+encodeURIComponent("幫我安裝 Odyssey Eye：執行 curl -fsSL https://raw.githubusercontent.com/islanderwalk/odyssey-eye/master/install.sh | bash，安裝後啟動 python3 -m core.bridge，並確認 MCP 工具 odyssey_create_run 可用。之後我說「爬蟲查」就用這套管線。"),"_blank");
 </script>
 </body>
 </html>

@@ -16,3 +16,4 @@
 - MCP server（stdio，6 工具）＋ agent 串接文件；前端加 MCP 安裝與 ChatGPT/Claude 深連結。
 - 一鍵安裝 install.sh＋示範驗證 docs/DEMO.md（模擬 agent 實測輸出）。
 - 前端改 AI 深度搜尋按鈕＋即時進度 console；本機 bridge（core/bridge.py）串接使用者 agent queue。
+- 前端一鍵安裝：Cursor 深連結、macOS/Windows 雙擊安裝檔、agent 自動安裝按鈕。
