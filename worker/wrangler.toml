@@ -1,0 +1,6 @@
+name = "odyssey-eye"
+main = "src/index.js"
+compatibility_date = "2026-12-16"
+
+# CF phase: add D1 (runs/evidence), R2 (reports), Queues (crawl jobs),
+# and LLM API key as a secret: wrangler secret put LLM_API_KEY
