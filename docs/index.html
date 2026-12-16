@@ -175,6 +175,8 @@ animation:scan 2.2s ease-in-out infinite}
 
 <section class="card" aria-label="AI 深度搜尋">
   <button class="btn primary" id="deepsearch" disabled style="font-size:20px;padding:20px;background:var(--accent);color:#171106">👁️ AI 深度搜尋</button>
+  <button class="btn primary" id="cloudsearch" disabled style="margin-top:12px;background:linear-gradient(90deg,#6ea8fe,#f5c451);color:#10131a">☁️ 雲端深度搜尋（免安裝）</button>
+  <div class="hint" style="text-align:center">雲端版查公開平台；登入型平台用本機 agent 版</div>
   <div class="hint" id="bridgestatus" style="text-align:center;margin-top:10px">正在偵測你的本機 agent bridge…</div>
   <pre id="console" style="display:none"></pre>
   <div class="row" style="margin-top:12px">
@@ -257,7 +259,7 @@ function render(){
   const s=state(),e=validate(s);
   $("err").textContent=e;
   $("copy").disabled=$("download").disabled=$("openchatgpt").disabled=$("openclaude").disabled=!!e;
-  $("deepsearch").disabled=!!e;}
+  $("deepsearch").disabled=$("cloudsearch").disabled=!!e;}
 document.addEventListener("input",render);render();
 
 $("copy").onclick=async()=>{
@@ -325,6 +327,12 @@ $("dlwin").onclick=()=>downloadFile("install-odyssey-eye.bat",
 "@echo off\r\ngit clone https://github.com/islanderwalk/odyssey-eye.git %USERPROFILE%\\odyssey-eye\r\ncd %USERPROFILE%\\odyssey-eye\r\npython -m core.bridge\r\npause\r\n");
 $("agentinstall").onclick=()=>window.open("https://claude.ai/new?q="+
 encodeURIComponent("幫我安裝 Odyssey Eye：執行 curl -fsSL https://raw.githubusercontent.com/islanderwalk/odyssey-eye/master/install.sh | bash，安裝後啟動 python3 -m core.bridge，並確認 MCP 工具 odyssey_create_run 可用。之後我說「爬蟲查」就用這套管線。"),"_blank");
+
+$("cloudsearch").onclick=()=>{
+  const s=state();
+  const title=encodeURIComponent(`[Odyssey Eye] ${s.dest} — ${s.q}`);
+  const body=encodeURIComponent(`目的地\n${s.dest}\n\n研究問題\n${s.q}\n\n時間範圍：${s.range}\n旅客條件：${s.traveler}\n平台：${s.platforms.join("、")}`);
+  window.open(`https://github.com/islanderwalk/odyssey-eye/issues/new?title=${title}&body=${body}`,"_blank");};
 </script>
 </body>
 </html>
