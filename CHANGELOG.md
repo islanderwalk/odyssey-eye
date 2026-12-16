@@ -17,3 +17,4 @@
 - 一鍵安裝 install.sh＋示範驗證 docs/DEMO.md（模擬 agent 實測輸出）。
 - 前端改 AI 深度搜尋按鈕＋即時進度 console；本機 bridge（core/bridge.py）串接使用者 agent queue。
 - 前端一鍵安裝：Cursor 深連結、macOS/Windows 雙擊安裝檔、agent 自動安裝按鈕。
+- Cloudflare Worker 上線 odyssey-eye.islanderwalk-tools.workers.dev；前端雲端搜尋改接 API 即時串流，使用者免 GitHub。
