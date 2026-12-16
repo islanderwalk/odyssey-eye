@@ -13,3 +13,4 @@
   整合地圖、客製化文件與 config 範例。個人資料與原始資料集未進 repo。
 - 加 MIT 授權。
 - 前端查詢產生器 docs/index.html（GitHub Pages）＋受限 Issue Form。
+- MCP server（stdio，6 工具）＋ agent 串接文件；前端加 MCP 安裝與 ChatGPT/Claude 深連結。

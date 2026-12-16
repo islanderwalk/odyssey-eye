@@ -29,6 +29,12 @@ tests/                    unit tests
 reports/                  本機 run scaffold（權威副本在 Drive）
 ```
 
+## 串接你自己的 Agent
+MCP server 是主串接面：`claude mcp add odyssey-eye -- python3 /path/to/odyssey-eye/mcp_server.py`
+之後 agent 自動呼叫工具（create_run、expand_queries、route_platforms、
+validate_evidence、compute_metrics、verify_run）。Codex／Cursor 設定與
+架構說明見 `docs/AGENT_INTEGRATION.md`。
+
 ## 前端查詢產生器
 **[islanderwalk.github.io/odyssey-eye](https://islanderwalk.github.io/odyssey-eye/)**
 填目的地、問題、時間範圍、旅客條件與平台，產生受模板限制的研究指令

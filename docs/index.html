@@ -141,6 +141,23 @@ a{color:var(--accent2)}
   <a href="https://github.com/islanderwalk/odyssey-eye">GitHub repo</a>。</div>
 </section>
 
+
+<section class="card" aria-label="串接你的 agent">
+  <label style="margin-top:0">串接你自己的 Agent（自動化）</label>
+  <p class="hint" style="font-size:14px">不要複製貼上。把 Odyssey Eye 加進你的 agent 一次，
+  之後它自動呼叫 MCP 工具開 run、路由平台、驗證證據。你的帳號 session 與
+  Drive database 都留在你自己手上。</p>
+  <pre id="mcpconfig">git clone https://github.com/islanderwalk/odyssey-eye.git
+claude mcp add odyssey-eye -- python3 /path/to/odyssey-eye/mcp_server.py</pre>
+  <button class="btn secondary" id="copymcp">複製 MCP 安裝指令（Claude Code）</button>
+  <button class="btn secondary" id="openchatgpt" disabled>在 ChatGPT 開啟本次研究</button>
+  <button class="btn secondary" id="openclaude" disabled>在 Claude 開啟本次研究</button>
+  <div class="guard">Codex／Cursor 設定與完整架構見
+  <a href="https://github.com/islanderwalk/odyssey-eye/blob/master/docs/AGENT_INTEGRATION.md">AGENT_INTEGRATION.md</a>。
+  靜態網頁不能直接指揮你本機的 agent，這是瀏覽器安全邊界；
+  正確做法是 agent 在你的環境執行，網站只產生 run 設定。</div>
+</section>
+
 <footer>Odyssey Eye — 不只越來越會爬，而是越來越懂得辨別哪些資料值得相信。<br>
 MIT License · 每位旅人用自己的帳號與自己的 Drive database</footer>
 </main>
@@ -182,7 +199,7 @@ function instruction(s){
 function render(){
   const s=state(),e=validate(s);
   $("err").textContent=e;
-  $("copy").disabled=$("download").disabled=!!e;
+  $("copy").disabled=$("download").disabled=$("openchatgpt").disabled=$("openclaude").disabled=!!e;
   $("out").textContent=e?"填完上面的表單，這裡會即時產生研究指令。":instruction(s);}
 document.addEventListener("input",render);render();
 
@@ -199,6 +216,11 @@ $("download").onclick=()=>{
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([JSON.stringify(run,null,2)],{type:"application/json"}));
   a.download="run.json";a.click();URL.revokeObjectURL(a.href);};
+$("copymcp").onclick=async()=>{
+  await navigator.clipboard.writeText($("mcpconfig").textContent.trim());
+  $("copymcp").textContent="已複製 ✓";setTimeout(()=>$("copymcp").textContent="複製 MCP 安裝指令（Claude Code）",2000);};
+$("openchatgpt").onclick=()=>window.open("https://chatgpt.com/?q="+encodeURIComponent(instruction(state())),"_blank");
+$("openclaude").onclick=()=>window.open("https://claude.ai/new?q="+encodeURIComponent(instruction(state())),"_blank");
 </script>
 </body>
 </html>
