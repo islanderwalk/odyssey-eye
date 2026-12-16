@@ -2,6 +2,7 @@ package eye.odyssey.app;
 import android.app.Activity;
 import android.os.Bundle;
 import android.webkit.*;
+import java.util.*;
 public class MainActivity extends Activity {
   private WebView web;
   @Override protected void onCreate(Bundle b) {
@@ -14,6 +15,21 @@ public class MainActivity extends Activity {
     // Phone-IP node: platform pages load with the user's IP and session.
     // JS bridge extracts titles/links and posts evidence to the Worker.
     web.addJavascriptInterface(new Object() {
+      // Real login check: cookie NAME presence only, never values (Q technique).
+      @JavascriptInterface public boolean isLoggedIn(String platform) {
+        Map<String,String[]> need = new HashMap<>();
+        need.put("xiaohongshu", new String[]{"https://www.xiaohongshu.com","web_session"});
+        need.put("facebook", new String[]{"https://www.facebook.com","c_user"});
+        need.put("threads", new String[]{"https://www.threads.net","sessionid"});
+        need.put("instagram", new String[]{"https://www.instagram.com","sessionid"});
+        String[] cfg = need.get(platform);
+        if (cfg == null) return false;
+        String cookies = CookieManager.getInstance().getCookie(cfg[0]);
+        return cookies != null && cookies.contains(cfg[1] + "=");
+      }
+      @JavascriptInterface public void openLogin(final String url) {
+        runOnUiThread(() -> web.loadUrl(url));
+      }
       @JavascriptInterface public void submit(String platform, String json) {
         new Thread(() -> {
           try {

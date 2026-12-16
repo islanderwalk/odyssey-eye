@@ -316,9 +316,23 @@ document.querySelectorAll("[data-login]").forEach(b=>b.onclick=()=>{
   }else{
     window.open(url,"_blank");
   }
-  localStorage.setItem("oe-login-"+b.dataset.platform,"1");
-  paintLogin();
-  $("loginStatus").textContent="🟢 已登入，搜尋時將自動爬取此平台。";
+  const plat=b.dataset.platform;
+  const check=()=>{
+    if(window.OdysseyEye&&window.OdysseyEye.isLoggedIn){
+      const ok=window.OdysseyEye.isLoggedIn(plat);
+      localStorage.setItem("oe-login-"+plat,ok?"1":"0");
+      paintLogin();
+      $("loginStatus").textContent=ok?"🟢 已確認登入（cookie 驗證），搜尋時自動爬取。"
+                                     :"⚪ 尚未登入完成，登入後再點一次確認。";
+      return ok;
+    }
+    return false;
+  };
+  if(!check()){
+    $("loginStatus").textContent="登入完成後回來再點一次，App 會驗證 cookie 才亮綠燈。";
+    const iv=setInterval(()=>{if(check())clearInterval(iv);},3000);
+    setTimeout(()=>clearInterval(iv),120000);
+  }
 });
 paintLogin();
 </script>

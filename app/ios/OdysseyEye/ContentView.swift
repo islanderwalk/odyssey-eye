@@ -34,3 +34,15 @@ struct WebView: UIViewRepresentable {
 struct ContentView: View {
     var body: some View { WebView().ignoresSafeArea() }
 }
+
+// Real login check: cookie NAME presence only, never values (Q technique).
+func isLoggedIn(platform: String, completion: @escaping (Bool) -> Void) {
+    let need = ["xiaohongshu": ("xiaohongshu.com", "web_session"),
+                "facebook": ("facebook.com", "c_user"),
+                "threads": ("threads.net", "sessionid"),
+                "instagram": ("instagram.com", "sessionid")]
+    guard let (domain, name) = need[platform] else { completion(false); return }
+    WKWebsiteDataStore.default().httpCookieStore.getAllCookies { cookies in
+        completion(cookies.contains { $0.domain.contains(domain) && $0.name == name })
+    }
+}
