@@ -11,3 +11,4 @@
 - 整合 Rednote-agent 與 Q 的既有爬蟲技術：queue_state、search_ledger、
   telemetry（自適應節流）、verify 閘門、Meta GraphQL 與 PTT adapters、
   整合地圖、客製化文件與 config 範例。個人資料與原始資料集未進 repo。
+- 加 MIT 授權。

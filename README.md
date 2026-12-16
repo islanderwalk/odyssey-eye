@@ -59,3 +59,7 @@ python3 -m unittest discover -s tests
 - 憑證、cookie、session token 永不進 repo、Drive 或報告。
 - 關鍵平台無法存取時，不宣稱完成該平台研究。
 - 設計原則：不只越來越會爬，而是越來越懂得辨別哪些資料值得相信。
+
+## License
+MIT — 見 LICENSE。公開 repo 只有 owner 能直接修改；
+其他人請 fork 後開 Pull Request，由 owner 審核合併。
