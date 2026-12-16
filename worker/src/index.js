@@ -507,6 +507,19 @@ export default {
       return new Response(stream, {headers: {...cors,
         "Content-Type": "text/event-stream", "Cache-Control": "no-cache"}});
     }
+    if (url.pathname === "/evidence" && request.method === "POST") {
+      // Phone-node evidence ingest: grade + dedupe, never store credentials.
+      const body = await request.json().catch(() => ({}));
+      const items = (body.evidence || []).slice(0, 100)
+        .filter(e => e.url && e.title)
+        .map(e => ({title: String(e.title).slice(0, 120), url: String(e.url),
+                    platform: body.platform || "phone",
+                    grade: grade(String(e.url)), method: "phone_ip"}));
+      const seen = new Set();
+      const deduped = items.filter(e => !seen.has(e.url) && seen.add(e.url));
+      return Response.json({ok: true, accepted: deduped.length,
+                            evidence: deduped}, {headers: cors});
+    }
     return new Response("not found", {status: 404, headers: cors});
   }
 };
