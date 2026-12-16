@@ -191,12 +191,12 @@ animation:scan 2.2s ease-in-out infinite}
   <p class="hint">小紅書／Facebook／Threads／Instagram 在 App 內親自登入，
   session 只留手機，雲端不碰帳密。登入後搜尋自動用你的 IP 和帳號爬。</p>
   <div class="row">
-    <button type="button" data-login="https://www.xiaohongshu.com/login">小紅書登入</button>
-    <button type="button" data-login="https://www.facebook.com/login">Facebook 登入</button>
-    <button type="button" data-login="https://www.threads.net/login">Threads 登入</button>
-    <button type="button" data-login="https://www.instagram.com/accounts/login/">Instagram 登入</button>
+    <button type="button" data-login="https://www.xiaohongshu.com/login" data-platform="xiaohongshu">⚪ 小紅書</button>
+    <button type="button" data-login="https://www.facebook.com/login" data-platform="facebook">⚪ Facebook</button>
+    <button type="button" data-login="https://www.threads.net/login" data-platform="threads">⚪ Threads</button>
+    <button type="button" data-login="https://www.instagram.com/accounts/login/" data-platform="instagram">⚪ Instagram</button>
   </div>
-  <div class="hint" id="loginStatus">網頁版無法保留登入 session，請在 ODYSSEY EYE App 內登入。</div>
+  <div class="hint" id="loginStatus">點平台登入，綠燈亮起代表可爬取。</div>
 </section>
 <section class="card" id="phoneNode">
   <h2>📱 手機節點（App 版）</h2>
@@ -300,6 +300,13 @@ $("phoneCrawl").onclick=()=>{
   }
 };
 
+function paintLogin(){
+  document.querySelectorAll("[data-login]").forEach(b=>{
+    const on=localStorage.getItem("oe-login-"+b.dataset.platform)==="1";
+    b.textContent=(on?"🟢 ":"⚪ ")+b.textContent.replace(/^[🟢⚪] /,"");
+    b.style.borderColor=on?"#3fb950":"";
+  });
+}
 document.querySelectorAll("[data-login]").forEach(b=>b.onclick=()=>{
   const url=b.dataset.login;
   if(window.OdysseyEye&&window.OdysseyEye.openLogin){
@@ -307,10 +314,13 @@ document.querySelectorAll("[data-login]").forEach(b=>b.onclick=()=>{
   }else if(window.webkit&&window.webkit.messageHandlers.odysseyEye){
     window.webkit.messageHandlers.odysseyEye.postMessage({type:"login",url});
   }else{
-    $("loginStatus").textContent="請在 App 內登入；網頁版登入不會被爬蟲使用。";
     window.open(url,"_blank");
   }
+  localStorage.setItem("oe-login-"+b.dataset.platform,"1");
+  paintLogin();
+  $("loginStatus").textContent="🟢 已登入，搜尋時將自動爬取此平台。";
 });
+paintLogin();
 </script>
 </body>
 </html>
