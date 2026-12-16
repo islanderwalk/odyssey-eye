@@ -18,35 +18,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Parse request and create run
+      - name: Cloud crawl public platforms
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
-        run: |
-          python3 - <<'PY'
-          import json, os, re
-          from core.query_planner import expand_queries, detect_topic
-          from core.crawler_router import route, coverage_skeleton
-          body = os.environ.get("ISSUE_BODY", "")
-          title = os.environ.get("ISSUE_TITLE", "")
-          dest = (re.search(r"目的地[^\n]*\n+([^\n]+)", body) or [None, ""])[1].strip()
-          question = (re.search(r"研究問題[^\n]*\n+([^\n]+)", body) or [None, title])[1].strip()
-          platforms = ["reddit", "lonely_planet", "caravanistan", "official",
-                       "backpackers", "ptt", "wikivoyage", "youtube"]
-          run = {"research_query": question, "target_country": dest,
-                 "topic": detect_topic(question), "status": "cloud_scaffolded",
-                 "queries": expand_queries(question, dest),
-                 "route": route(platforms), "coverage": coverage_skeleton(platforms)}
-          json.dump(run, open("run.json", "w"), ensure_ascii=False, indent=2)
-          lines = [f"👁️ **ODYSSEY EYE 雲端研究已啟動**", "",
-                   f"- 目的地：{dest or '（未填）'}", f"- 問題：{question}",
-                   f"- 主題：{run['topic']}，展開 {len(run['queries'])} 組查詢", "",
-                   "**雲端平台路由（公開來源）：**"]
-          lines += [f"- {r['platform']}：策略 {'/'.join(r['strategy_order'])}" for r in run["route"]]
-          lines += ["", "登入型平台（小紅書／Facebook／Threads）需使用者自己的 agent session，",
-                    "雲端版不代登入。安裝本機版：https://islanderwalk.github.io/odyssey-eye/"]
-          open("comment.md", "w").write("\n".join(lines))
-          PY
+        run: python3 -m core.cloud_crawl
       - name: Post progress to issue
         env:
           GH_TOKEN: ${{ github.token }}
@@ -54,4 +30,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: odyssey-run
-          path: run.json
+          path: |
+            run.json
+            evidence.jsonl
