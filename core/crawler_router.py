@@ -17,6 +17,9 @@ PLATFORMS = {
     "wechat_public": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/chinese_platforms.md", "auth": "none"},
     "ptt": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/ptt.md",
             "auth": "none", "notes": "index 回翻、20 槽 invariant、刪文 404；見 adapters/ptt.md（整合自 Q）。"},
+    "dcard": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/chinese_platforms.md", "auth": "none"},
+    "google_maps": {"group": "forums", "strategies": ["B"], "adapter": "adapters/travel_forums.md",
+                    "auth": "none", "notes": "評論為留言級證據，查評論日期與是否親訪。"},
     "bilibili": {"group": "chinese", "strategies": ["B", "C"], "adapter": "adapters/chinese_platforms.md",
                  "auth": "none", "notes": "影片字幕與留言分開擷取；標題黨不等於實測。"},
     # International social

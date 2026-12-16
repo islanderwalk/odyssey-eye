@@ -85,17 +85,40 @@ a{color:var(--accent2)}
     <option>其他（在問題裡註明護照與條件）</option>
   </select>
 
-  <label>搜尋平台 <span class="hint">（至少選一個）</span></label>
+  <label>搜尋平台 <span class="hint">（至少選一個；標籤為路由／session 類型）</span></label>
+  <div class="hint" style="margin:4px 0">中文平台</div>
   <div class="row" id="platforms">
-    <label class="chip"><input type="checkbox" value="小紅書" checked>小紅書</label>
-    <label class="chip"><input type="checkbox" value="Facebook 社團" checked>Facebook</label>
-    <label class="chip"><input type="checkbox" value="Threads" checked>Threads</label>
-    <label class="chip"><input type="checkbox" value="Reddit" checked>Reddit</label>
-    <label class="chip"><input type="checkbox" value="Lonely Planet" checked>Lonely Planet</label>
-    <label class="chip"><input type="checkbox" value="Caravanistan" checked>Caravanistan</label>
-    <label class="chip"><input type="checkbox" value="背包客棧" checked>背包客棧</label>
-    <label class="chip"><input type="checkbox" value="PTT">PTT</label>
-    <label class="chip"><input type="checkbox" value="官方來源" checked>官方來源</label>
+    <label class="chip"><input type="checkbox" value="小紅書" data-key="xiaohongshu" data-route="D 自己的登入 session" checked>小紅書 · 登入</label>
+    <label class="chip"><input type="checkbox" value="背包客棧" data-key="backpackers_tw" data-route="B 公開擷取" checked>背包客棧 · 公開</label>
+    <label class="chip"><input type="checkbox" value="PTT" data-key="ptt" data-route="B 公開擷取">PTT · 公開</label>
+    <label class="chip"><input type="checkbox" value="Dcard" data-key="dcard" data-route="B 公開擷取">Dcard · 公開</label>
+    <label class="chip"><input type="checkbox" value="馬蜂窩" data-key="mafengwo" data-route="B 公開擷取">馬蜂窩 · 公開</label>
+    <label class="chip"><input type="checkbox" value="知乎" data-key="zhihu" data-route="B 公開擷取">知乎 · 公開</label>
+    <label class="chip"><input type="checkbox" value="百度貼吧" data-key="tieba" data-route="B 公開擷取">貼吧 · 公開</label>
+    <label class="chip"><input type="checkbox" value="微信公開文章" data-key="wechat_public" data-route="B 公開擷取">微信 · 公開</label>
+    <label class="chip"><input type="checkbox" value="Bilibili" data-key="bilibili" data-route="B 公開擷取">Bilibili · 公開</label>
+  </div>
+  <div class="hint" style="margin:10px 0 4px">國際社群</div>
+  <div class="row" id="platforms2">
+    <label class="chip"><input type="checkbox" value="Facebook 社團" data-key="facebook" data-route="D 自己的登入 session（僅已加入社團）" checked>Facebook · 登入</label>
+    <label class="chip"><input type="checkbox" value="Threads" data-key="threads" data-route="D 自己的登入 session" checked>Threads · 登入</label>
+    <label class="chip"><input type="checkbox" value="Instagram" data-key="instagram" data-route="D 自己的登入 session">Instagram · 登入</label>
+    <label class="chip"><input type="checkbox" value="Reddit" data-key="reddit" data-route="A 公開 API" checked>Reddit · API</label>
+    <label class="chip"><input type="checkbox" value="YouTube" data-key="youtube" data-route="A 公開 API／字幕">YouTube · API</label>
+    <label class="chip"><input type="checkbox" value="X / Twitter" data-key="x_twitter" data-route="B 公開擷取">X · 公開</label>
+    <label class="chip"><input type="checkbox" value="Telegram 公開頻道" data-key="telegram_public" data-route="B 公開擷取">Telegram · 公開</label>
+  </div>
+  <div class="hint" style="margin:10px 0 4px">論壇與官方</div>
+  <div class="row" id="platforms3">
+    <label class="chip"><input type="checkbox" value="Lonely Planet" data-key="lonely_planet" data-route="B 公開擷取" checked>Lonely Planet · 公開</label>
+    <label class="chip"><input type="checkbox" value="Caravanistan" data-key="caravanistan" data-route="B 公開擷取" checked>Caravanistan · 公開</label>
+    <label class="chip"><input type="checkbox" value="TripAdvisor" data-key="tripadvisor" data-route="B 公開擷取">TripAdvisor · 公開</label>
+    <label class="chip"><input type="checkbox" value="Google Maps 評論" data-key="google_maps" data-route="B 公開擷取">Google Maps · 公開</label>
+    <label class="chip"><input type="checkbox" value="Horizons Unlimited" data-key="horizons_unlimited" data-route="B 公開擷取">Horizons Unlimited · 公開</label>
+    <label class="chip"><input type="checkbox" value="Wikivoyage" data-key="wikivoyage" data-route="A 公開 API">Wikivoyage · API</label>
+    <label class="chip"><input type="checkbox" value="FlyerTalk" data-key="flyertalk" data-route="B 公開擷取">FlyerTalk · 公開</label>
+    <label class="chip"><input type="checkbox" value="獨立旅行部落格" data-key="independent_blogs" data-route="B 公開擷取">部落格 · 公開</label>
+    <label class="chip"><input type="checkbox" value="官方來源" data-key="official" data-route="B 官方網站" checked>官方來源</label>
   </div>
 
   <label for="depth">研究深度</label>
@@ -140,7 +163,8 @@ function state(){
   return{dest:$("dest").value.trim(),q:$("q").value.trim(),
     range:document.querySelector("input[name=range]:checked").value,
     traveler:$("traveler").value,depth:$("depth").value,
-    platforms:[...document.querySelectorAll("#platforms input:checked")].map(i=>i.value)};}
+    platforms:[...document.querySelectorAll("input[data-key]:checked")].map(i=>i.value),
+    routing:[...document.querySelectorAll("input[data-key]:checked")].map(i=>({platform:i.dataset.key,label:i.value,route:i.dataset.route}))};}
 function validate(s){
   if(!s.dest)return"請填目的地。";
   if(s.q.length<10)return"問題至少 10 個字，問一件能查證的事。";
@@ -154,7 +178,7 @@ function instruction(s){
 時間：${s.range}
 旅客條件：${s.traveler}
 研究深度：${s.depth}
-搜尋${s.platforms.join("、")}。使用授權登入或公開 API，重用 GitHub repo islanderwalk/odyssey-eye 的爬蟲能力（SKILL.md、adapters、core），提取第一手正反案例，證據分級 A–E、去重、交叉驗證，附原始連結、平台覆蓋率與爬蟲優化報告。官方規定與現場實測分開，發文日與事件日分開，缺欄位標 null，查不到明說查不到，不繞過存取控制。結果存入我自己的 Drive database（Travel-Intelligence-Agent-DB）。`;}
+搜尋${s.platforms.join("、")}。平台路由／session：${s.routing.map(r=>r.label+"＝"+r.route).join("；")}。登入型平台只用我自己的帳號 session，未加入的私人社團不繞過。使用授權登入或公開 API，重用 GitHub repo islanderwalk/odyssey-eye 的爬蟲能力（SKILL.md、adapters、core），提取第一手正反案例，證據分級 A–E、去重、交叉驗證，附原始連結、平台覆蓋率與爬蟲優化報告。官方規定與現場實測分開，發文日與事件日分開，缺欄位標 null，查不到明說查不到，不繞過存取控制。結果存入我自己的 Drive database（Travel-Intelligence-Agent-DB）。`;}
 function render(){
   const s=state(),e=validate(s);
   $("err").textContent=e;
@@ -169,7 +193,7 @@ $("copy").onclick=async()=>{
 $("download").onclick=()=>{
   const s=state();
   const run={research_query:s.q,target_country:s.dest,date_range:s.range,
-    traveler_profile:s.traveler,research_depth:s.depth,platforms:s.platforms,
+    traveler_profile:s.traveler,research_depth:s.depth,platforms:s.platforms,routing:s.routing,
     output_language:"zh-TW",status:"scaffolded_not_executed",
     database:"Google Drive: Travel-Intelligence-Agent-DB/"};
   const a=document.createElement("a");
