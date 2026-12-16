@@ -174,51 +174,19 @@ animation:scan 2.2s ease-in-out infinite}
 </section>
 
 <section class="card" aria-label="AI 深度搜尋">
-  <button class="btn primary" id="deepsearch" disabled style="font-size:20px;padding:20px;background:var(--accent);color:#171106">👁️ AI 深度搜尋</button>
+  <button class="btn primary" id="deepsearch" disabled style="font-size:20px;padding:20px;background:var(--accent);color:#171106">👁️ AI 深度搜尋（雲端）</button>
   <button class="btn primary" id="cloudsearch" disabled style="margin-top:12px;background:linear-gradient(90deg,#6ea8fe,#f5c451);color:#10131a">☁️ 雲端深度搜尋（免安裝）</button>
   <div class="hint" style="text-align:center">免 GitHub、免安裝；雲端查公開平台，登入型平台不代登入</div>
-  <div class="hint" id="bridgestatus" style="text-align:center;margin-top:10px">正在偵測你的本機 agent bridge…</div>
-  <pre id="console" style="display:none"></pre>
-  <div class="row" style="margin-top:12px">
-    <button class="btn secondary" id="copy" disabled style="flex:1">複製指令</button>
-    <button class="btn secondary" id="download" disabled style="flex:1">下載 run.json</button>
-  </div>
-  <div class="guard">按下後連接你本機的 Odyssey Eye bridge，逐平台顯示路由與進度，
-  run 寫入你自己的 agent queue 執行。只查公開或你有權存取的內容；
+    <pre id="console" style="display:none"></pre>
+    <div class="guard">按下後雲端即時爬取公開來源，逐筆顯示進度與證據。只查公開或你有權存取的內容；
   不繞過登入牆、私人社團或存取控制；不在此輸入密碼、卡號或護照號碼；
-  證據分級 A–E，查不到要明說。完整流程見
-  <a href="https://github.com/islanderwalk/odyssey-eye">GitHub repo</a>。</div>
+  證據分級 A–E，查不到要明說。</div>
 </section>
 
 
-<section class="card" aria-label="串接你的 agent">
-  <label style="margin-top:0">串接你自己的 Agent（自動化）</label>
-  <p class="hint" style="font-size:14px">不要複製貼上。把 Odyssey Eye 加進你的 agent 一次，
-  之後它自動呼叫 MCP 工具開 run、路由平台、驗證證據。你的帳號 session 與
-  Drive database 都留在你自己手上。</p>
-  <pre id="mcpconfig">curl -fsSL https://raw.githubusercontent.com/islanderwalk/odyssey-eye/master/install.sh | bash</pre>
-  <button class="btn secondary" id="copymcp">複製一鍵安裝指令</button>
-  
-  <div class="row" style="flex-wrap:wrap">
-    <a class="btn secondary" style="flex:1;text-align:center;text-decoration:none"
-       href="cursor://anysphere.cursor-deeplink/mcp/install?name=odyssey-eye&config=eyJjb21tYW5kIjogInB5dGhvbjMiLCAiYXJncyI6IFsifi9vZHlzc2V5LWV5ZS9tY3Bfc2VydmVyLnB5Il19">⚡ Cursor 一鍵安裝</a>
-    <button class="btn secondary" id="dlmac" style="flex:1">⬇️ macOS 安裝檔（雙擊）</button>
-    <button class="btn secondary" id="dlwin" style="flex:1">⬇️ Windows 安裝檔（雙擊）</button>
-    <button class="btn secondary" id="agentinstall" style="flex:1">🤖 讓你的 Agent 自動安裝</button>
-  </div>
-  <p class="hint">瀏覽器不能直接在你的電腦執行指令，這是安全邊界；
-  上面四種都是一鍵：深連結喚起編輯器安裝、下載檔雙擊執行、
-  或把安裝任務交給你的 agent 自己完成。</p>
-<button class="btn secondary" id="openchatgpt" disabled>在 ChatGPT 開啟本次研究</button>
-  <button class="btn secondary" id="openclaude" disabled>在 Claude 開啟本次研究</button>
-  <div class="guard">Codex／Cursor 設定與完整架構見
-  <a href="https://github.com/islanderwalk/odyssey-eye/blob/master/docs/AGENT_INTEGRATION.md">AGENT_INTEGRATION.md</a>。
-  靜態網頁不能直接指揮你本機的 agent，這是瀏覽器安全邊界；
-  正確做法是 agent 在你的環境執行，網站只產生 run 設定。</div>
-</section>
 
-<footer>Odyssey Eye — 不只越來越會爬，而是越來越懂得辨別哪些資料值得相信。<br>
-MIT License · 每位旅人用自己的帳號與自己的 Drive database</footer>
+
+<footer>ODYSSEY EYE · AI Travel Intelligence</footer>
 </main>
 
 <script>
@@ -254,79 +222,15 @@ function instruction(s){
 時間：${s.range}
 旅客條件：${s.traveler}
 研究深度：${s.depth}
-搜尋${s.platforms.join("、")}。平台路由／session：${s.routing.map(r=>r.label+"＝"+r.route).join("；")}。登入型平台只用我自己的帳號 session，未加入的私人社團不繞過。使用授權登入或公開 API，重用 GitHub repo islanderwalk/odyssey-eye 的爬蟲能力（SKILL.md、adapters、core），提取第一手正反案例，證據分級 A–E、去重、交叉驗證，附原始連結、平台覆蓋率與爬蟲優化報告。官方規定與現場實測分開，發文日與事件日分開，缺欄位標 null，查不到明說查不到，不繞過存取控制。結果存入我自己的 Drive database（Travel-Intelligence-Agent-DB）。`;}
+搜尋${s.platforms.join("、")}。平台路由／session：${s.routing.map(r=>r.label+"＝"+r.route).join("；")}。登入型平台只用我自己的帳號 session，未加入的私人社團不繞過。使用授權登入或公開 API，，提取第一手正反案例，證據分級 A–E、去重、交叉驗證，附原始連結、平台覆蓋率與爬蟲優化報告。官方規定與現場實測分開，發文日與事件日分開，缺欄位標 null，查不到明說查不到，不繞過存取控制。結果存入我自己的 Drive database（Travel-Intelligence-Agent-DB）。`;}
 function render(){
   const s=state(),e=validate(s);
   $("err").textContent=e;
-  $("copy").disabled=$("download").disabled=$("openchatgpt").disabled=$("openclaude").disabled=!!e;
+  
   $("deepsearch").disabled=$("cloudsearch").disabled=!!e;}
 document.addEventListener("input",render);render();
 
-$("copy").onclick=async()=>{
-  await navigator.clipboard.writeText(instruction(state()));
-  $("copy").textContent="已複製 ✓ 貼給你的 AI agent 執行";
-  setTimeout(()=>$("copy").textContent="複製研究指令",2500);};
-$("download").onclick=()=>{
-  const s=state();
-  const run={research_query:s.q,target_country:s.dest,date_range:s.range,
-    traveler_profile:s.traveler,research_depth:s.depth,platforms:s.platforms,routing:s.routing,
-    output_language:"zh-TW",status:"scaffolded_not_executed",
-    database:"Google Drive: Travel-Intelligence-Agent-DB/"};
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(run,null,2)],{type:"application/json"}));
-  a.download="run.json";a.click();URL.revokeObjectURL(a.href);};
-$("copymcp").onclick=async()=>{
-  await navigator.clipboard.writeText($("mcpconfig").textContent.trim());
-  $("copymcp").textContent="已複製 ✓";setTimeout(()=>$("copymcp").textContent="複製一鍵安裝指令",2000);};
-$("openchatgpt").onclick=()=>window.open("https://chatgpt.com/?q="+encodeURIComponent(instruction(state())),"_blank");
-$("openclaude").onclick=()=>window.open("https://claude.ai/new?q="+encodeURIComponent(instruction(state())),"_blank");
-
-const BRIDGE="http://127.0.0.1:8765";
-async function checkBridge(){
-  try{const r=await fetch(BRIDGE+"/health",{signal:AbortSignal.timeout(1500)});
-    $("bridgestatus").innerHTML=r.ok?'<span class="ok">● 已連接你的本機 agent bridge</span>':"bridge 回應異常";
-    return r.ok;
-  }catch{ $("bridgestatus").innerHTML="○ 未連接本機 bridge — 先安裝：<code>curl -fsSL https://raw.githubusercontent.com/islanderwalk/odyssey-eye/master/install.sh | bash</code>，再執行 <code>python3 -m core.bridge</code>";
-    return false;}}
-checkBridge();
-$("deepsearch").onclick=async()=>{
-  const s=state(),box=$("console");
-  box.style.display="block";box.innerHTML="";
-  const log=m=>{const d=document.createElement("div");d.className="logline";d.textContent=m;box.appendChild(d);box.scrollTop=box.scrollHeight;};
-  log("👁️ AI 深度搜尋啟動");
-  log(`目的地：${s.dest}｜問題：${s.q}`);
-  log(`平台：${s.platforms.join("、")}`);
-  if(!await checkBridge()){
-    log("⚠️ 找不到本機 bridge，無法真的開始爬取（不假裝執行）。");
-    log("安裝後執行 python3 -m core.bridge，再按一次。");
-    log("或用下方按鈕在 ChatGPT／Claude 開啟本次研究。");
-    return;}
-  log("連接 bridge 中…");
-  const resp=await fetch(BRIDGE+"/run",{method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({destination:s.dest,question:s.q,range:s.range,
-      traveler:s.traveler,depth:s.depth,
-      platforms:s.routing.map(r=>r.platform)})});
-  const reader=resp.body.getReader(),dec=new TextDecoder();let buf="";
-  for(;;){const{done,value}=await reader.read();if(done)break;
-    buf+=dec.decode(value,{stream:true});
-    const parts=buf.split("\n\n");buf=parts.pop();
-    for(const part of parts){
-      if(part.startsWith("data: ")){
-        const ev=JSON.parse(part.slice(6));
-        log((ev.stage==="done"?"✅ ":"🔎 ")+ev.message);}}}
-};
-
-function downloadFile(name,content){
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([content],{type:"text/plain"}));
-  a.download=name;a.click();}
-$("dlmac").onclick=()=>downloadFile("install-odyssey-eye.command",
-"#!/bin/bash\ncurl -fsSL https://raw.githubusercontent.com/islanderwalk/odyssey-eye/master/install.sh | bash\ncd ~/odyssey-eye && python3 -m core.bridge\n");
-$("dlwin").onclick=()=>downloadFile("install-odyssey-eye.bat",
-"@echo off\r\ngit clone https://github.com/islanderwalk/odyssey-eye.git %USERPROFILE%\\odyssey-eye\r\ncd %USERPROFILE%\\odyssey-eye\r\npython -m core.bridge\r\npause\r\n");
-$("agentinstall").onclick=()=>window.open("https://claude.ai/new?q="+
-encodeURIComponent("幫我安裝 Odyssey Eye：執行 curl -fsSL https://raw.githubusercontent.com/islanderwalk/odyssey-eye/master/install.sh | bash，安裝後啟動 python3 -m core.bridge，並確認 MCP 工具 odyssey_create_run 可用。之後我說「爬蟲查」就用這套管線。"),"_blank");
+$("deepsearch").onclick=()=>$("cloudsearch").click();
 
 $("cloudsearch").onclick=async()=>{
   const s=state(),box=$("console");
