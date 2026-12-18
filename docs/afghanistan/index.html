@@ -1448,7 +1448,7 @@ if(jsalert)jsalert.hidden=true;
 </script>
 <script>
 (function(){var W="https://afghanistan-analytics.islanderwalk-tools.workers.dev";var p=new URLSearchParams(location.search);if(p.has("stats"))return;var t=Date.now();
-function send(d){var b=JSON.stringify({src:p.get("src")||"direct",path:location.pathname,dwell:d||0,lang:navigator.language||"",screen:screen.width+"x"+screen.height});
+function send(d){var b=JSON.stringify({src:p.get("src")||(/instagram/i.test(document.referrer)?"bio":"direct"),path:location.pathname,dwell:d||0,lang:navigator.language||"",screen:screen.width+"x"+screen.height});
 if(navigator.sendBeacon)navigator.sendBeacon(W+"/collect",b);else fetch(W+"/collect",{method:"POST",body:b,keepalive:true});}
 send(0);addEventListener("pagehide",function(){send(Math.round((Date.now()-t)/1000));});})();
 </script>
