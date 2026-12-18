@@ -764,18 +764,18 @@ html[lang="ru"] .ctrlbar .layerbar button{font-size:11.5px;padding:0 8px}
 .mapbox.mode-permit .plabel:not(.permit-lbl),.mapbox.mode-permit .hlabel,.mapbox.mode-permit .tlabel{display:none}
 .mapbox:not(.mode-permit) .permit-lbl{display:none}
 .mapbox.mode-permit .permit-lbl{display:block;font-size:11.5px;font-weight:800}
-/* Permit 各省專屬色（只在 Permit 模式生效，其他模式不動） */
-.mapbox.mode-permit [data-province="kunduz"]{--prov:#0f766e}
-.mapbox.mode-permit [data-province="balkh"]{--prov:#2563eb}
-.mapbox.mode-permit [data-province="samangan"]{--prov:#7c3aed}
-.mapbox.mode-permit [data-province="kabul"]{--prov:#dc2626}
-.mapbox.mode-permit [data-province="bamiyan"]{--prov:#db2777}
-.mapbox.mode-permit [data-province="baghlan"]{--prov:#ea580c}
-.mapbox.mode-permit [data-province="ghazni"]{--prov:#65a30d}
-.mapbox.mode-permit [data-province="kandahar"]{--prov:#854d0e}
-.mapbox.mode-permit [data-province="jalalabad"]{--prov:#0891b2}
-.mapbox.mode-permit [data-province="herat"]{--prov:#4f46e5}
-.mapbox.mode-permit [data-province] .dotc{fill:var(--prov)}
+/* 各省專屬色：景點模式與 Permit 模式共用（交通菱形/住宿方點無 data-province，不受影響） */
+.mapbox [data-province="kunduz"]{--prov:#0f766e}
+.mapbox [data-province="balkh"]{--prov:#2563eb}
+.mapbox [data-province="samangan"]{--prov:#7c3aed}
+.mapbox [data-province="kabul"]{--prov:#dc2626}
+.mapbox [data-province="bamiyan"]{--prov:#db2777}
+.mapbox [data-province="baghlan"]{--prov:#ea580c}
+.mapbox [data-province="ghazni"]{--prov:#65a30d}
+.mapbox [data-province="kandahar"]{--prov:#854d0e}
+.mapbox [data-province="jalalabad"]{--prov:#0891b2}
+.mapbox [data-province="herat"]{--prov:#4f46e5}
+.mapbox.mode-permit [data-province] .dotc,.mapbox.mode-sight .cat-sight[data-province] .dotc{fill:var(--prov)}
 .mapbox.mode-permit [data-province] .permit-lbl{fill:var(--prov)}
 .mapbox.mode-permit [data-permit="permit-must"] .dotc{r:13px}
 .mapbox.full.mode-permit [data-permit="permit-must"] .dotc{r:20px}
@@ -785,9 +785,9 @@ html[lang="ru"] .ctrlbar .layerbar button{font-size:11.5px;padding:0 8px}
 .mapbox .pt:not(.on) .plabel.minor,.mapbox .pt:not(.on) .plabel.lbl-2nd,.mapbox .pt:not(.on) .plabel.lbl-low{display:none}
 .mapbox.mode-trans .cat-trans .plabel.lbl-low{display:block}
 .mapbox.mode-permit .permit-lbl{display:block}
-/* 圖例只在 Permit 模式出現 */
+/* 圖例在景點與 Permit 模式出現 */
 .legend{display:none}
-main:has(.mapbox.mode-permit) .legend{display:flex}
+main:has(.mapbox.mode-permit) .legend,main:has(.mapbox.mode-sight) .legend{display:flex}
 </style>
 </head>
 <body>
@@ -894,18 +894,18 @@ setTimeout(function(){
 <g class="pt cat-trans" data-i="13"><circle cx="458" cy="92" r="30" fill="transparent"/><polygon class="dotc dia" points="458,81 469,92 458,103 447,92" fill="#db2777"/><text x="472" y="84" class="plabel minor lbl-low" style="fill:#db2777;font-size:13px">shared taxi 約1h</text></g>
 <g class="pt cat-trans" data-i="14"><circle cx="450" cy="158" r="30" fill="transparent"/><polygon class="dotc dia" points="450,147 461,158 450,169 439,158" fill="#db2777"/><text x="464" y="166" class="plabel minor lbl-low" style="fill:#db2777">Kunduz taxi</text></g>
 <!-- Kabul 市內小點群（阿富汗段才顯示，無標籤避免重疊） -->
-<g class="pt small north-only cat-sight" data-i="15"><circle cx="404" cy="256" r="18" fill="transparent"/><circle class="dotc" cx="404" cy="256" fill="#7c6aae"/></g>
-<g class="pt small north-only cat-sight" data-i="16"><circle cx="404" cy="294" r="18" fill="transparent"/><circle class="dotc" cx="404" cy="294" fill="#7c6aae"/></g>
-<g class="pt small north-only cat-sight" data-i="17"><circle cx="444" cy="250" r="18" fill="transparent"/><circle class="dotc" cx="444" cy="250" fill="#7c6aae"/></g>
-<g class="pt small north-only cat-sight" data-i="18"><circle cx="436" cy="292" r="18" fill="transparent"/><circle class="dotc" cx="436" cy="292" fill="#7c6aae"/></g>
-<g class="pt small north-only cat-sight" data-i="19"><circle cx="398" cy="272" r="18" fill="transparent"/><circle class="dotc" cx="398" cy="272" fill="#7c6aae"/></g>
-<g class="pt small north-only cat-sight" data-i="20"><circle cx="420" cy="310" r="18" fill="transparent"/><circle class="dotc" cx="420" cy="310" fill="#7c6aae"/></g>
+<g class="pt small north-only cat-sight" data-i="15" data-province="kabul"><circle cx="404" cy="256" r="18" fill="transparent"/><circle class="dotc" cx="404" cy="256" fill="#7c6aae"/></g>
+<g class="pt small north-only cat-sight" data-i="16" data-province="kabul"><circle cx="404" cy="294" r="18" fill="transparent"/><circle class="dotc" cx="404" cy="294" fill="#7c6aae"/></g>
+<g class="pt small north-only cat-sight" data-i="17" data-province="kabul"><circle cx="444" cy="250" r="18" fill="transparent"/><circle class="dotc" cx="444" cy="250" fill="#7c6aae"/></g>
+<g class="pt small north-only cat-sight" data-i="18" data-province="kabul"><circle cx="436" cy="292" r="18" fill="transparent"/><circle class="dotc" cx="436" cy="292" fill="#7c6aae"/></g>
+<g class="pt small north-only cat-sight" data-i="19" data-province="kabul"><circle cx="398" cy="272" r="18" fill="transparent"/><circle class="dotc" cx="398" cy="272" fill="#7c6aae"/></g>
+<g class="pt small north-only cat-sight" data-i="20" data-province="kabul"><circle cx="420" cy="310" r="18" fill="transparent"/><circle class="dotc" cx="420" cy="310" fill="#7c6aae"/></g>
 <!-- Ghazni 周邊小點 -->
-<g class="pt small north-only cat-sight" data-i="21"><circle cx="372" cy="340" r="18" fill="transparent"/><circle class="dotc" cx="372" cy="340" fill="#7c6aae"/><text x="362" y="345" class="plabel minor lbl-2nd" text-anchor="end">坦克墳場</text></g>
-<g class="pt small north-only cat-sight" data-i="22"><circle cx="420" cy="350" r="18" fill="transparent"/><circle class="dotc" cx="420" cy="350" fill="#7c6aae"/><text x="430" y="355" class="plabel minor lbl-2nd">Sardar 佛寺</text></g>
+<g class="pt small north-only cat-sight" data-i="21" data-province="ghazni"><circle cx="372" cy="340" r="18" fill="transparent"/><circle class="dotc" cx="372" cy="340" fill="#7c6aae"/><text x="362" y="345" class="plabel minor lbl-2nd" text-anchor="end">坦克墳場</text></g>
+<g class="pt small north-only cat-sight" data-i="22" data-province="ghazni"><circle cx="420" cy="350" r="18" fill="transparent"/><circle class="dotc" cx="420" cy="350" fill="#7c6aae"/><text x="430" y="355" class="plabel minor lbl-2nd">Sardar 佛寺</text></g>
 <!-- Bamiyan 周邊小點 -->
-<g class="pt small north-only cat-sight" data-i="23"><circle cx="384" cy="264" r="18" fill="transparent"/><circle class="dotc" cx="384" cy="264" fill="#7c6aae"/></g>
-<g class="pt small north-only cat-sight" data-i="24"><circle cx="458" cy="272" r="18" fill="transparent"/><circle class="dotc" cx="458" cy="272" fill="#7c6aae"/></g>
+<g class="pt small north-only cat-sight" data-i="23" data-province="bamiyan"><circle cx="384" cy="264" r="18" fill="transparent"/><circle class="dotc" cx="384" cy="264" fill="#7c6aae"/></g>
+<g class="pt small north-only cat-sight" data-i="24" data-province="kabul"><circle cx="458" cy="272" r="18" fill="transparent"/><circle class="dotc" cx="458" cy="272" fill="#7c6aae"/></g>
 <!-- shared taxi 交通點 -->
 <g class="pt north-only cat-trans" data-i="25"><circle cx="352" cy="124" r="24" fill="transparent"/><polygon class="dotc dia" points="352,114 362,124 352,134 342,124" fill="#db2777"/><text x="357" y="96" class="plabel minor lbl-low" text-anchor="middle" style="fill:#db2777;font-size:13.5px">Mazar<tspan x="357" dy="16">shared taxi</tspan></text></g>
 <g class="pt north-only cat-trans" data-i="26"><circle cx="382" cy="184" r="24" fill="transparent"/><polygon class="dotc dia" points="382,174 392,184 382,194 372,184" fill="#db2777"/><text x="396" y="204" class="plabel minor lbl-low" style="fill:#db2777;font-size:13.5px">Aybak shared taxi</text></g>
