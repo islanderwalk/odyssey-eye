@@ -1,4 +1,12 @@
 # Changelog
+## Unreleased — 2026-12-18
+- 影片區塊預設開：口播轉寫進證據管線。小紅書（及 Bilibili/YouTube）
+  搜尋同時爬視頻分頁，影片下載音軌、字幕三層（平台手動→自動→
+  faster-whisper 本地轉寫）、轉寫稿全文搜關鍵詞附時間戳，覆蓋表
+  新增 video_section 欄位。新增 core/video_transcript.py、
+  tests/test_video_transcript.py、docs/VIDEO_SECTION.md；前端小紅書
+  勾選旁加「含影片口播」開關預設開。原始影片/轉寫不進 repo。
+
 ## v1.0.0 — 2026-12-16
 - 初版：Master Prompt、平台註冊表與 adapters、query planner、
   evidence schema 與 A–E 分級、9 項 metrics、self-improvement loop、

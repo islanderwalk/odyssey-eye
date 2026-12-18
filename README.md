@@ -80,3 +80,8 @@ python3 -m unittest discover -s tests
 ## License
 MIT — 見 LICENSE。公開 repo 只有 owner 能直接修改；
 其他人請 fork 後開 Pull Request，由 owner 審核合併。
+
+
+## 影片區塊（預設開）
+
+勾選平台預設含影片口播：視頻分頁同時爬、下載音軌、字幕三層（平台字幕→自動字幕→faster-whisper 本地轉寫）、轉寫稿全文搜關鍵詞。未跑影片區塊必須明說。詳見 [docs/VIDEO_SECTION.md](docs/VIDEO_SECTION.md)。

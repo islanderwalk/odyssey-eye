@@ -14,3 +14,15 @@ Discovery 先行（站內搜尋拿 token 連結）、queue 狀態機管理逐篇
 （core/queue_state.py）、search ledger 留痕（core/search_ledger.py）、
 date registry 分開發文日與事件日、kb 索引誠實標示 summary_only。
 上游授權：GPL 專案只作設計參考不 vendoring（見 docs/INTEGRATION_MAP.md）。
+
+
+## 影片區塊（預設開）
+搜尋同時爬圖文與視頻分頁，不用等使用者提醒。影片筆記下載音軌
+（最小流即可，重點是音軌）、字幕三層（平台手動字幕→自動字幕→
+faster-whisper 本地轉寫）、關鍵詞在轉寫稿全文搜（不只標題/正文/
+留言），命中附時間戳，低信心段標 uncertain。口播證據預設 D 級
+（content_kind=video_spoken），覆蓋表填 VideoCoverage 欄位
+（搜幾組詞、看多少影片標題、轉寫幾支、命中幾支、失敗原因）。
+雲端爬不了登入型小紅書時標 phone_node_required：手機節點做影片
+發現、轉寫在本機跑，不假裝雲端能跑 Whisper。詳見
+docs/VIDEO_SECTION.md 與 core/video_transcript.py。

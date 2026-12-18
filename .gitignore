@@ -6,3 +6,8 @@ __pycache__/
 *token*
 reports/*/evidence_lane_*.jsonl
 .DS_Store
+*.mp4
+*.wav
+*.transcript.json
+.venv/
+models/
