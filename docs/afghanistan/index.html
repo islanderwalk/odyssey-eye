@@ -708,7 +708,7 @@ html[lang="ur"] .acc-title{line-height:1.6}
   .heropanel .herosub{font-size:12.5px;line-height:1.5;margin-top:3px}
   .langbar button{font-size:11.5px;padding:2px 9px}
 }
-/* ---------- 統計小版面（?stats + 金鑰才顯示） ---------- */
+/* ---------- 統計小版面（?stats 直接顯示） ---------- */
 .stats{margin:14px 0 4px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px 12px 12px;font-size:12.5px}
 .stats[hidden]{display:none}
 .stats h2{margin:0 0 9px;font-size:14px;line-height:1.3}
@@ -1040,11 +1040,8 @@ setTimeout(function(){
 
 <section class="stats" id="stats" hidden data-no-i18n aria-label="訪問統計">
   <h2>訪問統計</h2>
-  <div id="stats-gate">
-    <div class="gate"><input type="password" id="stats-key" placeholder="金鑰" autocomplete="off" aria-label="金鑰"><button type="button" id="stats-go">查看</button></div>
-    <p class="msg" id="stats-msg"></p>
-  </div>
-  <div id="stats-dash" hidden>
+  <p class="msg" id="stats-msg"></p>
+  <div id="stats-dash">
     <div class="kpis">
       <div class="kpi"><span class="k">總訪問</span><span class="v" id="st-total">—</span></div>
       <div class="kpi"><span class="k">今日</span><span class="v" id="st-today">—</span></div>
@@ -1123,13 +1120,13 @@ function show(i){
   card.classList.toggle('multi',!!d.imgs);
   if(d.imgs){
     photo='<div class="photos">'+d.imgs.map(function(im){
-      return '<figure><img src="'+im.src+'" alt="'+tr(im.cap)+' '+U('photo')+'"><figcaption>'+tr(im.cap)+'</figcaption></figure>';
+      return '<figure><img data-img="'+im.src+'" src="" alt="'+tr(im.cap)+' '+U('photo')+'"><figcaption>'+tr(im.cap)+'</figcaption></figure>';
     }).join('')+'</div>'
     +'<div class="photodots">'+d.imgs.map(function(im,k){
       return '<button type="button" data-k="'+k+'" class="'+(k===0?'on':'')+'" aria-label="'+tr(im.cap)+'"><i></i></button>';
     }).join('')+'</div>';
   }else if(d.img){
-    photo='<figure class="hero-photo"><img src="'+d.img+'" alt="'+tr(d.name)+' '+U('photo')+'"></figure>';
+    photo='<figure class="hero-photo"><img data-img="'+d.img+'" src="" alt="'+tr(d.name)+' '+U('photo')+'"></figure>';
   }else{
     photo='<div class="nophoto">'+U('nophoto')+'</div>';
   }
@@ -1385,15 +1382,15 @@ if(location.hash==='#border-steps'||location.hash==='#sos-acc'||location.hash===
   if(target&&!target.closest('.acc').classList.contains('open'))accToggle(target,'main > .acc','.acc');
 }
 
-/* ---------- 訪問統計：?stats + 金鑰才顯示；數據由 Worker 端點回傳 ---------- */
+/* ---------- 訪問統計：?stats 直接顯示；數據由 Worker 端點回傳 ---------- */
 (function(){
   var qs=new URLSearchParams(location.search);
   if(!qs.has('stats'))return;
   var sec=document.getElementById('stats');if(!sec)return;
   sec.hidden=false;
-  var ENDPOINT='https://afghanistan-analytics.islanderwalk-tools.workers.dev/stats?days=30'; /* Worker 部署後填入統計端點，key 由伺服器驗證 */
-  var gate=document.getElementById('stats-gate'),dash=document.getElementById('stats-dash'),
-      msg=document.getElementById('stats-msg'),input=document.getElementById('stats-key');
+  var ENDPOINT='https://afghanistan-analytics.islanderwalk-tools.workers.dev/stats?days=30';
+  var dash=document.getElementById('stats-dash'),
+      msg=document.getElementById('stats-msg');
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function fmtStay(sec){if(sec==null||isNaN(sec))return '—';sec=Math.round(sec);return sec<60?sec+' 秒':Math.floor(sec/60)+' 分 '+(sec%60)+' 秒';}
   function render(d){
@@ -1425,20 +1422,16 @@ if(location.hash==='#border-steps'||location.hash==='#sos-acc'||location.hash===
         +esc([r.source,r.country,r.city].filter(Boolean).join(' · '))+'</span>'
         +'<span class="mut">'+esc(r.device||'')+'</span></div>';
     }).join('');
-    gate.hidden=true;dash.hidden=false;
+    msg.textContent='';dash.hidden=false;
   }
-  function load(key){
-    if(!key){msg.textContent='請輸入金鑰。';return;}
-    if(!ENDPOINT){render(null);return;}
+  function load(){
     msg.textContent='載入中…';
-    fetch(ENDPOINT+(ENDPOINT.indexOf('?')<0?'?':'&')+'key='+encodeURIComponent(key))
+    fetch(ENDPOINT)
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
       .then(render)
-      .catch(function(){msg.textContent='金鑰不正確，或統計服務未回應。';});
+      .catch(function(){msg.textContent='統計服務未回應。';});
   }
-  document.getElementById('stats-go').addEventListener('click',function(){load(input.value.trim());});
-  input.addEventListener('keydown',function(e){if(e.key==='Enter')load(input.value.trim());});
-  var k=qs.get('key');if(k)load(k);
+  load();
 })();
 /* 全部按鈕接線完成：通知看門狗，並收起「程式未啟動」提示 */
 window.__afgReady=true;
@@ -1448,15 +1441,22 @@ if(jsalert)jsalert.hidden=true;
 </script>
 <script>
 (function(){var W="https://afghanistan-analytics.islanderwalk-tools.workers.dev";var p=new URLSearchParams(location.search);if(p.has("stats"))return;var t=Date.now();
-function send(d){var b=JSON.stringify({src:p.get("src")||(/instagram/i.test(document.referrer)?"bio":"direct"),path:location.pathname,dwell:d||0,lang:navigator.language||"",screen:screen.width+"x"+screen.height});
+function send(d){var b=JSON.stringify({src:p.get("src")||"direct",path:location.pathname,dwell:d||0,lang:navigator.language||"",screen:screen.width+"x"+screen.height});
 if(navigator.sendBeacon)navigator.sendBeacon(W+"/collect",b);else fetch(W+"/collect",{method:"POST",body:b,keepalive:true});}
 send(0);addEventListener("pagehide",function(){send(Math.round((Date.now()-t)/1000));});})();
 </script>
 <script>
-document.querySelectorAll('img[data-img]').forEach(function(im){var p=im.getAttribute('data-img');
-fetch(p+'.txt').then(function(r){return r.text()}).then(function(b){
-var ext=p.split('.').pop();var mime=ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg';
-im.src='data:'+mime+';base64,'+b;});});
+(function(){var cache={};
+function loadImg(im){var p=im.getAttribute('data-img')||im.getAttribute('src');if(!p||!/^img\//.test(p)||im.dataset.loaded)return;im.dataset.loaded='1';
+ if(!cache[p])cache[p]=fetch(p+'.txt').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});
+ cache[p].then(function(b){var ext=p.split('.').pop();var mime=ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg';
+  im.src='data:'+mime+';base64,'+b.trim();}).catch(function(){delete im.dataset.loaded;});}
+function scan(root){if(root.querySelectorAll)root.querySelectorAll('img[data-img],img[src^="img/"]').forEach(loadImg);
+ if(root.tagName==='IMG')loadImg(root);}
+scan(document);
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});});})
+ .observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
