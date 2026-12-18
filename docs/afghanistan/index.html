@@ -735,15 +735,18 @@ html[lang="ur"] .acc-title{line-height:1.6}
 .stats .devline{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
 .stats .recent .trow{font-size:11.5px}
 
-/* ---------- 控制列併一列超窄 + 單選模式層 ---------- */
-.ctrlbar{display:flex;align-items:center;gap:4px;margin:0 0 8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;direction:ltr}
-.ctrlbar::-webkit-scrollbar{display:none}
-.ctrlbar .zoombar,.ctrlbar .layerbar{display:flex;flex:none;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px;margin:0;gap:0}
-.ctrlbar button{flex:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:700;line-height:1.3;min-height:36px;height:36px;padding:0 7px;border-radius:999px;cursor:pointer;white-space:nowrap}
+/* ---------- 控制列兩列超窄（縮放列／模式列）+ 單選模式層 ---------- */
+.ctrlbar{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 8px;direction:ltr;max-width:100%}
+.ctrlbar .zoombar,.ctrlbar .layerbar{display:flex;flex:none;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px;margin:0;gap:2px;width:fit-content;max-width:100%;box-sizing:border-box}
+.ctrlbar button{flex:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;line-height:1.3;min-height:30px;height:30px;padding:0 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .ctrlbar .zoombar button[aria-pressed="true"]{background:var(--accent);color:#fff}
 .ctrlbar .layerbar button[aria-pressed="true"]{background:var(--text);color:var(--surface)}
-.ctrl-sep{flex:none;width:1px;height:22px;background:var(--border)}
-[dir="rtl"] .ctrlbar button{min-height:36px;height:36px;padding:0 6px;font-size:11.5px;line-height:1.5}
+.ctrl-sep{display:none}
+html[lang="en"] .ctrlbar button,html[lang="th"] .ctrlbar button{font-size:12px;padding:0 9px}
+html[lang="ru"] .ctrlbar .zoombar button{font-size:9.5px;padding:0 5px}
+html[lang="ru"] .ctrlbar .layerbar button{font-size:11.5px;padding:0 8px}
+[dir="rtl"] .ctrlbar{align-items:flex-end}
+[dir="rtl"] .ctrlbar button{min-height:30px;height:30px;padding:0 9px;font-size:11.5px;line-height:1.5}
 /* 模式層：只亮一層，其他淡出藏名 */
 .mapbox .pt{transition:opacity .2s}
 .mapbox.mode-sight .cat-trans:not(.on),.mapbox.mode-sight .hotel:not(.on){opacity:.2}
@@ -807,7 +810,7 @@ setTimeout(function(){
   </div>
 </section>
 <span id="route-map"></span>
-<div class="ctrlbar">
+<div class="ctrlbar ctrlbar-2row">
 <div class="zoombar" id="zoombar" role="group" aria-label="地圖範圍">
   <button type="button" id="zNorth" aria-pressed="true">阿富汗段</button>
   <button type="button" id="zTj" aria-pressed="false">塔吉克段</button>
