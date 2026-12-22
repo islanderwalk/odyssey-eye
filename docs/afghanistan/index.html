@@ -696,23 +696,66 @@ html[lang="ur"] .acc-title{line-height:1.6}
   .langbar button{font-size:11.5px;padding:2px 9px}
 }
 /* ---------- 統計入口＋小版面（最下方 accordion，預設收起；?stats 直接展開） ---------- */
-.stats .stats-panel{font-size:12.5px;padding-top:2px}
-.stats .msg{margin:4px 0 2px;color:var(--muted);font-size:12px;line-height:1.5}
-.stats .kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.stats .kpi{background:var(--surface-muted);border-radius:10px;padding:8px 10px}
-.stats .kpi .k{display:block;font-size:11px;font-weight:700;color:var(--muted)}
-.stats .kpi .v{display:block;margin-top:1px;font-size:20px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
-.stats h3{margin:11px 0 6px;font-size:12px;font-weight:800;color:var(--muted)}
-.stats .srcrow{display:grid;grid-template-columns:52px 1fr 34px;align-items:center;gap:8px;padding:2.5px 0}
-.stats .srcrow .bar{height:8px;border-radius:99px;background:var(--surface-muted);overflow:hidden}
-.stats .srcrow .bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
-.stats .srcrow .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.stats .trow{display:flex;gap:8px;align-items:baseline;padding:3.5px 0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}
-.stats .trow:first-of-type{border-top:0}
-.stats .trow .grow{flex:1;min-width:0;overflow-wrap:anywhere}
-.stats .trow .mut{color:var(--muted);white-space:nowrap}
-.stats .devline{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
-.stats .recent .trow{font-size:11.5px}
+.stats .stats-panel{font-size:13px;padding:4px 2px 6px}
+.stats .msg{margin:6px 0 2px;color:var(--muted);font-size:12.5px;line-height:1.5}
+/* 重點摘要：總訪問最大，今日／平均停留次之，三秒看懂 */
+.stats .summary{
+  display:grid;grid-template-columns:1fr .75fr 1.25fr;align-items:end;gap:12px;
+  background:var(--surface-muted);
+  background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 13%,var(--surface-muted)),var(--surface-muted) 62%);
+  border:1px solid var(--border);border-radius:16px;padding:16px 16px 14px;
+}
+.stats .sum .k{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.stats .sum .v{display:block;margin-top:3px;font-weight:600;line-height:1.12;letter-spacing:-.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stats .sum.main .v{font-size:38px}
+.stats .sum .v{font-size:20px}
+.stats .sum:last-child .v{font-size:18px;padding-top:2px}
+.stats .sum+.sum{border-inline-start:1px solid var(--border);padding-inline-start:12px}
+html[lang="ur"] .stats .sum .k,html[lang="ur"] .stats .st-sec>h4{letter-spacing:0}
+/* 兩組：誰來看／看了什麼 */
+.stats .st-group{margin-top:24px}
+.stats .gtitle{display:flex;align-items:center;gap:9px;margin:0;font-size:14.5px;font-weight:800;line-height:1.4}
+.stats .gtitle::before{content:"";flex:none;width:3.5px;height:15px;border-radius:99px;background:var(--accent)}
+.stats .st-sec{margin-top:16px}
+.stats .st-sec>h4{
+  display:flex;align-items:center;gap:10px;margin:0 0 8px;
+  font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.5;
+}
+.stats .st-sec>h4::after{content:"";flex:1;height:1px;background:var(--border)}
+/* 統一橫條列：名稱左、細條中、數字右，條同主色依名次淡出 */
+.stats .barrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(44px,1fr) auto;align-items:center;gap:10px;padding:4px 0}
+.stats .barrow .nm{min-width:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.stats .barrow .bar{height:6px;border-radius:99px;background:var(--surface-muted);overflow:hidden}
+.stats .barrow .bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.stats .barrow .n{min-width:2ch;text-align:end;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+/* 設備：pill＋比例條 */
+.stats .devpills{display:flex;flex-wrap:wrap;gap:7px}
+.stats .devpill{display:inline-flex;align-items:baseline;gap:7px;border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--muted)}
+.stats .devpill b{font-size:13.5px;color:var(--text);font-variant-numeric:tabular-nums}
+.stats .devbar{display:flex;gap:2px;height:6px;margin-top:10px;border-radius:99px;overflow:hidden}
+.stats .devbar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+/* 最近訪問：每筆一張小卡，主行清楚、明細一行小字 */
+.stats .recent{display:grid;gap:8px}
+.stats .rcard{background:var(--surface-muted);border:1px solid var(--border);border-radius:14px;padding:11px 13px 10px}
+.stats .rhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px}
+.stats .rtime{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats .rsrc{
+  flex:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;line-height:1;
+  padding:4px 8px;border-radius:999px;color:var(--muted);
+  border:1px solid var(--border);background:var(--surface);
+}
+.stats .rsrc.bio{color:var(--accent);border-color:transparent;background:rgba(14,124,102,.14);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.stats .rgeo{font-size:13.5px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.stats .rdetail{margin:5px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.stats .rdetail .ip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+.stats .vpn{color:#b45309;font-weight:700}
+@media (prefers-color-scheme:dark){.stats .vpn{color:#fbbf24}}
+.stats .morebtn{
+  width:100%;min-height:44px;margin-top:10px;cursor:pointer;
+  font:inherit;font-size:13px;font-weight:700;color:var(--muted);
+  background:transparent;border:1px solid var(--border);border-radius:999px;
+}
+.stats .morebtn:active{background:var(--surface-muted)}
 
 /* ---------- 地圖圖層模式：單選景點／交通／住宿／Permit，其他層淡出藏名 ---------- */
 .mapbox .pt{transition:opacity .25s ease}
@@ -1213,30 +1256,29 @@ setTimeout(function(){
 <div class="acc-body" id="stats-body" inert><div class="acc-inner"><div class="stats-panel">
   <p class="msg" id="stats-msg">載入中…</p>
   <div id="stats-dash" hidden>
-    <div class="kpis">
-      <div class="kpi"><span class="k">總訪問</span><span class="v" id="st-total">—</span></div>
-      <div class="kpi"><span class="k">今日</span><span class="v" id="st-today">—</span></div>
-      <div class="kpi"><span class="k">平均停留</span><span class="v" id="st-stay">—</span></div>
-      <div class="kpi"><span class="k">來源連結</span><span class="v" id="st-srcn">—</span></div>
+    <div class="summary">
+      <div class="sum main"><span class="k">總訪問</span><span class="v" id="st-total">—</span></div>
+      <div class="sum"><span class="k">今日</span><span class="v" id="st-today">—</span></div>
+      <div class="sum"><span class="k">平均停留</span><span class="v" id="st-stay">—</span></div>
     </div>
-    <h3>來源</h3>
-    <div id="st-sources"></div>
-    <h3>國家 · 城市</h3>
-    <div id="st-geo"></div>
-    <h3>設備</h3>
-    <p class="devline" id="st-devices">—</p>
-    <h3>來源網域</h3>
-    <div id="st-refs"></div>
-    <h3>熱門景點</h3>
-    <div id="st-spots"></div>
-    <h3>模式使用</h3>
-    <div id="st-modes"></div>
-    <h3>民族點擊</h3>
-    <div id="st-ethnic"></div>
-    <h3>展開區塊</h3>
-    <div id="st-accs"></div>
-    <h3>最近訪問</h3>
-    <div class="recent" id="st-recent"></div>
+    <div class="st-group" id="grp-who">
+      <h3 class="gtitle">誰來看</h3>
+      <div class="st-sec" id="sec-sources"><h4>來源</h4><div id="st-sources"></div></div>
+      <div class="st-sec" id="sec-geo"><h4>國家 · 城市</h4><div id="st-geo"></div></div>
+      <div class="st-sec" id="sec-devices"><h4>設備</h4><div id="st-devices"></div></div>
+    </div>
+    <div class="st-group" id="grp-what">
+      <h3 class="gtitle">看了什麼</h3>
+      <div class="st-sec" id="sec-spots"><h4>熱門景點</h4><div id="st-spots"></div></div>
+      <div class="st-sec" id="sec-modes"><h4>模式使用</h4><div id="st-modes"></div></div>
+      <div class="st-sec" id="sec-ethnic"><h4>民族點擊</h4><div id="st-ethnic"></div></div>
+      <div class="st-sec" id="sec-accs"><h4>展開區塊</h4><div id="st-accs"></div></div>
+    </div>
+    <div class="st-group" id="grp-recent">
+      <h3 class="gtitle">最近訪問</h3>
+      <div class="st-sec" style="margin-top:12px"><div class="recent" id="st-recent"></div>
+      <button type="button" class="morebtn" id="st-more" hidden>顯示更多</button></div>
+    </div>
   </div>
 </div></div></div>
 </section>
@@ -1502,6 +1544,10 @@ Object.assign(EXACT,{"昆都士平原古屬巴克特里亞，是往巴爾赫與�
 Object.assign(EXACT,{"求救聯絡":["SOS contacts","求救連絡先","긴급 연락","ติดต่อขอความช่วยเหลือ","Экстренная помощь","مدد کے رابطے"]});
 Object.assign(EXACT,{
 "訪問統計":["Visit stats","アクセス統計","방문 통계","สถิติการเข้าชม","Статистика посещений","دوروں کے اعداد و شمار"],
+"收起":["Show less","閉じる","접기","แสดงน้อยลง","Свернуть","کم دکھائیں"],
+"顯示更多":["Show more","もっと表示","더 보기","แสดงเพิ่มเติม","Показать ещё","مزید دکھائیں"],
+"看了什麼":["What they viewed","何を見たか","무엇을 봤는지","ดูอะไรบ้าง","Что смотрели","کیا دیکھا"],
+"誰來看":["Who's visiting","誰が見ているか","누가 보는지","ใครเข้ามาดู","Кто заходит","کون دیکھ رہا ہے"],
 "來源網域":["Referrer domain","参照元ドメイン","유입 도메인","โดเมนผู้อ้างอิง","Домен источника","حوالہ ڈومین"],
 "熱門景點":["Top spots","人気スポット","인기 장소","จุดยอดนิยม","Популярные места","مقبول مقامات"],
 "模式使用":["Mode use","モード使用","모드 사용","การใช้โหมด","Использование режимов","موڈ کا استعمال"],
@@ -1807,46 +1853,87 @@ function renderEthnic(){
       msg=document.getElementById('stats-msg');
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function fmtStay(sec){if(sec==null||isNaN(sec))return '—';sec=Math.round(sec);var U2={zh:['秒','分'],en:['s','min'],ja:['秒','分'],ko:['초','분'],th:['วิ','นาที'],ru:['с','мин'],ur:['سیکنڈ','منٹ']}[LANG]||['秒','分'];return sec<60?sec+' '+U2[0]:Math.floor(sec/60)+' '+U2[1]+' '+(sec%60)+' '+U2[0];}
+  var lastD=null,showAll=false;
+  function barRows(secId,list){
+    var sec=document.getElementById(secId);if(!sec)return;
+    var items=(list||[]).filter(function(x){return x&&(x.count||0)>0;}).slice(0,5);
+    sec.hidden=!items.length;
+    if(!items.length)return;
+    var max=Math.max.apply(null,items.map(function(x){return x.count||0;}).concat([1]));
+    sec.querySelector('div').innerHTML=items.map(function(x,i){
+      var w=Math.max(3,Math.round((x.count||0)/max*100));
+      var op=[1,.78,.6,.46,.34][Math.min(i,4)];
+      return '<div class="barrow"><span class="nm">'+esc(x.name)+'</span>'
+        +'<span class="bar"><i style="width:'+w+'%;opacity:'+op+'"></i></span>'
+        +'<span class="n">'+(x.count||0)+'</span></div>';
+    }).join('');
+  }
   function render(d){
-    d=d||{};
+    d=d||{};lastD=d;
     document.getElementById('st-total').textContent=d.total!=null?d.total:'—';
     document.getElementById('st-today').textContent=d.today!=null?d.today:'—';
     document.getElementById('st-stay').textContent=fmtStay(d.avgStaySec);
-    var sources=d.sources&&d.sources.length?d.sources:[{name:'bio',count:0},{name:'story',count:0},{name:'post',count:0},{name:'direct',count:0}];
-    document.getElementById('st-srcn').textContent=sources.length;
-    var max=Math.max.apply(null,sources.map(function(s){return s.count||0;}).concat([1]));
-    document.getElementById('st-sources').innerHTML=sources.map(function(s){
-      return '<div class="srcrow"><span>'+esc(s.name)+'</span><span class="bar"><i style="width:'+Math.round((s.count||0)/max*100)+'%"></i></span><span class="n">'+(s.count||0)+'</span></div>';
-    }).join('');
-    var geo=(d.countries||[]).slice(0,6);
-    while(geo.length<6)geo.push(null);
-    document.getElementById('st-geo').innerHTML=geo.map(function(g){
-      return g?'<div class="trow"><span class="grow">'+esc(g.country||'')+(g.city?' · '+esc(g.city):'')+'</span><b>'+(g.count||0)+'</b></div>'
-              :'<div class="trow"><span class="grow mut">—</span><span class="mut">—</span></div>';
-    }).join('');
+    /* 來源與來源網域合併一區：有 referrer 明細就用它，否則退回來源標籤 */
+    var sources=(d.referrers&&d.referrers.length)?d.referrers:(d.sources||[]);
+    barRows('sec-sources',sources);
+    barRows('sec-geo',(d.countries||[]).map(function(g){
+      return {name:(g.country||'')+(g.city?' · '+g.city:''),count:g.count};
+    }));
     var dev=d.devices||{};
-    document.getElementById('st-devices').textContent=
-      'iOS '+(dev.ios||0)+' · Android '+(dev.android||0)+' · Desktop '+(dev.desktop||0);
-    function rows(id,list){var el=document.getElementById(id);if(!el)return;
-      el.innerHTML=(list&&list.length)?list.map(function(x){
-        return '<div class="trow"><span class="grow">'+esc(x.name)+'</span><b>'+(x.count||0)+'</b></div>';}).join('')
-        :'<div class="trow"><span class="grow mut">—</span></div>';}
-    rows('st-refs',d.referrers);rows('st-spots',d.hotSpots);
-    rows('st-modes',(d.modeUse||[]).map(function(x){return{name:tr({sight:'景點',trans:'交通',hotel:'住宿',permit:'Permit'}[x.name]||x.name),count:x.count};}));
-    rows('st-ethnic',d.ethnicUse);rows('st-accs',d.accordionUse);
+    var devList=[['iOS',dev.ios||0],['Android',dev.android||0],['Desktop',dev.desktop||0]];
+    var devTotal=devList.reduce(function(a,x){return a+x[1];},0);
+    var devSec=document.getElementById('sec-devices');
+    devSec.hidden=!devTotal;
+    if(devTotal){
+      document.getElementById('st-devices').innerHTML=
+        '<div class="devpills">'+devList.map(function(x){
+          return '<span class="devpill">'+x[0]+'<b>'+x[1]+'</b></span>';}).join('')+'</div>'
+        +'<div class="devbar" aria-hidden="true">'+devList.map(function(x,i){
+          if(!x[1])return '';
+          return '<i style="width:'+(x[1]/devTotal*100)+'%;opacity:'+[1,.55,.3][i]+'"></i>';}).join('')+'</div>';
+    }
+    barRows('sec-spots',d.hotSpots);
+    barRows('sec-modes',(d.modeUse||[]).map(function(x){
+      return {name:tr({sight:'景點',trans:'交通',hotel:'住宿',permit:'Permit'}[x.name]||x.name),count:x.count};
+    }));
+    barRows('sec-ethnic',d.ethnicUse);
+    barRows('sec-accs',d.accordionUse);
+    /* 整組沒數據就不出現 */
+    ['grp-who','grp-what'].forEach(function(id){
+      var g=document.getElementById(id);
+      var any=Array.prototype.some.call(g.querySelectorAll('.st-sec'),function(x){return !x.hidden;});
+      g.hidden=!any;
+    });
     var recent=(d.recent||[]).slice(0,10);
-    while(recent.length<10)recent.push(null);
-    document.getElementById('st-recent').innerHTML=recent.map(function(r){
-      if(!r)return '<div class="trow"><span class="grow mut">—</span></div>';
+    document.getElementById('grp-recent').hidden=!recent.length;
+    var shown=showAll?recent:recent.slice(0,5);
+    document.getElementById('st-recent').innerHTML=shown.map(function(r){
       var when=r.time?new Date(r.time).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'';
-      var detail=[r.ip||'—',r.isp||'—',r.vpnLikely?('VPN? '+tr('推測')):'',r.lang||'',r.tz||'',r.screen||''].filter(Boolean).join(' · ');
-      return '<div class="trow" style="flex-wrap:wrap"><span class="mut">'+esc(when)+'</span><span class="grow">'
-        +esc([r.source,r.country,r.city].filter(Boolean).join(' · '))+'</span>'
-        +'<span class="mut">'+esc(r.device||'—')+'</span>'
-        +'<span class="grow mut" style="flex-basis:100%">'+esc(detail)+'</span></div>';
+      var geo=[r.country,r.city].filter(Boolean).join(' · ');
+      var detail=[];
+      if(r.ip)detail.push('<span class="ip">'+esc(r.ip)+'</span>');
+      [r.isp,r.device,r.lang,r.tz,r.screen].forEach(function(v){if(v)detail.push(esc(v));});
+      if(r.vpnLikely)detail.push('<span class="vpn">VPN? '+esc(tr('推測'))+'</span>');
+      return '<div class="rcard"><div class="rhead">'
+        +(when?'<span class="rtime">'+esc(when)+'</span>':'')
+        +(r.source?'<span class="rsrc'+(r.source==='bio'?' bio':'')+'">'+esc(r.source)+'</span>':'')
+        +(geo?'<span class="rgeo">'+esc(geo)+'</span>':'')
+        +'</div>'
+        +(detail.length?'<p class="rdetail">'+detail.join(' · ')+'</p>':'')
+        +'</div>';
     }).join('');
+    var more=document.getElementById('st-more');
+    more.hidden=recent.length<=5;
+    more.textContent=tr(showAll?'收起':'顯示更多');
     msg.textContent='';msg.hidden=true;dash.hidden=false;
   }
+  document.getElementById('st-more').addEventListener('click',function(){
+    showAll=!showAll;if(lastD)render(lastD);
+  });
+  /* 切語言後重繪動態標籤（模式名、VPN 推測、顯示更多） */
+  document.querySelectorAll('#langbar button').forEach(function(b){
+    b.addEventListener('click',function(){if(lastD&&!dash.hidden)render(lastD);});
+  });
   var loaded=false;
   function load(){
     if(loaded)return;loaded=true;
