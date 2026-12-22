@@ -1225,6 +1225,16 @@ setTimeout(function(){
     <div id="st-geo"></div>
     <h3>設備</h3>
     <p class="devline" id="st-devices">—</p>
+    <h3>來源網域</h3>
+    <div id="st-refs"></div>
+    <h3>熱門景點</h3>
+    <div id="st-spots"></div>
+    <h3>模式使用</h3>
+    <div id="st-modes"></div>
+    <h3>民族點擊</h3>
+    <div id="st-ethnic"></div>
+    <h3>展開區塊</h3>
+    <div id="st-accs"></div>
     <h3>最近訪問</h3>
     <div class="recent" id="st-recent"></div>
   </div>
@@ -1492,6 +1502,12 @@ Object.assign(EXACT,{"昆都士平原古屬巴克特里亞，是往巴爾赫與�
 Object.assign(EXACT,{"求救聯絡":["SOS contacts","求救連絡先","긴급 연락","ติดต่อขอความช่วยเหลือ","Экстренная помощь","مدد کے رابطے"]});
 Object.assign(EXACT,{
 "訪問統計":["Visit stats","アクセス統計","방문 통계","สถิติการเข้าชม","Статистика посещений","دوروں کے اعداد و شمار"],
+"來源網域":["Referrer domain","参照元ドメイン","유입 도메인","โดเมนผู้อ้างอิง","Домен источника","حوالہ ڈومین"],
+"熱門景點":["Top spots","人気スポット","인기 장소","จุดยอดนิยม","Популярные места","مقبول مقامات"],
+"模式使用":["Mode use","モード使用","모드 사용","การใช้โหมด","Использование режимов","موڈ کا استعمال"],
+"民族點擊":["Ethnic group taps","民族タップ","민족 클릭","การแตะกลุ่มชาติพันธุ์","Нажатия по народам","قومیت کلکس"],
+"展開區塊":["Opened sections","開いたセクション","연 섹션","ส่วนที่เปิด","Открытые разделы","کھلے حصے"],
+"推測":["guessed","推測","추정","คาดเดา","предположение","اندازہ"],
 "總訪問":["Total visits","総アクセス","전체 방문","เข้าชมทั้งหมด","Всего посещений","کل دورے"],
 "今日":["Today","今日","오늘","วันนี้","Сегодня","آج"],
 "平均停留":["Avg. stay","平均滞在","평균 체류","อยู่เฉลี่ย","Среднее время","اوسط قیام"],
@@ -1811,14 +1827,23 @@ function renderEthnic(){
     var dev=d.devices||{};
     document.getElementById('st-devices').textContent=
       'iOS '+(dev.ios||0)+' · Android '+(dev.android||0)+' · Desktop '+(dev.desktop||0);
+    function rows(id,list){var el=document.getElementById(id);if(!el)return;
+      el.innerHTML=(list&&list.length)?list.map(function(x){
+        return '<div class="trow"><span class="grow">'+esc(x.name)+'</span><b>'+(x.count||0)+'</b></div>';}).join('')
+        :'<div class="trow"><span class="grow mut">—</span></div>';}
+    rows('st-refs',d.referrers);rows('st-spots',d.hotSpots);
+    rows('st-modes',(d.modeUse||[]).map(function(x){return{name:tr({sight:'景點',trans:'交通',hotel:'住宿',permit:'Permit'}[x.name]||x.name),count:x.count};}));
+    rows('st-ethnic',d.ethnicUse);rows('st-accs',d.accordionUse);
     var recent=(d.recent||[]).slice(0,10);
     while(recent.length<10)recent.push(null);
     document.getElementById('st-recent').innerHTML=recent.map(function(r){
       if(!r)return '<div class="trow"><span class="grow mut">—</span></div>';
       var when=r.time?new Date(r.time).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'';
-      return '<div class="trow"><span class="mut">'+esc(when)+'</span><span class="grow">'
+      var detail=[r.ip||'—',r.isp||'—',r.vpnLikely?('VPN? '+tr('推測')):'',r.lang||'',r.tz||'',r.screen||''].filter(Boolean).join(' · ');
+      return '<div class="trow" style="flex-wrap:wrap"><span class="mut">'+esc(when)+'</span><span class="grow">'
         +esc([r.source,r.country,r.city].filter(Boolean).join(' · '))+'</span>'
-        +'<span class="mut">'+esc(r.device||'')+'</span></div>';
+        +'<span class="mut">'+esc(r.device||'—')+'</span>'
+        +'<span class="grow mut" style="flex-basis:100%">'+esc(detail)+'</span></div>';
     }).join('');
     msg.textContent='';msg.hidden=true;dash.hidden=false;
   }
@@ -1846,5 +1871,17 @@ var jsalert=document.getElementById('jsalert');
 if(jsalert)jsalert.hidden=true;
 })();
 </script>
-<script>(function(){var W="https://afghanistan-analytics.islanderwalk-tools.workers.dev";var p=new URLSearchParams(location.search);if(p.has("stats"))return;var t=Date.now();function send(d){var src=p.get("src")||(/instagram/i.test(document.referrer)?"bio":"direct");var b=JSON.stringify({src:src,path:location.pathname,dwell:d||0,lang:navigator.language||"",screen:screen.width+"x"+screen.height});if(navigator.sendBeacon)navigator.sendBeacon(W+"/collect",b);else fetch(W+"/collect",{method:"POST",body:b,keepalive:true});}send(0);addEventListener("pagehide",function(){send(Math.round((Date.now()-t)/1000));});})();</script><script>(function(){var cache={};function loadImg(im){var p=im.getAttribute('data-img')||im.getAttribute('src');if(!p||!/^img\//.test(p)||im.dataset.loaded)return;im.dataset.loaded='1';if(!cache[p])cache[p]=fetch(p+'.txt').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});cache[p].then(function(b){var ext=p.split('.').pop();var mime=ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg';im.src='data:'+mime+';base64,'+b.trim();}).catch(function(){delete im.dataset.loaded;});}function scan(root){if(root.querySelectorAll)root.querySelectorAll('img[data-img],img[src^="img/"]').forEach(loadImg);if(root.tagName==='IMG')loadImg(root);}scan(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});});}).observe(document.body,{childList:true,subtree:true});})();</script></body>
+<script>(function(){var W="https://afghanistan-analytics.islanderwalk-tools.workers.dev";var p=new URLSearchParams(location.search);if(p.has("stats"))return;var t=Date.now();
+function base(){var src=p.get("src")||(/instagram/i.test(document.referrer)?"bio":"direct");var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+return{src:src,ref:document.referrer||"",path:location.pathname,lang:navigator.language||"",tz:tz,screen:screen.width+"x"+screen.height};}
+function post(o){var b=JSON.stringify(o);if(navigator.sendBeacon)navigator.sendBeacon(W+"/collect",b);else fetch(W+"/collect",{method:"POST",body:b,keepalive:true}).catch(function(){});}
+function send(d){var o=base();o.dwell=d||0;post(o);}
+function click(action,label){if(!label)return;var o=base();o.kind="click";o.action=action;o.label=String(label).trim().slice(0,80);post(o);}
+send(0);addEventListener("pagehide",function(){send(Math.round((Date.now()-t)/1000));});
+document.addEventListener("click",function(ev){var el=ev.target;if(!el||!el.closest)return;
+var pt=el.closest(".pt");if(pt){var tx=pt.querySelector(".plabel,.hlabel");click("spot",tx?tx.textContent:("point "+pt.getAttribute("data-i")));return;}
+var mb=el.closest(".modeseg button");if(mb){click("mode",mb.getAttribute("data-mode"));return;}
+var chip=el.closest(".eth-chip");if(chip){click("ethnic",chip.textContent);return;}
+var ab=el.closest(".acc-btn");if(ab){var tt=ab.querySelector(".acc-title");click("accordion",tt?tt.textContent:"accordion");return;}
+},true);})();</script><script>(function(){var cache={};function loadImg(im){var p=im.getAttribute('data-img')||im.getAttribute('src');if(!p||!/^img\//.test(p)||im.dataset.loaded)return;im.dataset.loaded='1';if(!cache[p])cache[p]=fetch(p+'.txt').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});cache[p].then(function(b){var ext=p.split('.').pop();var mime=ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg';im.src='data:'+mime+';base64,'+b.trim();}).catch(function(){delete im.dataset.loaded;});}function scan(root){if(root.querySelectorAll)root.querySelectorAll('img[data-img],img[src^="img/"]').forEach(loadImg);if(root.tagName==='IMG')loadImg(root);}scan(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});});}).observe(document.body,{childList:true,subtree:true});})();</script></body>
 </html>
