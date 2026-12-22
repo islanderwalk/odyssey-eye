@@ -695,25 +695,37 @@ html[lang="ur"] .acc-title{line-height:1.6}
   .heropanel .herosub{font-size:12.5px;line-height:1.5;margin-top:3px}
   .langbar button{font-size:11.5px;padding:2px 9px}
 }
-/* ---------- 統計入口＋小版面（最下方 accordion，預設收起；?stats 直接展開） ---------- */
+/* ---------- 訪問統計 dashboard：先給重點摘要，次要彙總分兩組收斂顯示 ---------- */
 .stats .stats-panel{font-size:13px;padding:4px 2px 6px}
 .stats .msg{margin:6px 0 2px;color:var(--muted);font-size:12.5px;line-height:1.5}
 /* 重點摘要：總訪問最大，今日／平均停留次之，三秒看懂 */
 .stats .summary{
-  display:grid;grid-template-columns:1fr .75fr 1.25fr;align-items:end;gap:12px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,1.25fr);align-items:end;gap:12px;
   background:var(--surface-muted);
   background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 13%,var(--surface-muted)),var(--surface-muted) 62%);
   border:1px solid var(--border);border-radius:16px;padding:16px 16px 14px;
 }
-.stats .sum .k{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.stats .sum{min-width:0}
+.stats .sum .k{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
 .stats .sum .v{display:block;margin-top:3px;font-weight:600;line-height:1.12;letter-spacing:-.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .stats .sum.main .v{font-size:38px}
 .stats .sum .v{font-size:20px}
 .stats .sum:last-child .v{font-size:18px;padding-top:2px}
 .stats .sum+.sum{border-inline-start:1px solid var(--border);padding-inline-start:12px}
 html[lang="ur"] .stats .sum .k,html[lang="ur"] .stats .st-sec>h4{letter-spacing:0}
-/* 兩組：誰來看／看了什麼 */
-.stats .st-group{margin-top:24px}
+html[lang="ur"] .stats .sum .k{line-height:1.85}
+html[lang="ur"] .stats .sum .v{line-height:1.7}
+html[lang="ur"] .stats .sum:last-child .v{font-size:15px}
+/* 長語言標籤（俄文等）在窄寬縮放，不撐爆、不裁切 */
+html[lang="ru"] .stats .sum .k{font-size:9.5px;letter-spacing:.02em}
+html[lang="ru"] .stats .sum:last-child .v{font-size:16px}
+@media (max-width:400px){
+  .stats .summary{gap:10px;padding:14px 14px 12px}
+  .stats .sum+.sum{padding-inline-start:10px}
+  .stats .sum.main .v{font-size:34px}
+}
+/* 兩組：誰來看／看了什麼；區塊間距統一 16px */
+.stats .st-group{margin-top:16px}
 .stats .gtitle{display:flex;align-items:center;gap:9px;margin:0;font-size:14.5px;font-weight:800;line-height:1.4}
 .stats .gtitle::before{content:"";flex:none;width:3.5px;height:15px;border-radius:99px;background:var(--accent)}
 .stats .st-sec{margin-top:16px}
@@ -723,8 +735,8 @@ html[lang="ur"] .stats .sum .k,html[lang="ur"] .stats .st-sec>h4{letter-spacing:
 }
 .stats .st-sec>h4::after{content:"";flex:1;height:1px;background:var(--border)}
 /* 統一橫條列：名稱左、細條中、數字右，條同主色依名次淡出 */
-.stats .barrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(44px,1fr) auto;align-items:center;gap:10px;padding:4px 0}
-.stats .barrow .nm{min-width:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.stats .barrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(36px,.85fr) auto;align-items:center;gap:10px;padding:4px 0}
+.stats .barrow .nm{min-width:0;font-size:13px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stats .barrow .bar{height:6px;border-radius:99px;background:var(--surface-muted);overflow:hidden}
 .stats .barrow .bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
 .stats .barrow .n{min-width:2ch;text-align:end;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -745,9 +757,14 @@ html[lang="ur"] .stats .sum .k,html[lang="ur"] .stats .st-sec>h4{letter-spacing:
   border:1px solid var(--border);background:var(--surface);
 }
 .stats .rsrc.bio{color:var(--accent);border-color:transparent;background:rgba(14,124,102,.14);background:color-mix(in srgb,var(--accent) 16%,transparent)}
-.stats .rgeo{font-size:13.5px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
-.stats .rdetail{margin:5px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.stats .rgeo{font-size:13.5px;font-weight:700;line-height:1.45;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.stats .rdetail{margin:5px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+/* 明細每欄一個 token：Asia/Kabul、IP 等不在斜線或字中斷行，換行只發生在欄位之間；
+   ISP 長名在 token 內以空白換行，完整顯示不截斷 */
+.stats .rdetail .tok{white-space:nowrap;unicode-bidi:isolate}
+.stats .rdetail .tok.isp{white-space:normal;overflow-wrap:normal;word-break:normal}
 .stats .rdetail .ip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+html[lang="ur"] .stats .rdetail,html[lang="ur"] .stats .barrow .nm,html[lang="ur"] .stats .rgeo{line-height:1.85}
 .stats .vpn{color:#b45309;font-weight:700}
 @media (prefers-color-scheme:dark){.stats .vpn{color:#fbbf24}}
 .stats .morebtn{
@@ -1276,7 +1293,7 @@ setTimeout(function(){
     </div>
     <div class="st-group" id="grp-recent">
       <h3 class="gtitle">最近訪問</h3>
-      <div class="st-sec" style="margin-top:12px"><div class="recent" id="st-recent"></div>
+      <div class="st-sec"><div class="recent" id="st-recent"></div>
       <button type="button" class="morebtn" id="st-more" hidden>顯示更多</button></div>
     </div>
   </div>
@@ -1911,9 +1928,10 @@ function renderEthnic(){
       var when=r.time?new Date(r.time).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'';
       var geo=[r.country,r.city].filter(Boolean).join(' · ');
       var detail=[];
-      if(r.ip)detail.push('<span class="ip">'+esc(r.ip)+'</span>');
-      [r.isp,r.device,r.lang,r.tz,r.screen].forEach(function(v){if(v)detail.push(esc(v));});
-      if(r.vpnLikely)detail.push('<span class="vpn">VPN? '+esc(tr('推測'))+'</span>');
+      if(r.ip)detail.push('<span class="tok ip">'+esc(r.ip)+'</span>');
+      if(r.isp)detail.push('<span class="tok isp">'+esc(r.isp)+'</span>');
+      [r.device,r.lang,r.tz,r.screen].forEach(function(v){if(v)detail.push('<span class="tok">'+esc(v)+'</span>');});
+      if(r.vpnLikely)detail.push('<span class="tok vpn">VPN? '+esc(tr('推測'))+'</span>');
       return '<div class="rcard"><div class="rhead">'
         +(when?'<span class="rtime">'+esc(when)+'</span>':'')
         +(r.source?'<span class="rsrc'+(r.source==='bio'?' bio':'')+'">'+esc(r.source)+'</span>':'')
