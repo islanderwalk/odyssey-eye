@@ -809,7 +809,7 @@ html[lang="ur"] .stats .rdetail,html[lang="ur"] .stats .barrow .nm,html[lang="ur
   stroke:var(--surface);stroke-width:4.5;paint-order:stroke;stroke-linejoin:round;
 }
 .permit-label .pl-name{font-size:11px}
-.permit-label .pl-tag{font-size:9.5px};font-weight:800}
+.permit-label .pl-tag{font-size:9.5px;font-weight:800}
 /* 每省專屬色：--pv 點與圖例色票、--pv-t 標籤字（淺色底）、--pv-td 標籤字（深色底） */
 .pv-kunduz{--pv:#14b8a6;--pv-t:#0f766e;--pv-td:#2dd4bf}
 .pv-balkh{--pv:#60a5fa;--pv-t:#1d4ed8;--pv-td:#93c5fd}
@@ -938,6 +938,29 @@ html[lang="ur"] .eth-why-body p{line-height:1.95}
   padding:3px 8px;border-radius:6px;white-space:nowrap;
   box-shadow:0 2px 8px rgba(0,0,0,.35);
 }
+
+/* 觸控修正 2026-12-27：點中心維持真實座標，縮小點徑與標籤，同城點群用選單分開 */
+.dotc{r:5.5px;stroke-width:1.8}
+.pt.small .dotc{r:4px;stroke-width:1.5}
+.pt.on .dotc{r:7.5px;stroke-width:2.4}
+.mapbox.full .dotc{r:8.5px;stroke-width:2.6}
+.mapbox.full .pt.small .dotc{r:6.5px;stroke-width:2.2}
+.mapbox.full .pt.on .dotc{r:11px;stroke-width:3}
+.mapbox.mode-permit .permit-must .dotc{r:7px;stroke-width:2}
+.mapbox.mode-permit .permit-opt .dotc,.mapbox.mode-permit .permit-ext .dotc{r:6px;stroke-width:1.8}
+.mapbox.full.mode-permit .permit-must .dotc{r:9.5px}
+.mapbox.full.mode-permit .permit-opt .dotc,.mapbox.full.mode-permit .permit-ext .dotc{r:8px}
+.mapbox.full .plabel{font-size:19px;stroke-width:5}
+.mapbox.full .dia{transform:scale(1.15)}
+.mapbox.full .sqg{transform:scale(1.1)}
+.picklist{position:absolute;left:10px;right:10px;bottom:10px;z-index:30;display:none;max-height:46%;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:8px}
+.picklist.show{display:block}
+.picklist .picktitle{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);padding:2px 6px 7px}
+.picklist .pickclose{width:auto!important;min-height:32px!important;padding:2px 10px!important;border:0!important;font-size:18px!important;color:var(--muted)!important}
+#afgmap{overflow:hidden}
+.picklist button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:9px 10px;border:0;border-top:1px solid var(--border);background:transparent;color:var(--text);font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.picklist button:first-of-type{border-top:0}
+.picklist .pickdot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--border)}
 </style>
 </head>
 <body>
@@ -1439,22 +1462,45 @@ function show(i){
   card.classList.add('show');
 }
 
-/* 以螢幕像素判定最近標記，觸控半徑 44px */
+/* 以螢幕像素判定最近標記；只比目前圖層可見點，同城點群太近時跳選單，不移點位 */
+var picklist=document.createElement('div');picklist.className='picklist';picklist.id='picklist';box.appendChild(picklist);
+function hidePick(){picklist.classList.remove('show');picklist.innerHTML='';}
+function layerOk(i){var c=pts[i].classList;
+  if(typeof layerMode==='undefined')return true;
+  if(layerMode==='sight')return c.contains('cat-sight');
+  if(layerMode==='trans')return c.contains('cat-trans');
+  if(layerMode==='hotel')return c.contains('hotel');
+  if(layerMode==='permit')return c.contains('permit-must')||c.contains('permit-opt')||c.contains('permit-ext');
+  return true;}
 function pick(e,closeOnBlank){
   if(!closeOnBlank&&Date.now()<suppressPickUntil)return;
   var r=svg.getBoundingClientRect(),v=VIEWS[mode];
   var scale=Math.min(r.width/v[2],r.height/v[3]);
   var ox=r.left+(r.width-v[2]*scale)/2, oy=r.top+(r.height-v[3]*scale)/2;
-  var best=-1,bd=1e9;
+  var cand=[];
   for(var i=0;i<D.length;i++){
-    if(D[i].vis&&D[i].vis!==mode)continue;
+    if(!layerOk(i))continue;
+    if(getComputedStyle(pts[i]).display==='none')continue;
     if(D[i].x<v[0]||D[i].x>v[0]+v[2]||D[i].y<v[1]||D[i].y>v[1]+v[3])continue;
     var px=ox+(D[i].x-v[0])*scale, py=oy+(D[i].y-v[1])*scale;
-    var dx=px-e.clientX, dy=py-e.clientY, dd=dx*dx+dy*dy;
-    if(dd<bd){bd=dd;best=i;}
+    var dx=px-e.clientX, dy=py-e.clientY, dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<=34)cand.push({i:i,dist:dist});
   }
-  if(bd<=44*44)show(best);
-  else if(closeOnBlank)show(-1);
+  cand.sort(function(a,b){return a.dist-b.dist;});
+  if(!cand.length){if(closeOnBlank){hidePick();show(-1);}return;}
+  var cluster=cand.filter(function(c){return c.dist<=22&&c.dist<=cand[0].dist+8;});
+  if(closeOnBlank&&cluster.length>1){
+    picklist.innerHTML='<div class="picktitle"><span>這裡有 '+cluster.length+' 個點，選一個</span><button type="button" class="pickclose" data-close="1" aria-label="關閉">×</button></div>'+cluster.slice(0,12).map(function(c){
+      return '<button type="button" data-pick="'+c.i+'"><span class="pickdot" style="background:'+(D[c.i].color||'#888')+'"></span>'+D[c.i].name+'</button>';
+    }).join('');
+    picklist.classList.add('show');
+    picklist.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){hidePick();if(!b.getAttribute('data-close'))show(+b.getAttribute('data-pick'));});
+    });
+    return;
+  }
+  if(!closeOnBlank&&cluster.length>1)return;
+  hidePick();show(cand[0].i);
 }
 svg.addEventListener('pointermove',function(e){pick(e,false);});
 svg.addEventListener('pointerdown',function(e){pick(e,true);});
@@ -1462,7 +1508,7 @@ svg.addEventListener('pointerdown',function(e){pick(e,true);});
 /* 阿富汗段 / 全圖切換（viewBox 動畫） */
 var anim=null;
 function setMode(m){
-  if(m===mode)return;
+  if(m===mode)return;hidePick();
   var from=VIEWS[mode].slice(),to=VIEWS[m];
   mode=m;
   box.classList.toggle('full',m==='full');
@@ -1490,7 +1536,7 @@ document.getElementById('zFull').addEventListener('click',function(){setMode('fu
 /* 圖層模式單選：景點／交通／住宿／Permit，只亮一層，其他層淡出藏名，點位仍可點 */
 var layerMode='sight';
 function setLayer(m){
-  layerMode=m;
+  hidePick();layerMode=m;
   box.classList.remove('mode-sight','mode-trans','mode-hotel','mode-permit');
   box.classList.add('mode-'+m);
   document.querySelectorAll('.modeseg button').forEach(function(b){
