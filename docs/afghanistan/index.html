@@ -57,7 +57,7 @@ main{max-width:640px;margin:0 auto}
 /* ---------- 地圖 ---------- */
 .mapbox{
   position:relative;width:100%;
-  aspect-ratio:300/424;          /* 阿富汗段：直式，佔手機上半部 */
+  aspect-ratio:248/258;          /* 阿富汗段：聚焦 Mazar–Ghazni，裁南部空白 */
   max-height:82svh;
   background:var(--surface);
   border:1px solid var(--border);
@@ -660,7 +660,7 @@ body{padding-top:8px}
 .heropanel .herosub{margin-top:4px;font-size:13px;line-height:1.5}
 .trust{margin-top:7px;gap:6px}
 .trust span{font-size:11.5px;padding:3px 9px}
-.mapbox{height:62dvh;min-height:430px;max-height:65dvh;aspect-ratio:auto;border-radius:16px}
+.mapbox{height:min(62dvh,calc((100vw - 20px)*258/248));min-height:0;aspect-ratio:auto;border-radius:16px}
 .mapbox.full{height:min(62dvh,calc((100vw - 20px)*590/740));min-height:0}
 .mapbox.tj{height:min(62dvh,calc((100vw - 20px)*288/240));min-height:0}
 @media (min-width:700px){.mapbox{height:65dvh;max-height:680px}.mapbox.full,.mapbox.tj{height:65dvh}}
@@ -961,6 +961,49 @@ html[lang="ur"] .eth-why-body p{line-height:1.95}
 .picklist button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:9px 10px;border:0;border-top:1px solid var(--border);background:transparent;color:var(--text);font-size:15px;font-weight:600;text-align:left;cursor:pointer}
 .picklist button:first-of-type{border-top:0}
 .picklist .pickdot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--border)}
+
+/* 點位分開 2026-12-27：非當前圖層完全隱藏，同城小點群景點模式藏起靠 picklist 選 */
+.mapbox.mode-sight .cat-trans,.mapbox.mode-sight .hotel,
+.mapbox.mode-trans .cat-sight,.mapbox.mode-trans .hotel,
+.mapbox.mode-hotel .cat-sight,.mapbox.mode-hotel .cat-trans,
+.mapbox.mode-permit .pt:not(.permit-must):not(.permit-opt):not(.permit-ext){display:none}
+.mapbox.mode-sight:not(.full):not(.tj) .pt.small.north-only{display:none}
+.mapbox .pt.on{display:block!important;opacity:1!important;filter:none!important}
+.dotc{r:4.6px;stroke-width:1.6}
+.pt.small .dotc{r:3.4px;stroke-width:1.3}
+.pt.on .dotc{r:6.5px;stroke-width:2.2}
+.mapbox:not(.full):not(.tj) .plabel{font-size:9.8px;stroke-width:4}
+
+/* UIUX 重設計 2026-12-27：層級留白、圖例依模式一行、景點單色、控制全寬 */
+.store .heroimg{display:none}
+.store{margin-bottom:8px}
+.heropanel{padding:12px 14px}
+.heropanel h1{font-size:20px}
+.heropanel .heroen{display:none!important}
+.heropanel .herosub{font-size:13px;margin-top:3px}
+.trust{display:none}
+.langbar button[aria-pressed="true"]{background:var(--text);color:var(--surface)}
+.mapbar{width:100%}
+.mapbar .seg{width:100%}
+.mapbar button{flex:1}
+.mapbar .zoomseg{height:38px}.mapbar .zoomseg button{height:32px;font-size:13px}
+.mapbar .modeseg{height:46px}.mapbar .modeseg button{height:40px;font-size:14px}
+.legend{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;font-size:12px;margin:7px 2px 10px;scrollbar-width:none}
+.legend::-webkit-scrollbar{display:none}
+.legend span{display:none;flex:none}
+.legend[data-mode="sight"] span[data-lg="sight"],.legend[data-mode="trans"] span[data-lg="trans"],.legend[data-mode="hotel"] span[data-lg="hotel"],.legend[data-mode="permit"] span[data-lg="permit"]{display:inline-flex;align-items:center}
+.mapbox.mode-sight .pt.cat-sight .dotc{fill:#14b8a6!important}
+.mapbox.mode-sight .pt.on .dotc{stroke:#fff;stroke-width:2.6}
+.mapbox:not(.full):not(.tj) .plabel{font-size:8.8px;font-weight:600;stroke-width:3}
+.mapbox.mode-sight .route{display:block;opacity:.12;stroke-width:1.6}
+.cluster-badge{display:none;pointer-events:none}
+.mapbox.mode-sight:not(.full):not(.tj) .cluster-badge{display:block}
+.cluster-badge rect{fill:var(--surface);stroke:var(--muted);stroke-width:1}
+.cluster-badge text{font-size:6.5px;font-weight:700;fill:var(--text);text-anchor:middle}
+.acc-title{white-space:normal;overflow:visible;text-overflow:clip}
+.acc-btn{height:auto;min-height:48px}
+.picklist .pickclose{min-height:44px!important;min-width:44px}
+.picklist button{min-height:48px}
 </style>
 </head>
 <body>
@@ -1010,7 +1053,7 @@ setTimeout(function(){
   </div>
 </div>
 <div class="mapbox mode-sight" id="mapbox">
-<svg id="afgmap" viewBox="255 55 300 424" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="阿富汗地圖，標示邊境、Kunduz、Mazar、Kabul、Bamiyan 等地點與路線時間">
+<svg id="afgmap" viewBox="292 102 248 258" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="阿富汗地圖，標示邊境、Kunduz、Mazar、Kabul、Bamiyan 等地點與路線時間">
 <!-- 鄰國淡色虛線（在阿富汗底下，共用邊界被主地圖蓋住） -->
 <polygon class="nb-land" points="-82.5,-49.9 359.3,-125.1 314.1,100.6 230,114.9 216,165.9 149.2,190.1 129.8,226.3 59.7,205.2 -82.5,173"/>
 <polygon class="nb-land" points="359.3,-125.1 494.1,-157.7 448.8,114.9 374.4,110.8 314.1,100.6"/>
@@ -1060,18 +1103,18 @@ setTimeout(function(){
 <text x="415" y="256" class="tlabel" text-anchor="middle">約4–5h</text>
 <text x="352" y="232" class="tlabel" text-anchor="middle">約1h</text>
 <!-- 標記點 -->
-<g class="pt pv-kunduz cat-sight permit-must" data-i="0"><circle cx="426.5" cy="140" r="30" fill="transparent"/><circle class="dotc" cx="426.5" cy="140" fill="#0e7c66"/><text x="441.6" y="132.8" class="plabel north-only lbl-main">Kunduz 辦證</text><text x="441.6" y="134.9" class="plabel full-only lbl-main">Kunduz 辦證</text></g>
-<g class="pt pv-balkh cat-sight permit-must" data-i="1"><circle cx="341.3" cy="139.3" r="30" fill="transparent"/><circle class="dotc" cx="341.3" cy="139.3" fill="#0e7c66"/><text x="352" y="130" class="plabel north-only lbl-mazar-north lbl-main">Mazar 藍清真寺</text><text x="341.3" y="112.7" class="plabel full-only lbl-main" text-anchor="middle">Mazar</text></g>
+<g class="pt pv-kunduz cat-sight permit-must" data-i="0"><circle cx="426.5" cy="140" r="30" fill="transparent"/><circle class="dotc" cx="426.5" cy="140" fill="#0e7c66"/><text x="434" y="128" class="plabel north-only lbl-main">Kunduz</text><text x="441.6" y="134.9" class="plabel full-only lbl-main">Kunduz 辦證</text></g>
+<g class="pt pv-balkh cat-sight permit-must" data-i="1"><circle cx="341.3" cy="139.3" r="30" fill="transparent"/><circle class="dotc" cx="341.3" cy="139.3" fill="#0e7c66"/><text x="350" y="131" class="plabel north-only lbl-mazar-north lbl-main">Mazar</text><text x="341.3" y="112.7" class="plabel full-only lbl-main" text-anchor="middle">Mazar</text></g>
 <g class="pt pv-balkh small cat-sight permit-must" data-i="2"><circle cx="331.3" cy="137.6" r="30" fill="transparent"/><circle class="dotc" cx="331.3" cy="137.6" fill="#0e7c66"/><text x="319" y="152" class="plabel minor" text-anchor="end">Balkh</text></g>
-<g class="pt pv-samangan cat-sight permit-must" data-i="3"><circle cx="385" cy="167" r="30" fill="transparent"/><circle class="dotc" cx="385" cy="167" fill="#d97706"/><text x="373" y="184" class="plabel north-only lbl-main" text-anchor="end">Takht-e Rostam</text></g>
-<g class="pt pv-baghlan cat-sight permit-opt" data-i="4"><circle cx="412.3" cy="179.4" r="30" fill="transparent"/><circle class="dotc" cx="412.3" cy="179.4" fill="#d97706"/><text x="400" y="198" class="plabel north-only lbl-main" text-anchor="end">Surkh Kotal 拜火遺址</text></g>
+<g class="pt pv-samangan cat-sight permit-must" data-i="3"><circle cx="385" cy="167" r="30" fill="transparent"/><circle class="dotc" cx="385" cy="167" fill="#d97706"/><text x="378" y="181" class="plabel north-only lbl-main" text-anchor="end">Takht-e Rostam</text></g>
+<g class="pt pv-baghlan cat-sight permit-opt" data-i="4"><circle cx="412.3" cy="179.4" r="30" fill="transparent"/><circle class="dotc" cx="412.3" cy="179.4" fill="#d97706"/><text x="419" y="195" class="plabel north-only lbl-main">Surkh Kotal</text></g>
 <g class="pt pv-kabul cat-sight permit-must" data-i="5"><circle cx="439.8" cy="268" r="30" fill="transparent"/><circle class="dotc" cx="439.8" cy="268" fill="#0e7c66"/><text x="439.9" y="290" class="plabel lbl-main" text-anchor="middle">Kabul</text></g>
 <g class="pt pv-bamiyan hide-tj cat-sight permit-must" data-i="6"><circle cx="375.7" cy="250.3" r="30" fill="transparent"/><circle class="dotc" cx="375.7" cy="250.3" fill="#0e7c66"/><text x="375.7" y="236" class="plabel north-only lbl-bamiyan lbl-main" text-anchor="middle">Bamiyan 大佛龕</text><text x="375.7" y="229.4" class="plabel full-only lbl-main" text-anchor="middle">Bamiyan</text></g>
 <g class="pt pv-bamiyan hide-tj cat-sight permit-must" data-i="7"><circle cx="347.2" cy="249.8" r="30" fill="transparent"/><circle class="dotc" cx="347.2" cy="249.8" fill="#0e7c66"/><text x="347.2" y="266" class="plabel north-only lbl-main" text-anchor="middle">Band-e Amir</text></g>
 <g class="pt pv-herat full-only cat-sight permit-ext" data-i="8"><circle cx="105.4" cy="278.8" r="30" fill="transparent"/><circle class="dotc" cx="105.4" cy="278.8" fill="#7c6aae"/><text x="118" y="283" class="plabel lbl-main">Herat</text></g>
-<g class="pt pv-ghazni cat-sight permit-ext" data-i="9"><circle cx="404.2" cy="325" r="30" fill="transparent"/><circle class="dotc" cx="404.2" cy="325" fill="#7c6aae"/><text x="416" y="329" class="plabel north-only lbl-main">Ghazni 宣禮塔</text><text x="389.1" y="338.7" class="plabel full-only lbl-low" text-anchor="end">Ghazni 宣禮塔</text></g>
+<g class="pt pv-ghazni cat-sight permit-ext" data-i="9"><circle cx="404.2" cy="325" r="30" fill="transparent"/><circle class="dotc" cx="404.2" cy="325" fill="#7c6aae"/><text x="413" y="329" class="plabel north-only lbl-main">Ghazni</text><text x="389.1" y="338.7" class="plabel full-only lbl-low" text-anchor="end">Ghazni 宣禮塔</text></g>
 <g class="pt pv-kandahar cat-sight permit-ext" data-i="10"><circle cx="271.9" cy="434.9" r="30" fill="transparent"/><circle class="dotc" cx="271.9" cy="434.9" fill="#7c6aae"/><text x="284" y="439" class="plabel north-only lbl-main">Chil Zina</text><text x="284" y="452" class="plabel full-only lbl-main">Chil Zina</text></g>
-<g class="pt pv-jalalabad small cat-sight permit-ext" data-i="11"><circle cx="496.7" cy="272.3" r="30" fill="transparent"/><circle class="dotc" cx="496.7" cy="272.3" fill="#7c6aae"/><text x="496.7" y="256" class="plabel north-only lbl-main" text-anchor="middle">Jalalabad 佛塔</text><text x="496.7" y="248" class="plabel full-only lbl-main" text-anchor="middle">Jalalabad</text></g>
+<g class="pt pv-jalalabad small cat-sight permit-ext" data-i="11"><circle cx="496.7" cy="272.3" r="30" fill="transparent"/><circle class="dotc" cx="496.7" cy="272.3" fill="#7c6aae"/><text x="492" y="262" class="plabel north-only lbl-main" text-anchor="end">Jalalabad</text><text x="496.7" y="248" class="plabel full-only lbl-main" text-anchor="middle">Jalalabad</text></g>
 <g class="pt cat-trans" data-i="12"><circle cx="413" cy="110.3" r="30" fill="transparent"/><polygon class="dotc dia" points="413,98.9 424.8,110.3 413,121.6 401.1,110.3" fill="#db2777"/><text x="396.8" y="102" class="plabel north-only lbl-main" text-anchor="end">Shir Khan 邊境</text><text x="391.4" y="108.2" class="plabel full-only lbl-main" text-anchor="end">Shir Khan 邊境</text></g>
 <g class="pt cat-trans" data-i="13"><circle cx="413.2" cy="110.4" r="30" fill="transparent"/><polygon class="dotc dia" points="413.2,99.1 425.1,110.4 413.2,121.8 401.4,110.4" fill="#db2777"/><text x="425" y="100" class="plabel minor lbl-low" style="fill:#db2777;font-size:9.5px">shared taxi 約1h</text></g>
 <g class="pt cat-trans" data-i="14"><circle cx="425.7" cy="137.5" r="30" fill="transparent"/><polygon class="dotc dia" points="425.7,126.4 437.6,137.5 425.7,148.7 413.9,137.5" fill="#db2777"/><text x="438" y="168" class="plabel minor lbl-low" style="fill:#db2777">Kunduz taxi</text></g>
@@ -1111,7 +1154,7 @@ setTimeout(function(){
 <g class="pt pv-kabul small north-only cat-sight" data-i="42"><circle cx="437.8" cy="271.8" r="18" fill="transparent"/><circle class="dotc" cx="437.8" cy="271.8" fill="#7c6aae"/><text x="437.7" y="288" class="plabel" text-anchor="middle">Darul Aman</text></g>
 <g class="pt pv-kabul small north-only cat-sight" data-i="43"><circle cx="441.5" cy="268.6" r="18" fill="transparent"/><circle class="dotc" cx="441.5" cy="268.6" fill="#7c6aae"/><text x="441.5" y="254" class="plabel" text-anchor="middle">地雷博物館</text></g>
 <g class="pt pv-herat full-only cat-sight permit-ext" data-i="44"><circle cx="105.9" cy="279.2" r="30" fill="transparent"/><circle class="dotc" cx="105.9" cy="279.2" fill="#7c6aae"/><text x="105.9" y="308.6" class="plabel" text-anchor="middle">聖戰博物館</text></g>
-<g class="pt pv-jalalabad cat-sight permit-ext" data-i="45"><circle cx="502.5" cy="277.5" r="24" fill="transparent"/><circle class="dotc" cx="502.5" cy="277.5" fill="#15803d"/><text x="502.5" y="296" class="plabel north-only lbl-main" text-anchor="middle">Tapa Shotor</text><text x="502.5" y="306" class="plabel full-only lbl-main" text-anchor="middle">Tapa Shotor</text></g>
+<g class="pt pv-jalalabad cat-sight permit-ext" data-i="45"><circle cx="502.5" cy="277.5" r="24" fill="transparent"/><circle class="dotc" cx="502.5" cy="277.5" fill="#15803d"/><text x="502" y="295" class="plabel north-only lbl-main" text-anchor="middle">Tapa Shotor</text><text x="502.5" y="306" class="plabel full-only lbl-main" text-anchor="middle">Tapa Shotor</text></g>
 <!-- Permit 模式省名標籤：每省專屬色，省名＋狀態字同色 -->
 <g class="permit-label pv-kunduz pl-must"><text class="pl-name" x="445.6" y="121.1">Kunduz 省</text><text class="pl-tag" x="445.6" y="137.4">必列 1,000 AFN</text></g>
 <g class="permit-label pv-balkh pl-must pl-balkh"><text class="pl-name" x="342.1" y="88.2" text-anchor="middle">Balkh 省</text><text class="pl-tag" x="342.1" y="104.7" text-anchor="middle">必列 1,000 AFN</text></g>
@@ -1123,29 +1166,30 @@ setTimeout(function(){
 <g class="permit-label pv-ghazni pl-ext pl-ghazni"><text class="pl-name" x="387.4" y="319.4" text-anchor="end">Ghazni 省</text><text class="pl-tag" x="387.4" y="335.1" text-anchor="end">延伸線每省另加</text></g>
 <g class="permit-label pv-kandahar pl-ext"><text class="pl-name" x="291.4" y="428.2">Kandahar 省</text><text class="pl-tag" x="291.4" y="443.5">延伸線每省另加</text></g>
 <g class="permit-label pv-jalalabad pl-ext pl-jalalabad"><text class="pl-name" x="502.7" y="309.6" text-anchor="middle">Jalalabad</text><text class="pl-tag" x="502.7" y="325.3" text-anchor="middle">延伸線每省另加</text></g>
-</svg>
+<g class="cluster-badge" transform="translate(427 257)"><rect x="-8" y="-5.5" width="16" height="11" rx="5.5"/><text y="2.8">+9</text></g><g class="cluster-badge" transform="translate(387 243)"><rect x="-8" y="-5.5" width="16" height="11" rx="5.5"/><text y="2.8">+1</text></g><g class="cluster-badge" transform="translate(415 316)"><rect x="-8" y="-5.5" width="16" height="11" rx="5.5"/><text y="2.8">+2</text></g></svg>
 <div class="eth-maplabel" id="eth-maplabel"><span id="eth-maplabel-text"></span><button type="button" id="eth-maplabel-x" aria-label="✕">✕</button></div>
 <div class="card" id="card" aria-live="polite"></div>
 </div>
 
-<div class="legend">
-  <span class="pv-kunduz"><i class="pv-i"></i>Kunduz・必列</span>
-  <span class="pv-balkh"><i class="pv-i"></i>Balkh・必列</span>
-  <span class="pv-samangan"><i class="pv-i"></i>Samangan・必列</span>
-  <span class="pv-kabul"><i class="pv-i"></i>Kabul・必列</span>
-  <span class="pv-bamiyan"><i class="pv-i"></i>Bamiyan・必列</span>
-  <span class="pv-baghlan"><i class="pv-i"></i>Baghlan・下車才加</span>
-  <span class="pv-ghazni"><i class="pv-i"></i>Ghazni・延伸另加</span>
-  <span class="pv-kandahar"><i class="pv-i"></i>Kandahar・延伸另加</span>
-  <span class="pv-jalalabad"><i class="pv-i"></i>Jalalabad・延伸另加</span>
-  <span class="pv-herat"><i class="pv-i"></i>Herat・延伸另加</span>
-  <span><i class="dia-i" style="background:#db2777"></i>交通（邊境／shared taxi）</span>
-  <span><i class="sq-i" style="background:#2563eb"></i>住宿（藍色方點）</span>
-  <span><i style="background:transparent;border:1.5px dashed var(--muted);border-radius:2px"></i>鄰國邊界</span>
-  <span><i style="width:18px;height:0;border-top:3px dashed #db2777;border-radius:0;vertical-align:middle"></i>Umar 路線（價格待查證）</span>
+<div class="legend" id="legend" data-mode="sight">
+  <span data-lg="sight"><i style="background:#14b8a6"></i>景點</span><span data-lg="sight"><i style="background:var(--surface);border:1.5px solid var(--muted);color:var(--text);font-style:normal;font-size:9px;line-height:11px;text-align:center">+n</i>同城多點，點開選</span>
+  <span class="pv-kunduz" data-lg="permit"><i class="pv-i"></i>Kunduz・必列</span>
+  <span class="pv-balkh" data-lg="permit"><i class="pv-i"></i>Balkh・必列</span>
+  <span class="pv-samangan" data-lg="permit"><i class="pv-i"></i>Samangan・必列</span>
+  <span class="pv-kabul" data-lg="permit"><i class="pv-i"></i>Kabul・必列</span>
+  <span class="pv-bamiyan" data-lg="permit"><i class="pv-i"></i>Bamiyan・必列</span>
+  <span class="pv-baghlan" data-lg="permit"><i class="pv-i"></i>Baghlan・下車才加</span>
+  <span class="pv-ghazni" data-lg="permit"><i class="pv-i"></i>Ghazni・延伸另加</span>
+  <span class="pv-kandahar" data-lg="permit"><i class="pv-i"></i>Kandahar・延伸另加</span>
+  <span class="pv-jalalabad" data-lg="permit"><i class="pv-i"></i>Jalalabad・延伸另加</span>
+  <span class="pv-herat" data-lg="permit"><i class="pv-i"></i>Herat・延伸另加</span>
+  <span data-lg="trans"><i class="dia-i" style="background:#db2777"></i>交通（邊境／shared taxi）</span>
+  <span data-lg="hotel"><i class="sq-i" style="background:#2563eb"></i>住宿（藍色方點）</span>
+  <span data-lg="trans"><i style="background:transparent;border:1.5px dashed var(--muted);border-radius:2px"></i>鄰國邊界</span>
+  <span data-lg="trans"><i style="width:18px;height:0;border-top:3px dashed #db2777;border-radius:0;vertical-align:middle"></i>Umar 路線（價格待查證）</span>
 </div>
-<section class="acc acc-permit open" id="permit-acc" aria-label="Permit 清單">
-<h2 class="acc-h"><button type="button" class="acc-btn" aria-expanded="true" aria-controls="permit-acc-body"><span class="acc-titles"><span class="acc-title">Permit 清單</span></span><span class="acc-sum"><span>共 5 省</span> · ≈ 5,000 AFN</span><span class="acc-arrow" aria-hidden="true">↓</span></button></h2>
+<section class="acc acc-permit" id="permit-acc" aria-label="Permit 清單">
+<h2 class="acc-h"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="permit-acc-body"><span class="acc-titles"><span class="acc-title">Permit 清單</span></span><span class="acc-sum"><span>共 5 省</span> · ≈ 5,000 AFN</span><span class="acc-arrow" aria-hidden="true">↓</span></button></h2>
 <div class="acc-body" id="permit-acc-body"><div class="acc-inner">
 <section class="permitcard" aria-label="Permit 清單">
   <h2>你的 permit・Kunduz 一張寫齊</h2>
@@ -1393,7 +1437,7 @@ var svg=document.getElementById('afgmap'),
     pts=svg.querySelectorAll('.pt'),
     cur=-1, mode='north', suppressPickUntil=0;
 /* 點位真實經緯度 Web Mercator（Google Maps 投影）換算：x=48*(lon-60), y=48*(merc(39)-merc(lat)), merc=deg(ln(tan(pi/4+lat/2)))。點中心為真實座標，標籤只做偏移避重疊。 */
-var VIEWS={north:[255,55,300,424],tj:[300,-10,240,288],full:[0,0,740,590]};
+var VIEWS={north:[292,102,248,258],tj:[300,-10,240,288],full:[0,0,740,590]};
 
 function show(i){
   if(i===cur)return;cur=i;
@@ -1480,7 +1524,7 @@ function pick(e,closeOnBlank){
   var cand=[];
   for(var i=0;i<D.length;i++){
     if(!layerOk(i))continue;
-    if(getComputedStyle(pts[i]).display==='none')continue;
+    if(getComputedStyle(pts[i]).display==='none'&&!(layerMode==='sight'&&mode==='north'&&pts[i].classList.contains('small')&&pts[i].classList.contains('north-only')))continue;
     if(D[i].x<v[0]||D[i].x>v[0]+v[2]||D[i].y<v[1]||D[i].y>v[1]+v[3])continue;
     var px=ox+(D[i].x-v[0])*scale, py=oy+(D[i].y-v[1])*scale;
     var dx=px-e.clientX, dy=py-e.clientY, dist=Math.sqrt(dx*dx+dy*dy);
@@ -1488,7 +1532,7 @@ function pick(e,closeOnBlank){
   }
   cand.sort(function(a,b){return a.dist-b.dist;});
   if(!cand.length){if(closeOnBlank){hidePick();show(-1);}return;}
-  var cluster=cand.filter(function(c){return c.dist<=22&&c.dist<=cand[0].dist+8;});
+  var cluster=cand.filter(function(c){return c.dist<=26&&c.dist<=cand[0].dist+18;});
   if(closeOnBlank&&cluster.length>1){
     picklist.innerHTML='<div class="picktitle"><span>這裡有 '+cluster.length+' 個點，選一個</span><button type="button" class="pickclose" data-close="1" aria-label="關閉">×</button></div>'+cluster.slice(0,12).map(function(c){
       return '<button type="button" data-pick="'+c.i+'"><span class="pickdot" style="background:'+(D[c.i].color||'#888')+'"></span>'+D[c.i].name+'</button>';
@@ -1539,6 +1583,8 @@ function setLayer(m){
   hidePick();layerMode=m;
   box.classList.remove('mode-sight','mode-trans','mode-hotel','mode-permit');
   box.classList.add('mode-'+m);
+  var lg=document.getElementById('legend');if(lg)lg.setAttribute('data-mode',m);
+  var on=document.querySelector('.pt.on');if(on&&!layerOk(+on.getAttribute('data-i')))show(-1);
   document.querySelectorAll('.modeseg button').forEach(function(b){
     b.setAttribute('aria-pressed',b.getAttribute('data-mode')===m);
   });
