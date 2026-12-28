@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <!-- build 2026-12-18: sight + permit modes per-province colors (10 provinces, same province same color, legend swatches in both); transport diamonds + hotel squares unchanged, 7 languages. Public share snapshot must be refreshed after this build. -->
+<!-- build 2026-12-28: ethnic section redesigned in this repo (face picker, portrait beside a mini map, facts, twelve more peoples, sources), 7 languages. Copy it into the master file before the next sync, or the sync will undo it. -->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -853,54 +854,92 @@ html[lang="ur"] .mapbox.full .permit-label .pl-tag{font-size:15px}
 .mapbox.full .pl-kabul{transform:translate(6px,-12px)}
 .mapbox.full .pl-jalalabad{transform:translateY(4px)}
 .mapbox.full .pl-ghazni{transform:translateY(4px)}
-/* ---------- 阿富汗民族：五族 chip 單選＋一族一全寬卡 ---------- */
-.eth-chips{
-  display:flex;gap:5px;align-items:center;height:44px;
-  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
-  -webkit-overflow-scrolling:touch;padding:2px 0;
-}
-.eth-chips::-webkit-scrollbar{display:none}
+/* ---------- 阿富汗民族：臉孔選單＋人像與小地圖並排＋一族一卡 ---------- */
+.eth-intro{margin:0 2px 10px;font-size:14px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.eth-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:0 0 12px}
 .eth-chip{
-  flex:none;min-height:36px;padding:0 8px;border-radius:999px;
-  border:1px solid var(--border);background:var(--surface-muted);color:var(--muted);
-  font:inherit;font-size:12.5px;font-weight:700;line-height:1.3;
-  cursor:pointer;white-space:nowrap;
+  display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:5px 0 4px;
+  border:0;border-radius:12px;background:none;color:var(--muted);
+  font:inherit;font-size:12.5px;font-weight:700;line-height:1.3;text-align:center;cursor:pointer;
 }
-.eth-chip[aria-pressed="true"]{background:var(--text);color:var(--surface);border-color:var(--text)}
-.eth-card{margin-top:6px}
-.eth-photo{margin:0}
-.eth-photo img{display:block;width:100%;height:auto;border-radius:12px}
-.eth-credit{margin:6px 2px 0;font-size:11.5px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
-.eth-credit a{color:var(--accent)}
-.eth-name{margin:10px 2px 4px;font-size:19px;line-height:1.35;overflow-wrap:anywhere}
-.eth-specs{margin:6px 0 0}
-.eth-specs .eth-row{
-  display:flex;gap:10px;padding:7px 2px;
-  border-top:1px solid var(--border);font-size:14px;line-height:1.55;
+html[lang="ru"] .eth-chip,html[lang="ja"] .eth-chip{font-size:11px;letter-spacing:-.02em}
+html[lang="ja"] .eth-chip{word-break:keep-all}
+@media (max-width:350px){.eth-chip img{width:50px;height:50px}html[lang="ru"] .eth-chip{font-size:10px}}
+.eth-chip img{
+  display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;
+  background:var(--surface-muted);box-shadow:0 0 0 1px var(--border);
 }
-.eth-specs dt{flex:none;width:52px;font-weight:800;color:var(--muted)}
-html[lang="ur"] .eth-specs dt{width:72px}
-.eth-specs dd{margin:0;min-width:0;overflow-wrap:anywhere}
-.eth-body{margin:10px 2px 0;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
-html[lang="ur"] .eth-body,html[lang="ur"] .eth-specs .eth-row{line-height:1.95}
-.eth-why{margin-top:12px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.eth-why-btn{
-  width:100%;min-height:44px;border:0;background:var(--surface-muted);color:var(--text);
-  font:inherit;font-size:14.5px;font-weight:800;line-height:1.45;text-align:start;
-  display:flex;align-items:center;gap:8px;padding:8px 13px;cursor:pointer;
+.eth-chip[aria-pressed="true"]{color:var(--text)}
+.eth-chip[aria-pressed="true"] img{box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--accent)}
+.eth-chip:focus-visible,.eth-photo:focus-visible,.eth-mapbtn:focus-visible,.eth-go:focus-visible,
+.eth-fold summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* 左人像、右小地圖；點照片放大看全張 */
+.eth-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px}
+.eth-photo{
+  position:relative;display:block;aspect-ratio:4/5;padding:0;border:0;border-radius:12px;overflow:hidden;
+  background:var(--surface-muted);cursor:zoom-in;
 }
-.eth-why-btn .eth-why-arrow{margin-inline-start:auto;flex:none;color:var(--muted);transition:transform .25s ease}
-.eth-why.open .eth-why-arrow{transform:rotate(180deg)}
-.eth-why-body{display:none;padding:2px 13px 12px}
-.eth-why.open .eth-why-body{display:block}
-.eth-why-body p{margin:8px 0 0;font-size:14.5px;line-height:1.65;overflow-wrap:anywhere}
-html[lang="ur"] .eth-why-body p{line-height:1.95}
-@media (prefers-reduced-motion:reduce){.eth-why-btn .eth-why-arrow{transition:none}}
+.eth-photo::after{
+  content:"+";position:absolute;bottom:7px;inset-inline-end:7px;width:26px;height:26px;border-radius:50%;
+  background:rgba(0,0,0,.55);color:#fff;font:700 18px/25px system-ui,sans-serif;text-align:center;
+}
+.eth-hero.zoom .eth-photo::after{content:"−"}
+.eth-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.eth-hero.zoom{grid-template-columns:minmax(0,1fr)}
+.eth-hero.zoom .eth-photo{aspect-ratio:auto;cursor:zoom-out}
+.eth-hero.zoom .eth-photo img{height:auto;transform:none!important}
 .eth-mapbtn{
-  width:100%;min-height:48px;margin-top:12px;border:0;border-radius:999px;
-  background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:800;
-  line-height:1.4;padding:8px 14px;cursor:pointer;
+  display:flex;flex-direction:column;min-width:0;padding:6px 6px 0;
+  border:1px solid var(--border);border-radius:12px;background:var(--surface-muted);
+  color:var(--accent);font:inherit;font-size:13.5px;font-weight:800;line-height:1.35;cursor:pointer;
 }
+.eth-mapbtn svg{display:block;flex:1 1 0;width:100%;height:0;min-height:0}
+.eth-hero.zoom .eth-mapbtn{height:240px}
+.eth-mapbtn>span{display:flex;align-items:center;justify-content:center;width:100%;min-height:36px;padding:4px 0;overflow-wrap:anywhere}
+.eth-land{fill:var(--surface);stroke:var(--muted);stroke-width:4;stroke-linejoin:round}
+.eth-area ellipse{fill:var(--accent);opacity:.75}
+.eth-mapbtn circle{fill:var(--text);stroke:var(--surface);stroke-width:4}
+.eth-mapbtn text{
+  font-size:44px;font-weight:700;fill:var(--text);direction:ltr;
+  stroke:var(--surface);stroke-width:9;paint-order:stroke;stroke-linejoin:round;
+}
+.eth-name{margin:12px 2px 2px;font-size:20px;line-height:1.35;overflow-wrap:anywhere}
+.eth-specs{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:0}
+.eth-specs dt,.eth-specs dd{margin:0;padding:7px 2px;font-size:14.5px;line-height:1.55;border-bottom:1px solid var(--border)}
+.eth-specs dt{padding-inline-end:14px;font-weight:800;color:var(--muted)}
+.eth-specs dd{overflow-wrap:anywhere}
+.eth-body{margin:12px 2px 0;font-size:15.5px;line-height:1.75;overflow-wrap:anywhere}
+html[lang="ur"] :is(.eth-intro,.eth-body,.eth-specs dt,.eth-specs dd,.eth-fold p,.eth-list dd){line-height:2}
+.eth-fold{margin-top:10px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.eth-fold summary{
+  display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 13px;
+  background:var(--surface-muted);font-size:14.5px;font-weight:800;line-height:1.45;
+  cursor:pointer;list-style:none;
+}
+.eth-fold summary::-webkit-details-marker{display:none}
+.eth-fold summary::after{content:"↓";margin-inline-start:auto;flex:none;color:var(--muted);transition:transform .25s ease}
+.eth-fold[open] summary::after{transform:rotate(180deg)}
+.eth-fold>:not(summary){margin-inline:13px}
+.eth-fold p{margin-block:10px 12px;font-size:14.5px;line-height:1.7;overflow-wrap:anywhere}
+.eth-fold h4{margin-block:14px 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.eth-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));column-gap:18px;margin-block:4px 12px}
+.eth-list div{padding:8px 0;border-top:1px solid var(--border)}
+.eth-list dt{font-size:14.5px;font-weight:800;line-height:1.5}
+.eth-list dd{margin:0;font-size:14px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.eth-credit{margin:12px 2px 0;font-size:12px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.eth-credit a,.eth-src a{color:var(--accent)}
+.eth-src{margin-block:6px 12px;padding:0;list-style:none;font-size:13.5px}
+.eth-src li{padding:6px 0}
+.eth-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.eth-go{
+  display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px;
+  border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);
+  font:inherit;font-size:14.5px;font-weight:800;line-height:1.3;cursor:pointer;
+}
+.eth-go i{font-style:normal;color:var(--accent)}
+[dir="rtl"] .eth-go i{transform:scaleX(-1)}
+.eth-go:last-child{justify-content:flex-end}
+@media (prefers-reduced-motion:reduce){.eth-fold summary::after{transition:none}}
 /* 分布覆蓋：單一中性色羽化色塊（面），景點點位維持 permit 省色（點） */
 .eth-overlay{display:none;pointer-events:none}
 .eth-overlay.show{display:block}
@@ -916,11 +955,11 @@ html[lang="ur"] .eth-why-body p{line-height:1.95}
 .eth-maplabel.show{display:flex}
 .eth-maplabel span{overflow-wrap:anywhere}
 .eth-maplabel button{
-  flex:none;width:28px;height:28px;padding:0;border:0;border-radius:50%;
+  flex:none;min-width:36px;height:36px;padding:0;border:0;border-radius:999px;
   background:var(--surface-muted);color:var(--muted);
-  font-size:14px;line-height:1;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
+  font:inherit;font-size:14px;line-height:1;cursor:pointer;
 }
+.eth-maplabel .eth-back{padding:0 13px;background:var(--accent);color:var(--surface);font-size:13px;font-weight:800;white-space:nowrap}
 
 
 /* ---------- 喀布爾領錢／換匯：比照過境手冊，座標列全寬、照片展開才載入 ---------- */
@@ -989,7 +1028,7 @@ html[lang="ur"] .eth-why-body p{line-height:1.95}
 .mapbar .modeseg{height:46px}.mapbar .modeseg button{height:40px;font-size:14px}
 .legend{flex-wrap:wrap;white-space:normal;font-size:12px;margin:7px 2px 10px;scrollbar-width:none}
 .legend::-webkit-scrollbar{display:none}
-.legend span{display:none;flex:none}
+.legend span{display:none;flex:0 1 auto}
 .legend[data-mode="sight"] span[data-lg="sight"],.legend[data-mode="trans"] span[data-lg="trans"],.legend[data-mode="hotel"] span[data-lg="hotel"],.legend[data-mode="permit"] span[data-lg="permit"]{display:inline-flex;align-items:center}
 .mapbox.mode-sight .pt.cat-sight[class*="pv-"] .dotc{fill:var(--pv)!important}
 .mapbox.mode-sight .pt.on .dotc{stroke:#fff;stroke-width:2.6}
@@ -1066,7 +1105,7 @@ setTimeout(function(){
 <polygon class="nb-land" points="605.1,133.4 541.5,174 560.9,216.3 532.9,295.8 476.8,296.8 497.3,337.1 457.4,354.6 448.8,416.6 322.7,457.9 300.1,532.8 117.9,557.3 181.5,645.7 612.6,636.4 763.5,419.5 812,152.7 718.2,107.8 702.1,121.1"/>
 <polygon class="nb-land" points="-82.5,173 59.7,205.2 23.1,290.9 43.6,326.3 26.3,352.7 39.3,441.6 87.8,468.4 40.3,532.8 117.9,557.3 181.5,645.7 -82.5,645.7"/>
 <polygon points="718.2,107.8 702.1,121.1 605.1,133.4 541.5,174 560.9,216.3 532.9,295.8 476.8,296.8 497.3,337.1 457.4,354.6 448.8,416.6 322.7,457.9 300.1,532.8 117.9,557.3 40.3,532.8 87.8,468.4 39.3,441.6 26.3,352.7 43.6,326.3 23.1,290.9 59.7,205.2 129.8,226.3 149.2,190.1 216,165.9 230,114.9 314.1,100.6 374.4,110.8 448.8,114.9 527.5,33.3 557.7,68.6 562,141.5 640.6,95.4" class="land"/>
-<!-- 民族主要分布覆蓋：羽化色塊示意主要分布區，非精確省界；由民族卡「在地圖上看分布」開啟 -->
+<!-- 民族主要分布覆蓋：羽化色塊示意主要分布區，非精確省界；由民族卡的小地圖開啟 -->
 <defs>
 <filter id="eth-blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
 <clipPath id="eth-clip"><polygon points="718.2,107.8 702.1,121.1 605.1,133.4 541.5,174 560.9,216.3 532.9,295.8 476.8,296.8 497.3,337.1 457.4,354.6 448.8,416.6 322.7,457.9 300.1,532.8 117.9,557.3 40.3,532.8 87.8,468.4 39.3,441.6 26.3,352.7 43.6,326.3 23.1,290.9 59.7,205.2 129.8,226.3 149.2,190.1 216,165.9 230,114.9 314.1,100.6 374.4,110.8 448.8,114.9 527.5,33.3 557.7,68.6 562,141.5 640.6,95.4"/></clipPath>
@@ -1171,7 +1210,7 @@ setTimeout(function(){
 <g class="permit-label pv-kandahar pl-ext"><text class="pl-name" x="291.4" y="428.2">Kandahar 省</text><text class="pl-tag" x="291.4" y="443.5">延伸線每省另加</text></g>
 <g class="permit-label pv-jalalabad pl-ext pl-jalalabad"><text class="pl-name" x="488" y="318" text-anchor="middle">Jalalabad</text><text class="pl-tag" x="488" y="334" text-anchor="middle">延伸線每省另加</text></g>
 </svg>
-<div class="eth-maplabel" id="eth-maplabel"><span id="eth-maplabel-text"></span><button type="button" id="eth-maplabel-x" aria-label="✕">✕</button></div>
+<div class="eth-maplabel" id="eth-maplabel"><span id="eth-maplabel-text"></span><button type="button" class="eth-back" id="eth-maplabel-back"></button><button type="button" id="eth-maplabel-x" aria-label="✕">✕</button></div>
 <div class="card" id="card" aria-live="polite"></div>
 </div>
 
@@ -1355,8 +1394,10 @@ setTimeout(function(){
 <section class="acc acc-ethnic" id="ethnic-acc" aria-label="阿富汗民族">
 <h2 class="acc-h"><button type="button" class="acc-btn" id="ethnic-btn" aria-expanded="false" aria-controls="ethnic-acc-body"><span class="acc-titles"><span class="acc-title">阿富汗民族</span></span><span class="acc-arrow" aria-hidden="true">↓</span></button></h2>
 <div class="acc-body" id="ethnic-acc-body" inert><div class="acc-inner">
+<p class="eth-intro" id="eth-intro"></p>
 <div class="eth-chips" id="eth-chips" role="group" aria-label="阿富汗民族"></div>
-<div class="eth-card" id="eth-card"></div>
+<div id="eth-card"></div>
+<div id="eth-more"></div>
 </div></div>
 </section>
 <section class="acc acc-manual manual" id="atm-acc" aria-label="喀布爾領錢／換匯">
@@ -1883,63 +1924,70 @@ if(location.hash==='#border-steps'||location.hash==='#sos-acc'||location.hash===
   if(target&&!target.closest('.acc').classList.contains('open'))accToggle(target,'main > .acc','.acc');
 }
 
-/* ---------- 阿富汗民族：第四列 accordion，五族 chip 單選＋一族一全寬卡；
-   照片展開 accordion 才載入、切 chip 才載該族照片；分布覆蓋為羽化色塊示意主要分布區 ---------- */
+/* ---------- 阿富汗民族：臉孔選單＋人像與小地圖並排＋一族一卡，底下收合其他民族與資料來源；
+   五族依人數由多到少排，預設停在哈扎拉；網址加 #ethnic-acc 或 #eth-uzbek 可直接打開；
+   照片展開才載入；分布為羽化色塊，只示意主要分布區。文字依據 2026-12-28 查證報告 ---------- */
 var ETH_UI={
-zh:{dist:'分布',lang:'語言',rel:'宗教',credit:'照片來源',map:'在地圖上看分布',main:'主要分布',portrait:'肖像',noAuthor:'作者未註明',why:'為什麼哈扎拉人長得像東亞人？'},
-en:{dist:'Distribution',lang:'Language',rel:'Religion',credit:'Photo',map:'See main distribution on the map',main:'main distribution',portrait:'portrait',noAuthor:'author not stated',why:'Why do Hazara people look East Asian?'},
-ja:{dist:'分布',lang:'言語',rel:'宗教',credit:'写真',map:'地図で分布を見る',main:'主な分布',portrait:'肖像',noAuthor:'作者未記載',why:'なぜハザラ人は東アジア人に見えるのか？'},
-ko:{dist:'분포',lang:'언어',rel:'종교',credit:'사진',map:'지도에서 분포 보기',main:'주요 분포',portrait:'초상',noAuthor:'작자 미상',why:'하자라인은 왜 동아시아인처럼 보일까?'},
-th:{dist:'การกระจาย',lang:'ภาษา',rel:'ศาสนา',credit:'ภาพ',map:'ดูพื้นที่หลักบนแผนที่',main:'พื้นที่หลัก',portrait:'ภาพบุคคล',noAuthor:'ไม่ระบุผู้ถ่าย',why:'ทำไมชาวฮาซาราจึงดูเหมือนเอเชียตะวันออก?'},
-ru:{dist:'Расселение',lang:'Язык',rel:'Религия',credit:'Фото',map:'Показать на карте',main:'основное расселение',portrait:'портрет',noAuthor:'автор не указан',why:'Почему хазарейцы похожи на восточных азиатов?'},
-ur:{dist:'آبادی',lang:'زبان',rel:'مذہب',credit:'تصویر',map:'نقشے پر مرکزی آبادی دیکھیں',main:'مرکزی آبادی',portrait:'تصویر',noAuthor:'مصنف درج نہیں',why:'ہزارہ لوگ مشرقی ایشیائی کیوں لگتے ہیں؟'}
+zh:{intro:'有幾個民族？沒有公認的答案：2004 年憲法點名 14 個，2021 年身分證系統登錄 71 個。點一張臉，看他們住在哪裡、說什麼話。',
+size:'人數',dist:'分布',lang:'語言',rel:'宗教',map:'在大地圖上看',main:'主要分布',back:'回到介紹',portrait:'肖像',zoom:'看完整照片',credit:'照片來源',noAuthor:'作者未註明',prev:'上一族',next:'下一族',
+more:'還有這些民族（12）',moreNote:'數字差這麼多，是因為各家算法不同：一個部落、一條說自己話的山谷，要不要各算一族。全國也沒有完成過普查。',
+named:'2004 年憲法點名的另外九族',unnamed:'憲法沒點名，但也住在這裡',
+hui:'回族（東干人）：查不到他們在阿富汗定居的證據。近年報導到的中國穆斯林，都是去喀布爾做生意的。',
+src:'資料來源',srcNote:'人數是歷年估計，不是普查結果。地圖色塊只是大致範圍。'},
+en:{intro:'How many peoples live here? No one agrees: the 2004 constitution named 14, the 2021 ID-card system listed 71. Tap a face to see where they live and what they speak.',
+size:'Size',dist:'Where',lang:'Language',rel:'Religion',map:'See it on the big map',main:'main distribution',back:'Back to the card',portrait:'portrait',zoom:'see the full photo',credit:'Photo',noAuthor:'author not stated',prev:'Previous',next:'Next',
+more:'Other peoples (12)',moreNote:'The counts differ because sources disagree on what to count: is one tribe, or one valley with its own language, a people of its own? The country has also never completed a census.',
+named:'Nine more named in the 2004 constitution',unnamed:'Not named there, but also at home here',
+hui:'Hui (Dungans): no evidence was found that they ever settled in Afghanistan. The Chinese Muslims reported in Kabul in recent years went there to do business.',
+src:'Sources',srcNote:'Figures are estimates from different years, not census results. The coloured areas on the map are approximate.'},
+ja:{intro:'民族はいくつあるのか。公認の答えはない。2004年憲法は14、2021年の身分証システムは71を挙げた。顔をタップすると、暮らす場所と話す言葉がわかる。',
+size:'人数',dist:'分布',lang:'言語',rel:'宗教',map:'大きな地図で見る',main:'主な分布',back:'紹介に戻る',portrait:'肖像',zoom:'写真全体を見る',credit:'写真',noAuthor:'作者未記載',prev:'前の民族',next:'次の民族',
+more:'そのほかの民族（12）',moreNote:'数がこれほど違うのは、数え方が違うからだ。一つの部族や、独自の言葉を話す一つの谷を、別の民族と数えるかどうか。全国の国勢調査が完了したことも一度もない。',
+named:'2004年憲法が挙げた残りの九民族',unnamed:'憲法に名はないが、ここに暮らす人々',
+hui:'回族（ドンガン人）：アフガニスタンに定住した証拠は見つからなかった。近年カブールで報じられた中国人ムスリムは、商売のために来た人たちだ。',
+src:'出典',srcNote:'人数は各年の推計で、国勢調査の結果ではない。地図の色の範囲はおおよその目安。'},
+ko:{intro:'민족은 몇이나 될까? 합의된 답은 없다. 2004년 헌법은 14개를, 2021년 신분증 시스템은 71개를 올렸다. 얼굴을 누르면 사는 곳과 쓰는 말을 볼 수 있다.',
+size:'인구',dist:'분포',lang:'언어',rel:'종교',map:'큰 지도에서 보기',main:'주요 분포',back:'소개로 돌아가기',portrait:'초상',zoom:'사진 전체 보기',credit:'사진',noAuthor:'작자 미상',prev:'이전 민족',next:'다음 민족',
+more:'그 밖의 민족 (12)',moreNote:'숫자가 이렇게 다른 것은 세는 방법이 다르기 때문이다. 한 부족이나, 고유한 말을 쓰는 한 골짜기를 따로 한 민족으로 셀 것인가? 전국 인구조사가 끝까지 이뤄진 적도 없다.',
+named:'2004년 헌법에 적힌 나머지 아홉 민족',unnamed:'헌법에는 없지만 이곳에 사는 사람들',
+hui:'후이족(둥간인): 아프가니스탄에 정착했다는 증거는 찾지 못했다. 최근 카불에서 보도된 중국인 무슬림은 장사하러 온 사람들이다.',
+src:'출처',srcNote:'인구는 여러 해의 추정치이며 인구조사 결과가 아니다. 지도의 색 범위는 대략적인 표시다.'},
+th:{intro:'ที่นี่มีกี่ชาติพันธุ์? ไม่มีคำตอบที่ทุกฝ่ายยอมรับ รัฐธรรมนูญปี 2004 ระบุ 14 กลุ่ม ระบบบัตรประชาชนปี 2021 ลงไว้ 71 กลุ่ม แตะใบหน้าเพื่อดูว่าพวกเขาอยู่ที่ไหนและพูดภาษาอะไร',
+size:'จำนวน',dist:'การกระจาย',lang:'ภาษา',rel:'ศาสนา',map:'ดูบนแผนที่ใหญ่',main:'พื้นที่หลัก',back:'กลับไปหน้าแนะนำ',portrait:'ภาพบุคคล',zoom:'ดูภาพเต็ม',credit:'ภาพ',noAuthor:'ไม่ระบุผู้ถ่าย',prev:'กลุ่มก่อนหน้า',next:'กลุ่มถัดไป',
+more:'กลุ่มชาติพันธุ์อื่น ๆ (12)',moreNote:'ตัวเลขต่างกันมากเพราะวิธีนับไม่เหมือนกัน เผ่าหนึ่ง หรือหุบเขาหนึ่งที่มีภาษาของตัวเอง นับเป็นชาติพันธุ์แยกหรือไม่ อีกทั้งประเทศนี้ยังไม่เคยทำสำมะโนประชากรได้ครบทั้งประเทศ',
+named:'อีกเก้ากลุ่มที่รัฐธรรมนูญปี 2004 ระบุไว้',unnamed:'ไม่มีชื่อในรัฐธรรมนูญ แต่ก็อาศัยอยู่ที่นี่',
+hui:'ชาวหุย (ดุงกาน): ไม่พบหลักฐานว่าเคยตั้งถิ่นฐานในอัฟกานิสถาน ชาวมุสลิมจีนที่มีข่าวในคาบูลช่วงไม่กี่ปีนี้ไปเพื่อทำธุรกิจ',
+src:'ที่มา',srcNote:'จำนวนเป็นค่าประมาณจากหลายปี ไม่ใช่ผลสำมะโนประชากร พื้นที่สีบนแผนที่เป็นเพียงขอบเขตโดยประมาณ'},
+ru:{intro:'Сколько здесь народов? Единого ответа нет: конституция 2004 года назвала 14, система удостоверений личности 2021 года — 71. Нажмите на лицо, чтобы узнать, где живёт этот народ и на каком языке говорит.',
+size:'Численность',dist:'Расселение',lang:'Язык',rel:'Религия',map:'На большой карте',main:'основное расселение',back:'К описанию',portrait:'портрет',zoom:'показать фото целиком',credit:'Фото',noAuthor:'автор не указан',prev:'Предыдущий народ',next:'Следующий народ',
+more:'Другие народы (12)',moreNote:'Числа так расходятся, потому что считают по-разному: отдельный ли народ одно племя или одна долина со своим языком? К тому же полной переписи в стране никогда не было.',
+named:'Ещё девять народов из конституции 2004 года',unnamed:'В конституции не названы, но тоже живут здесь',
+hui:'Хуэйцы (дунгане): свидетельств, что они когда-либо селились в Афганистане, не найдено. Китайские мусульмане в Кабуле, о которых писали в последние годы, приехали туда ради торговли.',
+src:'Источники',srcNote:'Численность — оценки разных лет, а не данные переписи. Цветные области на карте приблизительны.'},
+ur:{intro:'یہاں کتنی اقوام آباد ہیں؟ کسی ایک جواب پر اتفاق نہیں: 2004 کے آئین نے 14 کے نام لیے، 2021 کے شناختی کارڈ نظام نے 71 درج کیں۔ کسی چہرے پر ٹیپ کریں اور دیکھیں وہ کہاں رہتے ہیں اور کون سی زبان بولتے ہیں۔',
+size:'تعداد',dist:'آبادی',lang:'زبان',rel:'مذہب',map:'بڑے نقشے پر دیکھیں',main:'مرکزی آبادی',back:'تعارف پر واپس',portrait:'تصویر',zoom:'پوری تصویر دیکھیں',credit:'تصویر',noAuthor:'مصنف درج نہیں',prev:'پچھلی قوم',next:'اگلی قوم',
+more:'دیگر اقوام (12)',moreNote:'اعداد میں اتنا فرق اس لیے ہے کہ گننے کے طریقے مختلف ہیں: کیا ایک قبیلہ، یا اپنی زبان بولنے والی ایک وادی، الگ قوم شمار ہو؟ ملک میں مردم شماری بھی کبھی مکمل نہیں ہوئی۔',
+named:'2004 کے آئین میں درج مزید نو اقوام',unnamed:'آئین میں نام نہیں، مگر یہ بھی یہیں آباد ہیں',
+hui:'ہوئی (دونگان): افغانستان میں ان کے کبھی آباد ہونے کا ثبوت نہیں ملا۔ حالیہ برسوں میں کابل میں جن چینی مسلمانوں کی خبریں آئیں وہ کاروبار کے لیے گئے تھے۔',
+src:'ماخذ',srcNote:'اعداد مختلف برسوں کے اندازے ہیں، مردم شماری کے نتائج نہیں۔ نقشے پر رنگین حصے صرف اندازاً ہیں۔'}
 };
 var ETH=[
-{id:'hazara',img:'img/eth-hazara.jpg',credit:'Wendy Tanner · Wikimedia Commons (CC BY 2.0)',creditUrl:'https://commons.wikimedia.org/wiki/Hazara_people',
-name:{zh:'哈扎拉',en:'Hazara',ja:'ハザラ',ko:'하자라',th:'ฮาซารา',ru:'Хазарейцы',ur:'ہزارہ'},
-dist:{zh:'中部高地 Hazarajat，巴米揚一帶',en:'Central highlands (Hazarajat), around Bamiyan',ja:'中部高地ハザラジャート、バーミヤーン一帯',ko:'중부 고원 하자라자트, 바미얀 일대',th:'ที่สูงตอนกลาง (ฮาซาราจัต) แถบบามียาน',ru:'Центральное нагорье (Хазараджа́т), район Бамиана',ur:'وسطی پہاڑی علاقہ (ہزارہ جات)، بامیان کے آس پاس'},
-lang:{zh:'哈扎拉吉語（達利語方言，帶蒙古語、突厥語詞彙）',en:'Hazaragi (a Dari dialect with Mongolic and Turkic words)',ja:'ハザラギ語（ダリー語の方言。モンゴル語・テュルク語の語彙を含む）',ko:'하자라기어(다리어 방언, 몽골어·튀르크어 어휘 포함)',th:'ภาษาฮาซารากี (สำเนียงหนึ่งของดารี มีคำมองโกลและเตอร์กิก)',ru:'хазараги (диалект дари со словами из монгольского и тюркских языков)',ur:'ہزارگی (دری کی بولی، جس میں منگولی اور ترکی الفاظ شامل ہیں)'},
-rel:{zh:'多數什葉派（十二伊瑪目派），也有遜尼與伊斯瑪儀派',en:'Mostly Twelver Shia; also Sunni and Ismaili communities',ja:'多くは十二イマーム派シーア派。スンニ派やイスマーイール派もいる',ko:'대부분 열두 이맘파 시아파, 수니파와 이스마일파도 있음',th:'ส่วนใหญ่ชีอะห์สิบสองอิหม่าม มีซุนนีและอิสมาอีลีด้วย',ru:'в основном шииты-двунадесятники; есть сунниты и исмаилиты',ur:'زیادہ تر اثنا عشری شیعہ؛ سنی اور اسماعیلی بھی ہیں'},
-body:{zh:'在巴米揚的山谷裡，東亞面孔並不罕見。哈扎拉人的來歷沒有單一答案——基因研究顯示他們是東、西歐亞血統混合的族群，帶有相當比例的蒙古相關祖源，也混入了本地與鄰近族群。十三世紀蒙古西征留下的駐軍常被認為是其中一層，但不是全部。語言已經是波斯語系的哈扎拉吉語，臉卻還留著草原的痕跡。',
-en:'In the valleys of Bamiyan, East Asian faces are not rare. The Hazara have no single origin story: genetic studies show a mix of East and West Eurasian ancestry, with a substantial Mongol-related component alongside local and neighbouring peoples. The garrisons left by the 13th-century Mongol campaigns are often seen as one layer, not the whole story. Their language is now Hazaragi, a Persian tongue; their faces still carry traces of the steppe.',
-ja:'バーミヤーンの谷では、東アジア系の顔立ちは珍しくない。ハザラ人の来歴に単一の答えはない。遺伝学研究では東ユーラシアと西ユーラシアの混血で、モンゴル系の祖先を相当含み、地元や近隣の人々とも混じり合っている。13世紀のモンゴル西征で残った駐屯軍はその一層とされるが、すべてではない。言語はペルシア語系のハザラギ語になり、顔には草原の痕跡が残る。',
-ko:'바미얀의 계곡에서는 동아시아인의 얼굴이 드물지 않다. 하자라의 기원에 하나의 답은 없다. 유전 연구는 동·서 유라시아 혈통의 혼합을 보여 주며, 몽골계 조상이 상당한 비중을 차지하고 현지와 인근 민족도 섞여 있다. 13세기 몽골 서정 때 남겨진 주둔군은 그 한 층으로 여겨지지만 전부는 아니다. 언어는 페르시아어계 하자라기어가 됐고, 얼굴에는 초원의 흔적이 남아 있다.',
-th:'ในหุบเขาบามียาน ใบหน้าแบบเอเชียตะวันออกไม่ใช่เรื่องแปลก ที่มาของชาวฮาซาราไม่มีคำตอบเดียว งานวิจัยพันธุกรรมชี้ว่าเป็นการผสมของบรรพบุรุษยูเรเชียตะวันออกและตะวันตก มีสายมองโกลในสัดส่วนมาก ผสมกับคนท้องถิ่นและเพื่อนบ้าน กองทหารที่เหลือจากการบุกของมองโกลในศตวรรษที่ 13 มักถูกมองว่าเป็นชั้นหนึ่ง ไม่ใช่ทั้งหมด ภาษากลายเป็นฮาซารากีในตระกูลเปอร์เซีย ส่วนใบหน้ายังทิ้งร่องรอยของทุ่งหญ้าสเตปป์ไว้',
-ru:'В долинах Бамиана восточноазиатские лица не редкость. У хазарейцев нет одной истории происхождения: генетические исследования показывают смесь восточно- и западно-евразийских корней, со значительной долей монгольского происхождения наряду с местными и соседними народами. Гарнизоны, оставшиеся после монгольских походов XIII века, часто считают одним слоем, но не всей историей. Язык стал персидским хазараги, а на лицах остались следы степи.',
-ur:'بامیان کی وادیوں میں مشرقی ایشیائی چہرے نایاب نہیں۔ ہزارہ کی اصل کی کوئی ایک کہانی نہیں: جینیاتی مطالعات مشرقی و مغربی یوریشیائی نسل کی آمیزش دکھاتے ہیں، جس میں منگول سے متعلق اصل کا خاصا حصہ مقامی اور پڑوسی اقوام کے ساتھ ملا ہوا ہے۔ تیرہویں صدی کی منگول مہمات کے بعد رہ جانے والی چھاؤنیوں کو اکثر ایک تہہ سمجھا جاتا ہے، پوری کہانی نہیں۔ زبان اب فارسی خاندان کی ہزارگی ہے؛ چہروں پر میدانِ گھاس کے نشان باقی ہیں۔'},
-why:{zh:'不是因為他們是「中國人」或單純「成吉思汗的後代」。研究（如 2019 年 Hazara 基因研究）顯示其祖源約半數與蒙古相關族群有關，其餘來自本地伊朗語族與突厥語族群，混合後形成今天的面貌。面孔是遷徙與通婚留下的地圖，不是血統純度的證明。',
-en:'It is not because they are “Chinese”, or simply “descendants of Genghis Khan”. Studies (such as a 2019 Hazara genetics study) suggest about half their ancestry is linked to Mongol-related peoples, the rest to local Iranian and Turkic groups; the mixture formed today’s faces. A face is a map left by migration and intermarriage, not proof of pure blood.',
-ja:'「中国人」だからでも、単に「チンギス・ハンの子孫」だからでもない。研究（2019年のハザラ遺伝学研究など）では、祖先の約半分がモンゴル系と関係し、残りは地元のイラン系・テュルク系で、その混合が今日の顔立ちを作ったとされる。顔は移住と通婚が残した地図であって、血統の純粋さの証明ではない。',
-ko:'그들이 ‘중국인’이어서도, 단순히 ‘칭기즈 칸의 후손’이어서도 아니다. 연구(2019년 하자라 유전 연구 등)에 따르면 조상의 약 절반은 몽골계와 관련 있고 나머지는 현지 이란계·튀르크계이며, 그 혼합이 오늘의 얼굴을 만들었다. 얼굴은 이주와 통혼이 남긴 지도이지, 혈통의 순수함을 증명하는 것이 아니다.',
-th:'ไม่ใช่เพราะพวกเขาเป็น “คนจีน” หรือเป็นเพียง “ลูกหลานเจงกิสข่าน” งานวิจัย (เช่น งานพันธุกรรมฮาซาราปี 2019) ชี้ว่าบรรพบุรุษราวครึ่งหนึ่งเกี่ยวพันกับกลุ่มมองโกล ส่วนที่เหลือมาจากกลุ่มอิหร่านและเตอร์กิกในท้องถิ่น การผสมนั้นก่อรูปใบหน้าในวันนี้ ใบหน้าคือแผนที่ที่การอพยพและการแต่งงานข้ามกลุ่มทิ้งไว้ ไม่ใช่หลักฐานของเลือดบริสุทธิ์',
-ru:'Не потому, что они «китайцы» или просто «потомки Чингисхана». Исследования (например, генетическое исследование хазарейцев 2019 года) показывают, что около половины их происхождения связано с монгольскими народами, остальное — с местными иранскими и тюркскими группами; эта смесь и сформировала сегодняшние лица. Лицо — карта, оставленная миграцией и браками, а не доказательство чистоты крови.',
-ur:'اس لیے نہیں کہ وہ ”چینی“ ہیں، یا محض ”چنگیز خان کی اولاد“ ہیں۔ مطالعات (جیسے 2019 کا ہزارہ جینیاتی مطالعہ) بتاتے ہیں کہ ان کی نسل کا تقریباً نصف منگول سے متعلق اقوام سے جڑا ہے، باقی مقامی ایرانی اور ترکی گروہوں سے؛ اسی آمیزش نے آج کے چہرے بنائے۔ چہرہ ہجرت اور باہمی شادیوں کا چھوڑا ہوا نقشہ ہے، خون کی پاکیزگی کا ثبوت نہیں۔'}},
-{id:'uzbek',img:'img/eth-uzbek.jpg',credit:'Shxahxh · Wikimedia Commons (CC BY)',creditUrl:'https://commons.wikimedia.org/wiki/File:Uzbek_old_man_in_northern_Afghanistan.jpg',
-name:{zh:'烏茲別克',en:'Uzbek',ja:'ウズベク',ko:'우즈베크',th:'อุซเบก',ru:'Узбеки',ur:'ازبک'},
-dist:{zh:'北部，巴爾赫、朱茲詹、法里亞布、昆都士一帶',en:'North: Balkh, Jowzjan, Faryab and Kunduz',ja:'北部。バルフ、ジョウズジャーン、ファーリヤーブ、クンドゥーズ一帯',ko:'북부: 발흐, 조우즈잔, 파리아브, 쿤두즈 일대',th:'ภาคเหนือ แถบบัลค์ โจวซจาน ฟารยาบ และคุนดูซ',ru:'север: Балх, Джаузджан, Фарьяб и Кундуз',ur:'شمال: بلخ، جوزجان، فاریاب اور قندوز'},
-lang:{zh:'烏茲別克語（突厥語族）',en:'Uzbek (Turkic)',ja:'ウズベク語（テュルク語族）',ko:'우즈베크어(튀르크어족)',th:'ภาษาอุซเบก (ตระกูลเตอร์กิก)',ru:'узбекский (тюркский)',ur:'ازبک (ترکی زبان)'},
+{id:'pashtun',fit:'object-position:50% 8%',cities:['Kandahar', 'Kabul'],credit:'Eurasia Overland',creditNoAuthor:true,creditUrl:'http://eurasiaoverland.com/page/16/',
+name:{zh:'普什圖',en:'Pashtun',ja:'パシュトゥーン',ko:'파슈툰',th:'ปาทาน',ru:'Пуштуны',ur:'پشتون'},
+size:{zh:'最大的民族，多數估計約 40%',en:'The largest group; most estimates are around 40%',ja:'最大の民族。多くの推計で約40%',ko:'가장 큰 민족. 대부분의 추정치는 약 40%',th:'กลุ่มใหญ่ที่สุด ส่วนใหญ่ประเมินไว้ราว 40%',ru:'Крупнейший народ; по большинству оценок, около 40%',ur:'سب سے بڑا گروہ؛ زیادہ تر اندازے تقریباً 40٪'},
+dist:{zh:'南部與東部為主，北部也有社群',en:'Mainly south and east; communities in the north too',ja:'主に南部と東部。北部にも社会がある',ko:'주로 남부와 동부, 북부에도 공동체 있음',th:'หลัก ๆ ทางใต้และตะวันออก ภาคเหนือก็มีชุมชน',ru:'в основном юг и восток; общины есть и на севере',ur:'بنیادی طور پر جنوب اور مشرق؛ شمال میں بھی برادریاں ہیں'},
+lang:{zh:'普什圖語（官方語言之一）',en:'Pashto (an official language)',ja:'パシュトー語（公用語の一つ）',ko:'파슈토어(공용어 중 하나)',th:'ภาษาปาทาน (ภาษาราชการหนึ่ง)',ru:'пушту (один из официальных языков)',ur:'پشتو (ایک سرکاری زبان)'},
 rel:{zh:'多數遜尼派（哈乃斐派）',en:'Mostly Sunni (Hanafi)',ja:'多くはスンニ派（ハナフィー派）',ko:'대부분 수니파(하나피파)',th:'ส่วนใหญ่ซุนนี (ฮานาฟี)',ru:'в основном сунниты (ханафиты)',ur:'زیادہ تر سنی (حنفی)'},
-body:{zh:'阿姆河以南的烏茲別克人，與河對岸烏茲別克斯坦同源。Mazar-i-Sharif 的市集裡，烏茲別克語和達利語並行——國界畫在河上，語言和親族關係卻跨河延續。',
-en:'South of the Amu Darya, Afghan Uzbeks share roots with Uzbekistan across the river. In the bazaars of Mazar-i-Sharif, Uzbek and Dari run side by side — the border is drawn on the river, but language and kinship keep crossing it.',
-ja:'アムダリヤ川の南のウズベク人は、川の向こうのウズベキスタンと同源だ。マザーリシャリーフのバザールではウズベク語とダリー語が並んで聞こえる。国境は川の上に引かれても、言葉と親族のつながりは川を越えて続く。',
-ko:'아무다리야강 남쪽의 우즈베크인은 강 건너 우즈베키스탄과 같은 뿌리다. 마자르이샤리프의 바자르에서는 우즈베크어와 다리어가 나란히 들린다. 국경은 강 위에 그어졌지만 언어와 친족 관계는 강을 건너 이어진다.',
-th:'ชาวอุซเบกทางใต้ของแม่น้ำอามูดาร์ยา มีรากเดียวกับอุซเบกิสถานอีกฝั่งแม่น้ำ ในตลาดของมาซาร์อีชารีฟ ภาษาอุซเบกกับดารีใช้ควบคู่กัน เส้นแบ่งประเทศขีดอยู่บนแม่น้ำ แต่ภาษาและเครือญาติยังข้ามแม่น้ำต่อไป',
-ru:'Узбеки к югу от Амударьи — одного корня с Узбекистаном за рекой. На базарах Мазари-Шарифа узбекский и дари звучат рядом: граница проведена по реке, а язык и родство продолжают её пересекать.',
-ur:'آمو دریا کے جنوب کے ازبک، دریا پار ازبکستان سے ایک ہی اصل رکھتے ہیں۔ مزار شریف کے بازاروں میں ازبک اور دری ساتھ ساتھ چلتی ہیں — سرحد دریا پر کھینچی گئی ہے، مگر زبان اور رشتہ داری دریا پار جاری ہے۔'}},
-{id:'turkmen',img:'img/eth-turkmen.jpg',credit:'Last Places',creditNoAuthor:true,creditUrl:'https://lastplaces.com/en/trips/trip-afghanistan-may-2024/',
-name:{zh:'土庫曼',en:'Turkmen',ja:'トルクメン',ko:'투르크멘',th:'เติร์กเมน',ru:'Туркмены',ur:'ترکمان'},
-dist:{zh:'西北與北部，法里亞布、朱茲詹、巴德吉斯一帶',en:'Northwest and north: Faryab, Jowzjan and Badghis',ja:'北西部と北部。ファーリヤーブ、ジョウズジャーン、バードギース一帯',ko:'북서부와 북부: 파리아브, 조우즈잔, 바드기스 일대',th:'ตะวันตกเฉียงเหนือและภาคเหนือ แถบฟารยาบ โจวซจาน และบาดกิส',ru:'северо-запад и север: Фарьяб, Джаузджан и Бадгис',ur:'شمال مغرب اور شمال: فاریاب، جوزجان اور بادغیس'},
-lang:{zh:'土庫曼語（突厥語族）',en:'Turkmen (Turkic)',ja:'トルクメン語（テュルク語族）',ko:'투르크멘어(튀르크어족)',th:'ภาษาเติร์กเมน (ตระกูลเตอร์กิก)',ru:'туркменский (тюркский)',ur:'ترکمان (ترکی زبان)'},
-rel:{zh:'多數遜尼派（哈乃斐派）',en:'Mostly Sunni (Hanafi)',ja:'多くはスンニ派（ハナフィー派）',ko:'대부분 수니파(하나피파)',th:'ส่วนใหญ่ซุนนี (ฮานาฟี)',ru:'в основном сунниты (ханафиты)',ur:'زیادہ تر سنی (حنفی)'},
-body:{zh:'土庫曼人以地毯編織聞名，圖案是家族與部落的簽名。阿富汗西北部的土庫曼社群與土庫曼斯坦相連，邊界兩側是同一片草原文化。',
-en:'Turkmen are known for carpet weaving; the patterns are a family and tribal signature. Turkmen communities in northwestern Afghanistan connect with Turkmenistan — the same steppe culture on both sides of the border.',
-ja:'トルクメンは絨毯織りで知られ、文様は家族と部族の署名だ。アフガニスタン北西部のトルクメン社会はトルクメニスタンとつながり、国境の両側は同じ草原文化だ。',
-ko:'투르크멘은 카펫 짜기로 유명하고, 문양은 가족과 부족의 서명이다. 아프가니스탄 북서부의 투르크멘 공동체는 투르크메니스탄과 이어져 있어, 국경 양쪽이 같은 초원 문화다.',
-th:'ชาวเติร์กเมนขึ้นชื่อเรื่องการทอพรม ลวดลายคือลายเซ็นของครอบครัวและเผ่า ชุมชนเติร์กเมนทางตะวันตกเฉียงเหนือของอัฟกานิสถานเชื่อมกับเติร์กเมนิสถาน สองฝั่งชายแดนคือวัฒนธรรมทุ่งหญ้าเดียวกัน',
-ru:'Туркмены известны ковроткачеством; узоры — подпись семьи и племени. Туркменские общины на северо-западе Афганистана связаны с Туркменистаном: по обе стороны границы одна степная культура.',
-ur:'ترکمان قالین بافی کے لیے مشہور ہیں؛ نقش خاندان اور قبیلے کے دستخط ہیں۔ افغانستان کے شمال مغرب کی ترکمان برادریاں ترکمانستان سے جڑی ہیں — سرحد کے دونوں طرف ایک ہی میدانی ثقافت ہے۔'}},
-{id:'tajik',img:'img/eth-tajik.jpg',credit:'Annabel Photography · Panjshir Valley',creditUrl:'https://www.annabel.photography/portfolios/panjshir-valley/',
+body:{zh:'普什圖人是阿富汗最大的民族，分布跨越阿富汗—巴基斯坦邊界。Pashtunwali 是他們傳統的行為規範，講究好客、榮譽與庇護。民族不等於任何政權或組織——同一個民族裡，有農夫、詩人、商人，也有彼此對立的政治選擇。',
+en:'Pashtuns are Afghanistan’s largest ethnic group, spread across the Afghanistan–Pakistan border. Pashtunwali is their traditional code, valuing hospitality, honour and protection. An ethnic group is not a regime or an organisation — within it are farmers, poets, merchants, and opposing political choices.',
+ja:'パシュトゥーン人はアフガニスタン最大の民族で、アフガニスタンとパキスタンの国境をまたいで分布する。パシュトゥーンワーリーは彼らの伝統的な規範で、歓待と名誉と庇護を重んじる。民族は政権でも組織でもない。その中には農民も詩人も商人もいて、対立する政治的選択もある。',
+ko:'파슈툰인은 아프가니스탄 최대 민족으로, 아프가니스탄-파키스탄 국경을 넘나들며 분포한다. 파슈툰왈리는 환대·명예·보호를 중시하는 전통 규범이다. 민족은 정권도 조직도 아니다. 그 안에는 농부도, 시인도, 상인도, 서로 대립하는 정치적 선택도 있다.',
+th:'ชาวปาทานเป็นกลุ่มชาติพันธุ์ใหญ่ที่สุดของอัฟกานิสถาน กระจายข้ามชายแดนอัฟกานิสถาน–ปากีสถาน ปาทานวาลีคือจารีตดั้งเดิมที่ให้ค่าการต้อนรับ เกียรติ และการคุ้มครอง กลุ่มชาติพันธุ์ไม่ใช่ระบอบหรือองค์กร ในนั้นมีทั้งชาวนา กวี พ่อค้า และทางเลือกทางการเมืองที่ขัดกันเอง',
+ru:'Пуштуны — крупнейший народ Афганистана, расселённый по обе стороны афгано-пакистанской границы. Пуштунвали — их традиционный кодекс, ценящий гостеприимство, честь и защиту. Народ — не режим и не организация: в нём есть фермеры, поэты, торговцы и противоположные политические выборы.',
+ur:'پشتون افغانستان کا سب سے بڑا نسلی گروہ ہیں، جو افغانستان–پاکستان سرحد کے دونوں طرف آباد ہیں۔ پشتون ولی ان کا روایتی ضابطہ ہے، جس میں مہمان نوازی، عزت اور پناہ کی قدر ہے۔ نسلی گروہ کوئی حکومت یا تنظیم نہیں — اس میں کسان بھی ہیں، شاعر بھی، تاجر بھی، اور ایک دوسرے کے مخالف سیاسی انتخاب بھی۔'}},
+{id:'tajik',fit:'object-position:50% 35%',cities:['Herat', 'Mazar', 'Kabul'],credit:'Annabel Photography · Panjshir Valley',creditUrl:'https://www.annabel.photography/portfolios/panjshir-valley/',
 name:{zh:'塔吉克',en:'Tajik',ja:'タジク',ko:'타지크',th:'ทาจิก',ru:'Таджики',ur:'تاجک'},
+size:{zh:'第二大，多數估計 25% 到近 40%',en:'Second largest; most estimates run from 25% to nearly 40%',ja:'2番目に多い。多くの推計で25%から40%弱',ko:'두 번째로 큰 민족. 대부분의 추정치는 25%에서 40% 가까이',th:'ใหญ่เป็นอันดับสอง ส่วนใหญ่ประเมินไว้ 25% ถึงเกือบ 40%',ru:'Второй по численности; по большинству оценок, от 25% до почти 40%',ur:'دوسرا بڑا گروہ؛ زیادہ تر اندازے 25٪ سے تقریباً 40٪ تک'},
 dist:{zh:'北部、東北部、西部與中部城市廣泛分布',en:'Widely across the north, northeast, west and central cities',ja:'北部・北東部・西部と中部の都市に広く分布',ko:'북부·북동부·서부와 중부 도시에 널리 분포',th:'กระจายกว้างในภาคเหนือ ตะวันออกเฉียงเหนือ ตะวันตก และเมืองตอนกลาง',ru:'широко на севере, северо-востоке, западе и в центральных городах',ur:'شمال، شمال مشرق، مغرب اور وسطی شہروں میں وسیع پیمانے پر'},
 lang:{zh:'達利語（波斯語）',en:'Dari (Persian)',ja:'ダリー語（ペルシア語）',ko:'다리어(페르시아어)',th:'ภาษาดารี (เปอร์เซีย)',ru:'дари (персидский)',ur:'دری (فارسی)'},
 rel:{zh:'多數遜尼派，也有伊斯瑪儀派社群',en:'Mostly Sunni; also Ismaili communities',ja:'多くはスンニ派。イスマーイール派の社会もある',ko:'대부분 수니파, 이스마일파 공동체도 있음',th:'ส่วนใหญ่ซุนนี มีชุมชนอิสมาอีลีด้วย',ru:'в основном сунниты; есть исмаилитские общины',ur:'زیادہ تر سنی؛ اسماعیلی برادریاں بھی ہیں'},
@@ -1950,89 +1998,187 @@ ko:'타지크인은 아프가니스탄 페르시아 문화의 주요 전승자 �
 th:'ชาวทาจิกเป็นผู้สืบทอดวัฒนธรรมเปอร์เซียหลักกลุ่มหนึ่งในอัฟกานิสถาน และดารีคือภาษากลางข้ามกลุ่มชาติพันธุ์ จากดูชานเบลงใต้ถึงมาซาร์ ภาษาไม่เคยขาดตอน ขาดเพียงตราประทับในพาสปอร์ต',
 ru:'Таджики — одни из главных носителей персидской культуры в Афганистане, а дари — общий язык между народами. От Душанбе на юг до Мазара язык не прерывается — прерывается только штамп в паспорте.',
 ur:'تاجک افغانستان میں فارسی ثقافت کے اہم وارثوں میں سے ہیں، اور دری نسلی گروہوں کے درمیان مشترکہ زبان ہے۔ دوشنبے سے جنوب میں مزار تک زبان نہیں ٹوٹتی — ٹوٹتا صرف پاسپورٹ کا ٹھپہ ہے۔'}},
-{id:'pashtun',img:'img/eth-pashtun.jpg',credit:'Eurasia Overland',creditNoAuthor:true,creditUrl:'http://eurasiaoverland.com/page/16/',
-name:{zh:'普什圖',en:'Pashtun',ja:'パシュトゥーン',ko:'파슈툰',th:'ปาทาน',ru:'Пуштуны',ur:'پشتون'},
-dist:{zh:'南部與東部為主，北部也有社群',en:'Mainly south and east; communities in the north too',ja:'主に南部と東部。北部にも社会がある',ko:'주로 남부와 동부, 북부에도 공동체 있음',th:'หลัก ๆ ทางใต้และตะวันออก ภาคเหนือก็มีชุมชน',ru:'в основном юг и восток; общины есть и на севере',ur:'بنیادی طور پر جنوب اور مشرق؛ شمال میں بھی برادریاں ہیں'},
-lang:{zh:'普什圖語（官方語言之一）',en:'Pashto (an official language)',ja:'パシュトー語（公用語の一つ）',ko:'파슈토어(공용어 중 하나)',th:'ภาษาปาทาน (ภาษาราชการหนึ่ง)',ru:'пушту (один из официальных языков)',ur:'پشتو (ایک سرکاری زبان)'},
+{id:'hazara',fit:'object-position:50% 34%;transform:scale(1.07)',cities:['Bamiyan', 'Kabul'],credit:'Wendy Tanner · Wikimedia Commons (CC BY 2.0)',creditUrl:'https://commons.wikimedia.org/wiki/Hazara_people',
+name:{zh:'哈扎拉',en:'Hazara',ja:'ハザラ',ko:'하자라',th:'ฮาซารา',ru:'Хазарейцы',ur:'ہزارہ'},
+size:{zh:'約第三大，多數估計約 10%',en:'About third largest; most estimates are around 10%',ja:'3番目前後。多くの推計で約10%',ko:'세 번째 안팎. 대부분의 추정치는 약 10%',th:'ราวอันดับสาม ส่วนใหญ่ประเมินไว้ราว 10%',ru:'Примерно третий по численности; по большинству оценок, около 10%',ur:'تقریباً تیسرا بڑا گروہ؛ زیادہ تر اندازے تقریباً 10٪'},
+dist:{zh:'中部高地 Hazarajat，巴米揚一帶',en:'Central highlands (Hazarajat), around Bamiyan',ja:'中部高地ハザラジャート、バーミヤーン一帯',ko:'중부 고원 하자라자트, 바미얀 일대',th:'ที่สูงตอนกลาง (ฮาซาราจัต) แถบบามียาน',ru:'Центральное нагорье (Хазараджа́т), район Бамиана',ur:'وسطی پہاڑی علاقہ (ہزارہ جات)، بامیان کے آس پاس'},
+lang:{zh:'哈扎拉吉語（達利語方言，帶蒙古語、突厥語詞彙）',en:'Hazaragi (a Dari dialect with Mongolic and Turkic words)',ja:'ハザラギ語（ダリー語の方言。モンゴル語・テュルク語の語彙を含む）',ko:'하자라기어(다리어 방언, 몽골어·튀르크어 어휘 포함)',th:'ภาษาฮาซารากี (สำเนียงหนึ่งของดารี มีคำมองโกลและเตอร์กิก)',ru:'хазараги (диалект дари со словами из монгольского и тюркских языков)',ur:'ہزارگی (دری کی بولی، جس میں منگولی اور ترکی الفاظ شامل ہیں)'},
+rel:{zh:'多數什葉派（十二伊瑪目派），也有遜尼與伊斯瑪儀派',en:'Mostly Twelver Shia; also Sunni and Ismaili communities',ja:'多くは十二イマーム派シーア派。スンニ派やイスマーイール派もいる',ko:'대부분 열두 이맘파 시아파, 수니파와 이스마일파도 있음',th:'ส่วนใหญ่ชีอะห์สิบสองอิหม่าม มีซุนนีและอิสมาอีลีด้วย',ru:'в основном шииты-двунадесятники; есть сунниты и исмаилиты',ur:'زیادہ تر اثنا عشری شیعہ؛ سنی اور اسماعیلی بھی ہیں'},
+body:{zh:'在巴米揚的山谷裡，東亞面孔並不罕見。哈扎拉人的來歷沒有單一答案——基因研究顯示他們是東、西歐亞血統混合的族群，帶有相當比例的蒙古相關祖源，也混入了本地與鄰近族群。十三世紀蒙古西征留下的駐軍常被認為是其中一層，但不是全部。語言已經是波斯語系的哈扎拉吉語，臉卻還留著草原的痕跡。',
+en:'In the valleys of Bamiyan, East Asian faces are not rare. The Hazara have no single origin story: genetic studies show a mix of East and West Eurasian ancestry, with a substantial Mongol-related component alongside local and neighbouring peoples. The garrisons left by the 13th-century Mongol campaigns are often seen as one layer, not the whole story. Their language is now Hazaragi, a Persian tongue; their faces still carry traces of the steppe.',
+ja:'バーミヤーンの谷では、東アジア系の顔立ちは珍しくない。ハザラ人の来歴に単一の答えはない。遺伝学研究では東ユーラシアと西ユーラシアの混血で、モンゴル系の祖先を相当含み、地元や近隣の人々とも混じり合っている。13世紀のモンゴル西征で残った駐屯軍はその一層とされるが、すべてではない。言語はペルシア語系のハザラギ語になり、顔には草原の痕跡が残る。',
+ko:'바미얀의 계곡에서는 동아시아인의 얼굴이 드물지 않다. 하자라의 기원에 하나의 답은 없다. 유전 연구는 동·서 유라시아 혈통의 혼합을 보여 주며, 몽골계 조상이 상당한 비중을 차지하고 현지와 인근 민족도 섞여 있다. 13세기 몽골 서정 때 남겨진 주둔군은 그 한 층으로 여겨지지만 전부는 아니다. 언어는 페르시아어계 하자라기어가 됐고, 얼굴에는 초원의 흔적이 남아 있다.',
+th:'ในหุบเขาบามียาน ใบหน้าแบบเอเชียตะวันออกไม่ใช่เรื่องแปลก ที่มาของชาวฮาซาราไม่มีคำตอบเดียว งานวิจัยพันธุกรรมชี้ว่าเป็นการผสมของบรรพบุรุษยูเรเชียตะวันออกและตะวันตก มีสายมองโกลในสัดส่วนมาก ผสมกับคนท้องถิ่นและเพื่อนบ้าน กองทหารที่เหลือจากการบุกของมองโกลในศตวรรษที่ 13 มักถูกมองว่าเป็นชั้นหนึ่ง ไม่ใช่ทั้งหมด ภาษากลายเป็นฮาซารากีในตระกูลเปอร์เซีย ส่วนใบหน้ายังทิ้งร่องรอยของทุ่งหญ้าสเตปป์ไว้',
+ru:'В долинах Бамиана восточноазиатские лица не редкость. У хазарейцев нет одной истории происхождения: генетические исследования показывают смесь восточно- и западно-евразийских корней, со значительной долей монгольского происхождения наряду с местными и соседними народами. Гарнизоны, оставшиеся после монгольских походов XIII века, часто считают одним слоем, но не всей историей. Язык стал персидским хазараги, а на лицах остались следы степи.',
+ur:'بامیان کی وادیوں میں مشرقی ایشیائی چہرے نایاب نہیں۔ ہزارہ کی اصل کی کوئی ایک کہانی نہیں: جینیاتی مطالعات مشرقی و مغربی یوریشیائی نسل کی آمیزش دکھاتے ہیں، جس میں منگول سے متعلق اصل کا خاصا حصہ مقامی اور پڑوسی اقوام کے ساتھ ملا ہوا ہے۔ تیرہویں صدی کی منگول مہمات کے بعد رہ جانے والی چھاؤنیوں کو اکثر ایک تہہ سمجھا جاتا ہے، پوری کہانی نہیں۔ زبان اب فارسی خاندان کی ہزارگی ہے؛ چہروں پر میدانِ گھاس کے نشان باقی ہیں۔'},
+qa:[{q:{zh:'為什麼哈扎拉人長得像東亞人？',en:'Why do Hazara people look East Asian?',ja:'なぜハザラ人は東アジア人に見えるのか？',ko:'하자라인은 왜 동아시아인처럼 보일까?',th:'ทำไมชาวฮาซาราจึงดูเหมือนเอเชียตะวันออก?',ru:'Почему хазарейцы похожи на восточных азиатов?',ur:'ہزارہ لوگ مشرقی ایشیائی کیوں لگتے ہیں؟'},
+a:{zh:'不是因為他們是「中國人」或單純「成吉思汗的後代」。研究（如 2019 年 Hazara 基因研究）顯示其祖源約半數與蒙古相關族群有關，其餘來自本地伊朗語族與突厥語族群，混合後形成今天的面貌。面孔是遷徙與通婚留下的地圖，不是血統純度的證明。',
+en:'It is not because they are “Chinese”, or simply “descendants of Genghis Khan”. Studies (such as a 2019 Hazara genetics study) suggest about half their ancestry is linked to Mongol-related peoples, the rest to local Iranian and Turkic groups; the mixture formed today’s faces. A face is a map left by migration and intermarriage, not proof of pure blood.',
+ja:'「中国人」だからでも、単に「チンギス・ハンの子孫」だからでもない。研究（2019年のハザラ遺伝学研究など）では、祖先の約半分がモンゴル系と関係し、残りは地元のイラン系・テュルク系で、その混合が今日の顔立ちを作ったとされる。顔は移住と通婚が残した地図であって、血統の純粋さの証明ではない。',
+ko:'그들이 ‘중국인’이어서도, 단순히 ‘칭기즈 칸의 후손’이어서도 아니다. 연구(2019년 하자라 유전 연구 등)에 따르면 조상의 약 절반은 몽골계와 관련 있고 나머지는 현지 이란계·튀르크계이며, 그 혼합이 오늘의 얼굴을 만들었다. 얼굴은 이주와 통혼이 남긴 지도이지, 혈통의 순수함을 증명하는 것이 아니다.',
+th:'ไม่ใช่เพราะพวกเขาเป็น “คนจีน” หรือเป็นเพียง “ลูกหลานเจงกิสข่าน” งานวิจัย (เช่น งานพันธุกรรมฮาซาราปี 2019) ชี้ว่าบรรพบุรุษราวครึ่งหนึ่งเกี่ยวพันกับกลุ่มมองโกล ส่วนที่เหลือมาจากกลุ่มอิหร่านและเตอร์กิกในท้องถิ่น การผสมนั้นก่อรูปใบหน้าในวันนี้ ใบหน้าคือแผนที่ที่การอพยพและการแต่งงานข้ามกลุ่มทิ้งไว้ ไม่ใช่หลักฐานของเลือดบริสุทธิ์',
+ru:'Не потому, что они «китайцы» или просто «потомки Чингисхана». Исследования (например, генетическое исследование хазарейцев 2019 года) показывают, что около половины их происхождения связано с монгольскими народами, остальное — с местными иранскими и тюркскими группами; эта смесь и сформировала сегодняшние лица. Лицо — карта, оставленная миграцией и браками, а не доказательство чистоты крови.',
+ur:'اس لیے نہیں کہ وہ ”چینی“ ہیں، یا محض ”چنگیز خان کی اولاد“ ہیں۔ مطالعات (جیسے 2019 کا ہزارہ جینیاتی مطالعہ) بتاتے ہیں کہ ان کی نسل کا تقریباً نصف منگول سے متعلق اقوام سے جڑا ہے، باقی مقامی ایرانی اور ترکی گروہوں سے؛ اسی آمیزش نے آج کے چہرے بنائے۔ چہرہ ہجرت اور باہمی شادیوں کا چھوڑا ہوا نقشہ ہے، خون کی پاکیزگی کا ثبوت نہیں۔'}},
+{q:{zh:'哈扎拉人是清末西逃回民的後代嗎？',en:'Do the Hazara descend from the Hui who fled west in the 1870s?',ja:'ハザラ人は清末に西へ逃れた回民の子孫か？',ko:'하자라인은 청나라 말 서쪽으로 달아난 회민의 후손일까?',th:'ชาวฮาซาราสืบเชื้อสายจากชาวหุยที่หนีไปทางตะวันตกปลายราชวงศ์ชิงหรือไม่?',ru:'Хазарейцы — потомки хуэйцев, бежавших на запад в 1870-х?',ur:'کیا ہزارہ 1870 کی دہائی میں مغرب کی طرف بھاگنے والے ہوئی مسلمانوں کی اولاد ہیں؟'},
+a:{zh:'沒有根據，時間也對不上。白彥虎帶領的回民在 1877 年底進入俄屬中亞，後代是今天哈薩克和吉爾吉斯的東干人。學者推測，哈扎拉人的祖先早在十三到十五世紀就到了阿富汗。',en:'There is no basis for it, and the dates do not fit. The Hui led by Bai Yanhu crossed into Russian Central Asia in late 1877; their descendants are today’s Dungans of Kazakhstan and Kyrgyzstan. Scholars think the ancestors of the Hazara reached Afghanistan between the 13th and 15th centuries.',ja:'根拠はなく、時代も合わない。白彦虎が率いた回民は1877年末にロシア領中央アジアへ入り、その子孫は今のカザフスタンとキルギスのドンガン人だ。ハザラ人の祖先は13〜15世紀にはアフガニスタンに来ていた、と研究者は推測している。',ko:'근거가 없고 시기도 맞지 않는다. 바이옌후가 이끈 회민은 1877년 말 러시아령 중앙아시아로 들어갔고, 그 후손이 오늘날 카자흐스탄과 키르기스스탄의 둥간인이다. 학자들은 하자라인의 조상이 13~15세기에 이미 아프가니스탄에 온 것으로 추정한다.',th:'ไม่มีหลักฐานรองรับ และช่วงเวลาก็ไม่ตรงกัน ชาวหุยที่ไป๋เยี่ยนหู่นำไปเข้าสู่เอเชียกลางของรัสเซียปลายปี 1877 ลูกหลานคือชาวดุงกานในคาซัคสถานและคีร์กีซสถานปัจจุบัน ส่วนบรรพบุรุษของชาวฮาซารา นักวิชาการสันนิษฐานว่ามาถึงอัฟกานิสถานตั้งแต่ศตวรรษที่ 13–15',ru:'Оснований для этого нет, и даты не сходятся. Хуэйцы во главе с Бай Яньху перешли в русскую Среднюю Азию в конце 1877 года; их потомки — нынешние дунгане Казахстана и Киргизии. Предки хазарейцев, как полагают учёные, пришли в Афганистан ещё в XIII–XV веках.',ur:'اس کی کوئی بنیاد نہیں، اور زمانہ بھی میل نہیں کھاتا۔ بائی یان ہو کی قیادت میں ہوئی مسلمان 1877 کے آخر میں روسی وسطی ایشیا میں داخل ہوئے؛ ان کی اولاد آج قازقستان اور کرغیزستان کے دونگان ہیں۔ محققین کا اندازہ ہے کہ ہزارہ کے آباؤ اجداد تیرہویں سے پندرہویں صدی کے درمیان افغانستان پہنچے۔'}}]},
+{id:'uzbek',fit:'object-position:46% 50%',cities:['Mazar', 'Kabul'],credit:'Shxahxh · Wikimedia Commons (CC BY)',creditUrl:'https://commons.wikimedia.org/wiki/File:Uzbek_old_man_in_northern_Afghanistan.jpg',
+name:{zh:'烏茲別克',en:'Uzbek',ja:'ウズベク',ko:'우즈베크',th:'อุซเบก',ru:'Узбеки',ur:'ازبک'},
+size:{zh:'約第四大，各家估計 5–9%',en:'About fourth largest; estimates run from 5% to 9%',ja:'4番目前後。推計は5〜9%',ko:'네 번째 안팎. 추정치는 5~9%',th:'ราวอันดับสี่ ประเมินกันไว้ 5–9%',ru:'Примерно четвёртый по численности; оценки от 5% до 9%',ur:'تقریباً چوتھا بڑا گروہ؛ اندازے 5٪ سے 9٪ تک'},
+dist:{zh:'北部，巴爾赫、朱茲詹、法里亞布、昆都士一帶',en:'North: Balkh, Jowzjan, Faryab and Kunduz',ja:'北部。バルフ、ジョウズジャーン、ファーリヤーブ、クンドゥーズ一帯',ko:'북부: 발흐, 조우즈잔, 파리아브, 쿤두즈 일대',th:'ภาคเหนือ แถบบัลค์ โจวซจาน ฟารยาบ และคุนดูซ',ru:'север: Балх, Джаузджан, Фарьяб и Кундуз',ur:'شمال: بلخ، جوزجان، فاریاب اور قندوز'},
+lang:{zh:'烏茲別克語（突厥語族）',en:'Uzbek (Turkic)',ja:'ウズベク語（テュルク語族）',ko:'우즈베크어(튀르크어족)',th:'ภาษาอุซเบก (ตระกูลเตอร์กิก)',ru:'узбекский (тюркский)',ur:'ازبک (ترکی زبان)'},
 rel:{zh:'多數遜尼派（哈乃斐派）',en:'Mostly Sunni (Hanafi)',ja:'多くはスンニ派（ハナフィー派）',ko:'대부분 수니파(하나피파)',th:'ส่วนใหญ่ซุนนี (ฮานาฟี)',ru:'в основном сунниты (ханафиты)',ur:'زیادہ تر سنی (حنفی)'},
-body:{zh:'普什圖人是阿富汗最大的民族，分布跨越阿富汗—巴基斯坦邊界。Pashtunwali 是他們傳統的行為規範，講究好客、榮譽與庇護。民族不等於任何政權或組織——同一個民族裡，有農夫、詩人、商人，也有彼此對立的政治選擇。',
-en:'Pashtuns are Afghanistan’s largest ethnic group, spread across the Afghanistan–Pakistan border. Pashtunwali is their traditional code, valuing hospitality, honour and protection. An ethnic group is not a regime or an organisation — within it are farmers, poets, merchants, and opposing political choices.',
-ja:'パシュトゥーン人はアフガニスタン最大の民族で、アフガニスタンとパキスタンの国境をまたいで分布する。パシュトゥーンワーリーは彼らの伝統的な規範で、歓待と名誉と庇護を重んじる。民族は政権でも組織でもない。その中には農民も詩人も商人もいて、対立する政治的選択もある。',
-ko:'파슈툰인은 아프가니스탄 최대 민족으로, 아프가니스탄-파키스탄 국경을 넘나들며 분포한다. 파슈툰왈리는 환대·명예·보호를 중시하는 전통 규범이다. 민족은 정권도 조직도 아니다. 그 안에는 농부도, 시인도, 상인도, 서로 대립하는 정치적 선택도 있다.',
-th:'ชาวปาทานเป็นกลุ่มชาติพันธุ์ใหญ่ที่สุดของอัฟกานิสถาน กระจายข้ามชายแดนอัฟกานิสถาน–ปากีสถาน ปาทานวาลีคือจารีตดั้งเดิมที่ให้ค่าการต้อนรับ เกียรติ และการคุ้มครอง กลุ่มชาติพันธุ์ไม่ใช่ระบอบหรือองค์กร ในนั้นมีทั้งชาวนา กวี พ่อค้า และทางเลือกทางการเมืองที่ขัดกันเอง',
-ru:'Пуштуны — крупнейший народ Афганистана, расселённый по обе стороны афгано-пакистанской границы. Пуштунвали — их традиционный кодекс, ценящий гостеприимство, честь и защиту. Народ — не режим и не организация: в нём есть фермеры, поэты, торговцы и противоположные политические выборы.',
-ur:'پشتون افغانستان کا سب سے بڑا نسلی گروہ ہیں، جو افغانستان–پاکستان سرحد کے دونوں طرف آباد ہیں۔ پشتون ولی ان کا روایتی ضابطہ ہے، جس میں مہمان نوازی، عزت اور پناہ کی قدر ہے۔ نسلی گروہ کوئی حکومت یا تنظیم نہیں — اس میں کسان بھی ہیں، شاعر بھی، تاجر بھی، اور ایک دوسرے کے مخالف سیاسی انتخاب بھی۔'}}
+body:{zh:'阿姆河以南的烏茲別克人，與河對岸烏茲別克斯坦同源。Mazar-i-Sharif 的市集裡，烏茲別克語和達利語並行——國界畫在河上，語言和親族關係卻跨河延續。',
+en:'South of the Amu Darya, Afghan Uzbeks share roots with Uzbekistan across the river. In the bazaars of Mazar-i-Sharif, Uzbek and Dari run side by side — the border is drawn on the river, but language and kinship keep crossing it.',
+ja:'アムダリヤ川の南のウズベク人は、川の向こうのウズベキスタンと同源だ。マザーリシャリーフのバザールではウズベク語とダリー語が並んで聞こえる。国境は川の上に引かれても、言葉と親族のつながりは川を越えて続く。',
+ko:'아무다리야강 남쪽의 우즈베크인은 강 건너 우즈베키스탄과 같은 뿌리다. 마자르이샤리프의 바자르에서는 우즈베크어와 다리어가 나란히 들린다. 국경은 강 위에 그어졌지만 언어와 친족 관계는 강을 건너 이어진다.',
+th:'ชาวอุซเบกทางใต้ของแม่น้ำอามูดาร์ยา มีรากเดียวกับอุซเบกิสถานอีกฝั่งแม่น้ำ ในตลาดของมาซาร์อีชารีฟ ภาษาอุซเบกกับดารีใช้ควบคู่กัน เส้นแบ่งประเทศขีดอยู่บนแม่น้ำ แต่ภาษาและเครือญาติยังข้ามแม่น้ำต่อไป',
+ru:'Узбеки к югу от Амударьи — одного корня с Узбекистаном за рекой. На базарах Мазари-Шарифа узбекский и дари звучат рядом: граница проведена по реке, а язык и родство продолжают её пересекать.',
+ur:'آمو دریا کے جنوب کے ازبک، دریا پار ازبکستان سے ایک ہی اصل رکھتے ہیں۔ مزار شریف کے بازاروں میں ازبک اور دری ساتھ ساتھ چلتی ہیں — سرحد دریا پر کھینچی گئی ہے، مگر زبان اور رشتہ داری دریا پار جاری ہے۔'}},
+{id:'turkmen',fit:'object-position:47% 50%;transform:scale(1.4);transform-origin:50% 24%',cities:['Mazar', 'Herat', 'Kabul'],credit:'Last Places',creditNoAuthor:true,creditUrl:'https://lastplaces.com/en/trips/trip-afghanistan-may-2024/',
+name:{zh:'土庫曼',en:'Turkmen',ja:'トルクメン',ko:'투르크멘',th:'เติร์กเมน',ru:'Туркмены',ur:'ترکمان'},
+size:{zh:'人數較少，多數估計 1–3%',en:'A smaller group; most estimates are 1–3%',ja:'比較的少ない。多くの推計で1〜3%',ko:'비교적 적은 민족. 대부분의 추정치는 1~3%',th:'กลุ่มเล็กกว่า ส่วนใหญ่ประเมินไว้ 1–3%',ru:'Народ поменьше; по большинству оценок, 1–3%',ur:'نسبتاً چھوٹا گروہ؛ زیادہ تر اندازے 1٪ سے 3٪ تک'},
+dist:{zh:'西北與北部，法里亞布、朱茲詹、巴德吉斯一帶',en:'Northwest and north: Faryab, Jowzjan and Badghis',ja:'北西部と北部。ファーリヤーブ、ジョウズジャーン、バードギース一帯',ko:'북서부와 북부: 파리아브, 조우즈잔, 바드기스 일대',th:'ตะวันตกเฉียงเหนือและภาคเหนือ แถบฟารยาบ โจวซจาน และบาดกิส',ru:'северо-запад и север: Фарьяб, Джаузджан и Бадгис',ur:'شمال مغرب اور شمال: فاریاب، جوزجان اور بادغیس'},
+lang:{zh:'土庫曼語（突厥語族）',en:'Turkmen (Turkic)',ja:'トルクメン語（テュルク語族）',ko:'투르크멘어(튀르크어족)',th:'ภาษาเติร์กเมน (ตระกูลเตอร์กิก)',ru:'туркменский (тюркский)',ur:'ترکمان (ترکی زبان)'},
+rel:{zh:'多數遜尼派（哈乃斐派）',en:'Mostly Sunni (Hanafi)',ja:'多くはスンニ派（ハナフィー派）',ko:'대부분 수니파(하나피파)',th:'ส่วนใหญ่ซุนนี (ฮานาฟี)',ru:'в основном сунниты (ханафиты)',ur:'زیادہ تر سنی (حنفی)'},
+body:{zh:'土庫曼人以地毯編織聞名，圖案是家族與部落的簽名。阿富汗西北部的土庫曼社群與土庫曼斯坦相連，邊界兩側是同一片草原文化。',
+en:'Turkmen are known for carpet weaving; the patterns are a family and tribal signature. Turkmen communities in northwestern Afghanistan connect with Turkmenistan — the same steppe culture on both sides of the border.',
+ja:'トルクメンは絨毯織りで知られ、文様は家族と部族の署名だ。アフガニスタン北西部のトルクメン社会はトルクメニスタンとつながり、国境の両側は同じ草原文化だ。',
+ko:'투르크멘은 카펫 짜기로 유명하고, 문양은 가족과 부족의 서명이다. 아프가니스탄 북서부의 투르크멘 공동체는 투르크메니스탄과 이어져 있어, 국경 양쪽이 같은 초원 문화다.',
+th:'ชาวเติร์กเมนขึ้นชื่อเรื่องการทอพรม ลวดลายคือลายเซ็นของครอบครัวและเผ่า ชุมชนเติร์กเมนทางตะวันตกเฉียงเหนือของอัฟกานิสถานเชื่อมกับเติร์กเมนิสถาน สองฝั่งชายแดนคือวัฒนธรรมทุ่งหญ้าเดียวกัน',
+ru:'Туркмены известны ковроткачеством; узоры — подпись семьи и племени. Туркменские общины на северо-западе Афганистана связаны с Туркменистаном: по обе стороны границы одна степная культура.',
+ur:'ترکمان قالین بافی کے لیے مشہور ہیں؛ نقش خاندان اور قبیلے کے دستخط ہیں۔ افغانستان کے شمال مغرب کی ترکمان برادریاں ترکمانستان سے جڑی ہیں — سرحد کے دونوں طرف ایک ہی میدانی ثقافت ہے۔'}}
 ];
-var ethCur='hazara',ethWhyOpen=false,ethMapId=null;
+/* 其他民族：前九族是 2004 年憲法點名的，後三群憲法沒點名。[名稱, 一句話]，各依 LANGS 順序七語 */
+var ETH_MORE=[
+[['俾路支','Baloch','バローチ','발루치','บาลูช','Белуджи','بلوچ'],
+['西南部沙漠，尼姆魯茲、赫爾曼德一帶。','Southwestern desert, around Nimruz and Helmand.','南西部の砂漠。ニームルーズ、ヘルマンド一帯。','남서부 사막, 님루즈·헬만드 일대.','ทะเลทรายตะวันตกเฉียงใต้ แถบนิมรูซและเฮลมันด์','Пустыни юго-запада: Нимроз и Гильменд.','جنوب مغربی صحرا، نیمروز اور ہلمند کے آس پاس۔']],
+[['努里斯坦','Nuristani','ヌーリスターニー','누리스타니','นูริสตานี','Нуристанцы','نورستانی'],
+['東部興都庫什山的深谷，1890 年代才改信伊斯蘭教。','Deep Hindu Kush valleys in the east; converted to Islam only in the 1890s.','東部、ヒンドゥークシュの深い谷。イスラム教への改宗は1890年代。','동부 힌두쿠시의 깊은 골짜기. 1890년대에야 이슬람으로 개종했다.','หุบเขาลึกในเทือกเขาฮินดูกูชทางตะวันออก เพิ่งเปลี่ยนมานับถืออิสลามในทศวรรษ 1890','Глубокие долины Гиндукуша на востоке; ислам приняли лишь в 1890-х.','مشرق میں ہندوکش کی گہری وادیاں؛ 1890 کی دہائی میں اسلام قبول کیا۔']],
+[['帕沙伊','Pashai','パシャイ','파샤이','ปาชัย','Пашаи','پشئی'],
+['東部拉格曼、卡比薩一帶的山谷，緊鄰努里斯坦。','Eastern valleys around Laghman and Kapisa, next to Nuristan.','東部ラグマーン、カーピーサー一帯の谷。ヌーリスターンの隣。','동부 라그만·카피사 일대의 골짜기, 누리스탄 바로 옆.','หุบเขาทางตะวันออก แถบลัฆมานและคาปิซา ติดกับนูริสถาน','Долины востока: Лагман и Каписа, по соседству с Нуристаном.','مشرق میں لغمان اور کاپیسا کی وادیاں، نورستان کے پڑوس میں۔']],
+[['艾馬克','Aimaq','アイマーク','아이마크','ไอมัก','Аймаки','ایماق'],
+['西部的古爾、巴德吉斯、赫拉特；好幾個部落的統稱。','West: Ghor, Badghis and Herat. One name for several tribes.','西部のゴール、バードギース、ヘラート。いくつもの部族の総称。','서부 고르·바드기스·헤라트. 여러 부족을 묶어 부르는 이름.','ตะวันตก แถบฆอร์ บาดกิส และเฮรัต เป็นชื่อรวมของหลายเผ่า','Запад: Гор, Бадгис и Герат. Общее имя нескольких племён.','مغرب: غور، بادغیس اور ہرات۔ کئی قبیلوں کا مشترکہ نام۔']],
+[['阿拉伯','Arab','アラブ','아랍','อาหรับ','Арабы','عرب'],
+['北部的昆都士、塔哈爾一帶；大多不說阿拉伯語。','North, around Kunduz and Takhar. Most do not speak Arabic.','北部のクンドゥーズ、タハール一帯。多くはアラビア語を話さない。','북부 쿤두즈·타하르 일대. 대부분 아랍어를 쓰지 않는다.','ภาคเหนือ แถบคุนดูซและทาคาร์ ส่วนใหญ่ไม่พูดภาษาอาหรับ','Север: Кундуз и Тахар. Большинство не говорит по-арабски.','شمال میں قندوز اور تخار کے آس پاس۔ اکثر عربی نہیں بولتے۔']],
+[['吉爾吉斯','Kyrgyz','キルギス','키르기스','คีร์กีซ','Киргизы','کرغیز'],
+['瓦罕走廊盡頭的帕米爾高原，放牧為生；2026 年約 1,300 人。','Herders on the Pamir plateau at the end of the Wakhan; about 1,300 people in 2026.','ワハーン回廊の奥、パミール高原の遊牧民。2026年に約1,300人。','와한 회랑 끝 파미르고원의 유목민. 2026년 약 1,300명.','คนเลี้ยงสัตว์บนที่ราบสูงปามีร์ปลายระเบียงวาคาน ราว 1,300 คนในปี 2026','Скотоводы Памира в конце Ваханского коридора; в 2026 году около 1300 человек.','واخان راہداری کے سرے پر پامیر کے گلہ بان؛ 2026 میں تقریباً 1,300 افراد۔']],
+[['克孜勒巴什','Qizilbash','キズィルバーシュ','키질바시','คิซิลบาช','Кызылбаши','قزلباش'],
+['住在喀布爾等城市，說達利語的什葉派。','Dari-speaking Shia in Kabul and other cities.','カブールなどの都市に住む、ダリー語を話すシーア派。','카불 등 도시에 사는, 다리어를 쓰는 시아파.','ชีอะห์ที่พูดภาษาดารี อยู่ในคาบูลและเมืองอื่น ๆ','Шииты, говорящие на дари; живут в Кабуле и других городах.','کابل اور دوسرے شہروں کے دری بولنے والے شیعہ۔']],
+[['古賈爾','Gujar','グジャル','구자르','กุจจาร์','Гуджары','گوجر'],
+['東北部山區與努里斯坦東緣，放牧、種田為生。','Herders and farmers in the northeastern mountains and eastern Nuristan.','北東部の山地とヌーリスターン東部で、牧畜と農耕をして暮らす。','북동부 산지와 누리스탄 동쪽에서 목축과 농사로 산다.','เลี้ยงสัตว์และทำไร่ในภูเขาตะวันออกเฉียงเหนือและนูริสถานตะวันออก','Скотоводы и земледельцы в горах северо-востока и восточного Нуристана.','شمال مشرقی پہاڑوں اور مشرقی نورستان کے گلہ بان اور کسان۔']],
+[['布拉灰','Brahui','ブラーフーイー','브라후이','บราฮุย','Брагуи','براہوی'],
+['西南部沙漠；語言和印度南部的語言同一家。','Southwestern desert. Their language is related to those of southern India.','南西部の砂漠。言葉は南インドの言語と同じ系統。','남서부 사막. 언어는 인도 남부 언어와 같은 계통이다.','ทะเลทรายตะวันตกเฉียงใต้ ภาษาอยู่ตระกูลเดียวกับภาษาในอินเดียใต้','Пустыни юго-запада. Их язык родствен языкам Южной Индии.','جنوب مغربی صحرا۔ ان کی زبان جنوبی ہند کی زبانوں کے خاندان سے ہے۔']],
+[['帕米爾諸族','Pamiri peoples','パミール諸民族','파미르 여러 민족','กลุ่มปามีรี','Памирские народы','پامیری اقوام'],
+['巴達赫尚與瓦罕走廊；2006 年的國歌唱到他們，憲法的民族名單卻沒有。','Badakhshan and the Wakhan. The 2006 anthem names them; the constitution’s list of peoples leaves them out.','バダフシャーンとワハーン回廊。2006年の国歌には登場するが、憲法の民族一覧にはない。','바다흐샨과 와한 회랑. 2006년 국가에는 나오지만 헌법의 민족 명단에는 없다.','บาดัคชานและระเบียงวาคาน มีในเพลงชาติปี 2006 แต่ไม่อยู่ในรายชื่อชาติพันธุ์ของรัฐธรรมนูญ','Бадахшан и Ваханский коридор. В гимне 2006 года они есть, а в перечне народов в конституции — нет.','بدخشان اور واخان راہداری۔ 2006 کے قومی ترانے میں ان کا ذکر ہے، آئین کی اقوام کی فہرست میں نہیں۔']],
+[['印度教徒與錫克教徒','Hindus and Sikhs','ヒンドゥー教徒・シク教徒','힌두교도·시크교도','ชาวฮินดูและชาวซิกข์','Индуисты и сикхи','ہندو اور سکھ'],
+['喀布爾、賈拉拉巴德等城市；2025 年只剩約 100 人。','Kabul, Jalalabad and other cities. Only about 100 remained in 2025.','カブール、ジャラーラーバードなどの都市。2025年には約100人だけになった。','카불·잘랄라바드 등 도시. 2025년에는 약 100명만 남았다.','คาบูล จาลาลาบัด และเมืองอื่น ๆ ปี 2025 เหลือราว 100 คน','Кабул, Джелалабад и другие города. В 2025 году осталось около 100 человек.','کابل، جلال آباد اور دوسرے شہر۔ 2025 میں صرف تقریباً 100 افراد رہ گئے۔']],
+[['維吾爾','Uyghur','ウイグル','위구르','อุยกูร์','Уйгуры','اویغور'],
+['喀布爾與馬扎里沙里夫；多是 1960 年代起從新疆過來的家庭。2021 年媒體估 2,000 到 3,000 人。','Kabul and Mazar-i-Sharif; mostly families who came from Xinjiang from the 1960s on. Media estimates in 2021: 2,000 to 3,000 people.','カブールとマザーリシャリーフ。多くは1960年代以降に新疆から来た家族。2021年の報道では2,000〜3,000人。','카불과 마자르이샤리프. 대부분 1960년대 이후 신장에서 온 가족이다. 2021년 언론 추정 2,000~3,000명.','คาบูลและมาซาร์อีชารีฟ ส่วนใหญ่เป็นครอบครัวที่มาจากซินเจียงตั้งแต่ทศวรรษ 1960 สื่อในปี 2021 ประเมินไว้ 2,000–3,000 คน','Кабул и Мазари-Шариф; в основном семьи, приехавшие из Синьцзяна с 1960-х годов. По оценкам прессы 2021 года, 2000–3000 человек.','کابل اور مزار شریف؛ زیادہ تر وہ خاندان جو 1960 کی دہائی سے شنجیانگ سے آئے۔ 2021 میں میڈیا کے اندازے: 2,000 سے 3,000 افراد۔']]
+];
+var ETH_SRC=[
+['2004 Constitution, Articles 4 and 16','https://www.constituteproject.org/constitution/Afghanistan_2004?lang=en'],
+['KabulNow 2021: 71 groups in the ID-card system','https://kabulnow.com/2021/06/the-birth-of-57-new-ethnic-groups-a-deconstruction-of-ethnic-politics-in-afghanistan/'],
+['US Library of Congress country study','https://countrystudies.us/afghanistan/37.htm'],
+['Encyclopaedia Iranica: Ethnography','https://www.iranicaonline.org/articles/afghanistan-iv-ethnography'],
+['EU Agency for Asylum, January 2026','https://euaa.europa.eu/sites/default/files/publications/2026-01/2026_01_Afghanistan_COI_Report_Country_Focus.pdf'],
+['Asia Foundation survey 2021','https://asiafoundation.org/wp-content/uploads/2024/12/Afghanistan_2021-Survey-of-the-Afghan-People.pdf'],
+['Hazara genetics study 2019','https://pubmed.ncbi.nlm.nih.gov/31257046/'],
+['Dyer 2021: Bai Yanhu and the Dungans','https://eah.anu.edu.au/44/two-dungans/index.html'],
+['CACI 2026: the Pamir Kyrgyz','https://centralasiacaucasusinstitute.substack.com/p/the-wakhan-road-and-the-pamir-kyrgyz'],
+['CNN 2021: Uyghurs in Afghanistan','https://edition.cnn.com/2021/09/04/asia/uyghur-afghanistan-taliban-china-intl-hnk-dst/index.html']
+];
+var ethCur='hazara',ethMapId=null,ethLang='';
+/* 小地圖上的地名：座標、文字位移、對齊（與大地圖同一座標系） */
+var ETH_CITY={Kabul:[439.8,268,18,15,'start'],Mazar:[341.3,139.3,0,-20,'middle'],Bamiyan:[375.7,250.3,-18,15,'end'],Herat:[105.4,278.8,18,15,'start'],Kandahar:[271.9,434.9,18,15,'start']};
 function escEth(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function ethGroup(id){for(var i=0;i<ETH.length;i++)if(ETH[i].id===id)return ETH[i];return ETH[0];}
-function ethMapLabelText(g){
-  var u=ETH_UI[LANG]||ETH_UI.zh;
-  return LANG==='zh'?g.name.zh+u.main:g.name[LANG]+' · '+u.main;
+function ethPick(list){return escEth(list[LANGS.indexOf(LANG)]);}
+function ethScroll(id){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById(id).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 function clearEthMap(){
   ethMapId=null;
   document.querySelectorAll('.eth-overlay').forEach(function(el){el.classList.remove('show');});
-  var lb=document.getElementById('eth-maplabel');if(lb)lb.classList.remove('show');
+  document.getElementById('eth-maplabel').classList.remove('show');
 }
 function showEthMap(id){
   clearEthMap();ethMapId=id;
-  var ov=document.getElementById('eth-overlay-'+id);if(ov)ov.classList.add('show');
-  var lb=document.getElementById('eth-maplabel'),tx=document.getElementById('eth-maplabel-text');
-  if(lb&&tx){tx.textContent=ethMapLabelText(ethGroup(id));lb.classList.add('show');}
+  document.getElementById('eth-overlay-'+id).classList.add('show');
+  document.getElementById('eth-maplabel-text').textContent=ethGroup(id).name[LANG]+(LANG==='zh'?'':' · ')+ETH_UI[LANG].main;
+  document.getElementById('eth-maplabel-back').textContent=ETH_UI[LANG].back;
+  document.getElementById('eth-maplabel').classList.add('show');
 }
+function ethMini(g){
+  return '<svg viewBox="12 20 716 548" aria-hidden="true"><polygon class="eth-land" points="'+document.querySelector('#mapbox .land').getAttribute('points')+'"/>'
+    +'<g class="eth-area" clip-path="url(#eth-clip)" filter="url(#eth-blur)">'+document.getElementById('eth-overlay-'+g.id).innerHTML+'</g>'
+    +g.cities.map(function(n){var c=ETH_CITY[n];return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="11"/><text x="'+(c[0]+c[2])+'" y="'+(c[1]+c[3])+'" text-anchor="'+c[4]+'">'+n+'</text>';}).join('')+'</svg>';
+}
+function ethFold(title,html){return '<details class="eth-fold"><summary>'+title+'</summary>'+html+'</details>';}
+function ethMore(u){
+  var list=function(rows){return '<dl class="eth-list">'+rows.map(function(r){return '<div><dt>'+ethPick(r[0])+'</dt><dd>'+ethPick(r[1])+'</dd></div>';}).join('')+'</dl>';};
+  return ethFold(escEth(u.more),'<p>'+escEth(u.moreNote)+'</p><h4>'+escEth(u.named)+'</h4>'+list(ETH_MORE.slice(0,9))
+      +'<h4>'+escEth(u.unnamed)+'</h4>'+list(ETH_MORE.slice(9))+'<p>'+escEth(u.hui)+'</p>')
+    +ethFold(escEth(u.src),'<p>'+escEth(u.srcNote)+'</p><ul class="eth-src">'+ETH_SRC.map(function(s){
+      return '<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a></li>';}).join('')+'</ul>');
+}
+/* 收合時不畫；語言沒變就只換卡片，頭像與焦點留在原處 */
 function renderEthnic(){
-  var chips=document.getElementById('eth-chips'),cardEl=document.getElementById('eth-card'),
-      sec=document.getElementById('ethnic-acc');
-  if(!chips||!cardEl||!sec)return;
-  var u=ETH_UI[LANG]||ETH_UI.zh,g=ethGroup(ethCur),open=sec.classList.contains('open');
-  chips.innerHTML=ETH.map(function(e){
-    return '<button type="button" class="eth-chip" data-eth="'+e.id+'" aria-pressed="'+(e.id===ethCur)+'">'+escEth(e.name[LANG])+'</button>';
-  }).join('');
-  var title=LANG==='en'?g.name.en:g.name[LANG]+' '+g.name.en;
-  var credit=g.credit+(g.creditNoAuthor?' · '+u.noAuthor:'');
-  var h='';
-  if(open)h+='<figure class="eth-photo"><img src="'+g.img+'" alt="'+escEth(g.name[LANG]+' '+u.portrait)+'"></figure>'
-    +'<p class="eth-credit">'+escEth(u.credit)+'：<a href="'+g.creditUrl+'" target="_blank" rel="noopener">'+escEth(credit)+'</a></p>';
-  h+='<h3 class="eth-name">'+escEth(title)+'</h3>'
-    +'<dl class="eth-specs">'
-    +'<div class="eth-row"><dt>'+escEth(u.dist)+'</dt><dd>'+escEth(g.dist[LANG])+'</dd></div>'
-    +'<div class="eth-row"><dt>'+escEth(u.lang)+'</dt><dd>'+escEth(g.lang[LANG])+'</dd></div>'
-    +'<div class="eth-row"><dt>'+escEth(u.rel)+'</dt><dd>'+escEth(g.rel[LANG])+'</dd></div>'
-    +'</dl>'
-    +'<p class="eth-body">'+escEth(g.body[LANG])+'</p>';
-  if(g.why)h+='<div class="eth-why'+(ethWhyOpen?' open':'')+'">'
-    +'<button type="button" class="eth-why-btn" id="eth-why-btn" aria-expanded="'+ethWhyOpen+'"><span>'+escEth(u.why)+'</span><span class="eth-why-arrow" aria-hidden="true">↓</span></button>'
-    +'<div class="eth-why-body"><p>'+escEth(g.why[LANG])+'</p></div></div>';
-  h+='<button type="button" class="eth-mapbtn" id="eth-mapbtn">'+escEth(u.map)+'</button>';
-  cardEl.innerHTML=h;
   if(ethMapId)showEthMap(ethMapId);
+  if(!document.getElementById('ethnic-acc').classList.contains('open'))return;
+  var u=ETH_UI[LANG],chips=document.getElementById('eth-chips');
+  if(ethLang!==LANG){
+    ethLang=LANG;
+    document.getElementById('eth-intro').textContent=u.intro;
+    chips.innerHTML=ETH.map(function(e){
+      return '<button type="button" class="eth-chip" data-eth="'+e.id+'" aria-controls="eth-card"><img data-img="img/eth-'+e.id+'-s.jpg" alt="" width="56" height="56"><span>'+escEth(e.name[LANG]).replace('パシュ','パシュ<wbr>')+'</span></button>';
+    }).join('');
+    document.getElementById('eth-more').innerHTML=ethMore(u);
+  }
+  chips.querySelectorAll('.eth-chip').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-eth')===ethCur);});
+  var g=ethGroup(ethCur),i=ETH.indexOf(g),n=ETH.length,name=escEth(g.name[LANG]),colon=/^(zh|ja)$/.test(LANG)?'：':': ';
+  var row=function(k){return '<dt>'+escEth(u[k])+'</dt><dd>'+escEth(g[k][LANG])+'</dd>';};
+  var go=function(e,label,html){return '<button type="button" class="eth-go" data-eth="'+e.id+'" aria-label="'+escEth(label+colon+e.name[LANG])+'">'+html.replace('%',escEth(e.name[LANG]))+'</button>';};
+  document.getElementById('eth-card').innerHTML='<div class="eth-hero">'
+    +'<button type="button" class="eth-photo" aria-expanded="false" aria-label="'+name+' '+escEth(u.portrait+' · '+u.zoom)+'"><img data-img="img/eth-'+g.id+'.jpg" alt="" style="'+g.fit+'"></button>'
+    +'<button type="button" class="eth-mapbtn">'+ethMini(g)+'<span>'+escEth(u.map)+'</span></button></div>'
+    +'<h3 class="eth-name">'+(LANG==='en'?'':name+' ')+escEth(g.name.en)+'</h3>'
+    +'<dl class="eth-specs">'+row('size')+row('dist')+row('lang')+row('rel')+'</dl>'
+    +'<p class="eth-body">'+escEth(g.body[LANG])+'</p>'
+    +(g.qa||[]).map(function(x){return ethFold(escEth(x.q[LANG]),'<p>'+escEth(x.a[LANG])+'</p>');}).join('')
+    +'<p class="eth-credit">'+escEth(u.credit)+colon+'<a href="'+g.creditUrl+'" target="_blank" rel="noopener">'+escEth(g.credit+(g.creditNoAuthor?' · '+u.noAuthor:''))+'</a></p>'
+    +'<div class="eth-nav">'+go(ETH[(i+n-1)%n],u.prev,'<i aria-hidden="true">←</i>%')+go(ETH[(i+1)%n],u.next,'%<i aria-hidden="true">→</i>')+'</div>';
 }
 (function(){
-  var sec=document.getElementById('ethnic-acc');if(!sec)return;
-  renderEthnic();
-  var btn=document.getElementById('ethnic-btn');
-  if(btn)btn.addEventListener('click',function(){renderEthnic();});
-  document.getElementById('eth-chips').addEventListener('click',function(ev){
-    var b=ev.target.closest?ev.target.closest('.eth-chip'):null;if(!b)return;
-    ethCur=b.getAttribute('data-eth');ethWhyOpen=false;renderEthnic();
-  });
-  document.getElementById('eth-card').addEventListener('click',function(ev){
-    var t=ev.target;
-    if(t.closest&&t.closest('#eth-why-btn')){ethWhyOpen=!ethWhyOpen;renderEthnic();return;}
-    if(t.closest&&t.closest('#eth-mapbtn')){
-      showEthMap(ethCur);
-      setMode('full');
-      var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.getElementById('mapbox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  var sec=document.getElementById('ethnic-acc'),btn=document.getElementById('ethnic-btn');
+  function openEth(){
+    if(!sec.classList.contains('open'))accToggle(btn,'main > .acc','.acc');
+    renderEthnic();ethScroll('ethnic-acc');
+  }
+  btn.addEventListener('click',function(){if(sec.classList.contains('open'))openEth();});
+  document.getElementById('ethnic-acc-body').addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b)return;
+    if(b.classList.contains('eth-photo')){
+      b.setAttribute('aria-expanded',b.parentNode.classList.toggle('zoom'));
+    }else if(b.classList.contains('eth-mapbtn')){
+      showEthMap(ethCur);setMode('full');ethScroll('mapbox');
+    }else{
+      ethCur=b.getAttribute('data-eth');renderEthnic();
+      if(b.classList.contains('eth-go')){ /* 換族後回到卡片開頭，焦點跟著走 */
+        document.querySelector('.eth-chip[aria-pressed="true"]').focus({preventScroll:true});
+        ethScroll('ethnic-acc');
+      }
     }
   });
-  var x=document.getElementById('eth-maplabel-x');
-  if(x)x.addEventListener('click',clearEthMap);
+  document.getElementById('eth-maplabel-x').addEventListener('click',clearEthMap);
+  document.getElementById('eth-maplabel-back').addEventListener('click',openEth);
   /* 切換任一地圖模式（圖層或範圍）即清除分布覆蓋 */
   document.querySelectorAll('.modeseg button,#zNorth,#zTj,#zFull').forEach(function(b){
     b.addEventListener('click',clearEthMap);
   });
+  var want=location.hash.replace('#eth-','');
+  if(location.hash==='#ethnic-acc')openEth();
+  else if(ETH.some(function(e){return e.id===want;})){ethCur=want;openEth();}
 })();
 
 /* ---------- 訪問統計：最下方 accordion 入口，點開才載入；?stats 直接展開；數據由 Worker 端點回傳 ---------- */
