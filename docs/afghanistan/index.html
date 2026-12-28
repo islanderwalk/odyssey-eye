@@ -991,7 +991,7 @@ html[lang="ur"] .eth-why-body p{line-height:1.95}
 .legend::-webkit-scrollbar{display:none}
 .legend span{display:none;flex:none}
 .legend[data-mode="sight"] span[data-lg="sight"],.legend[data-mode="trans"] span[data-lg="trans"],.legend[data-mode="hotel"] span[data-lg="hotel"],.legend[data-mode="permit"] span[data-lg="permit"]{display:inline-flex;align-items:center}
-.mapbox.mode-sight .pt.cat-sight .dotc{fill:#14b8a6!important}
+.mapbox.mode-sight .pt.cat-sight[class*="pv-"] .dotc{fill:var(--pv)!important}
 .mapbox.mode-sight .pt.on .dotc{stroke:#fff;stroke-width:2.6}
 .mapbox:not(.full):not(.tj) .plabel{font-size:8.8px;font-weight:600;stroke-width:3}
 .mapbox.mode-sight .route{display:block;opacity:.12;stroke-width:1.6}
@@ -1176,7 +1176,7 @@ setTimeout(function(){
 </div>
 
 <div class="legend" id="legend" data-mode="sight">
-  <span data-lg="sight"><i style="background:#14b8a6"></i>景點</span><span data-lg="sight">點位已拆散，線尾為真實位置</span><span data-lg="trans">點位已拆散，線尾為真實位置</span><span data-lg="hotel">點位已拆散，線尾為真實位置</span><span data-lg="permit">點位已拆散，線尾為真實位置</span>
+  <span data-lg="sight">景點顏色＝省份</span><span class="pv-kunduz" data-lg="sight"><i class="pv-i"></i>Kunduz</span><span class="pv-balkh" data-lg="sight"><i class="pv-i"></i>Balkh</span><span class="pv-samangan" data-lg="sight"><i class="pv-i"></i>Samangan</span><span class="pv-kabul" data-lg="sight"><i class="pv-i"></i>Kabul</span><span class="pv-bamiyan" data-lg="sight"><i class="pv-i"></i>Bamiyan</span><span class="pv-baghlan" data-lg="sight"><i class="pv-i"></i>Baghlan</span><span class="pv-ghazni" data-lg="sight"><i class="pv-i"></i>Ghazni</span><span class="pv-kandahar" data-lg="sight"><i class="pv-i"></i>Kandahar</span><span class="pv-jalalabad" data-lg="sight"><i class="pv-i"></i>Jalalabad</span><span class="pv-herat" data-lg="sight"><i class="pv-i"></i>Herat</span><span data-lg="sight">點位已拆散，線尾為真實位置</span><span data-lg="trans">點位已拆散，線尾為真實位置</span><span data-lg="hotel">點位已拆散，線尾為真實位置</span><span data-lg="permit">點位已拆散，線尾為真實位置</span>
   <span class="pv-kunduz" data-lg="permit"><i class="pv-i"></i>Kunduz・必列</span>
   <span class="pv-balkh" data-lg="permit"><i class="pv-i"></i>Balkh・必列</span>
   <span class="pv-samangan" data-lg="permit"><i class="pv-i"></i>Samangan・必列</span>
@@ -1687,7 +1687,7 @@ Object.assign(EXACT,{
 "Permit 清單":["Permit list","Permit 一覧","Permit 목록","รายการ permit","Список permit","Permit کی فہرست"],
 "地圖標籤開關":["Map label toggles","地図ラベルの切替","지도 라벨 토글","เปิด/ปิดชื่อบนแผนที่","Переключатели подписей карты","نقشے کے لیبل آن/آف"],
 "標籤":["Labels","ラベル","라벨","ชื่อ","Подписи","لیبل"],
-"景點":["Sights","名所","명소","ที่เที่ยว","Места","مقامات"],
+"景點":["Sights","名所","명소","ที่เที่ยว","Места","مقامات"],"景點顏色＝省份":["Sight colour = province","名所の色＝州","명소 색상＝주","สีจุดเที่ยว＝จังหวัด","Цвет места = провинция","مقام کا رنگ = صوبہ"],
 "交通":["Transport","交通","교통","รถ","Транспорт","نقل و حمل"],
 "住宿":["Hotels","宿泊","숙소","ที่พัก","Отели","قیام"],
 "交通（邊境／shared taxi）":["Transport (border / shared taxi)","交通（国境／shared taxi）","교통 (국경 / shared taxi)","รถ (ด่าน / shared taxi)","Транспорт (граница / общее такси)","نقل و حمل (سرحد / شیئرڈ ٹیکسی)"],
