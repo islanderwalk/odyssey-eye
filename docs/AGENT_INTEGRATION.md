@@ -48,7 +48,7 @@ agent 就知道何時啟動管線、三路平行爬、證據怎麼存。
 | odyssey_create_run | 開 run：查詢展開＋平台路由＋coverage 骨架＋下一步 |
 | odyssey_expand_queries | 中英俄成功／失敗／否定式查詢展開 |
 | odyssey_route_platforms | 平台策略 A–D、adapter、session 類型 |
-| odyssey_crawl_no_login | 知乎、貼吧免登入擷取：貼吧整串、知乎專欄全文、其餘摘要 |
+| odyssey_crawl_no_login | 知乎、貼吧免登入擷取：貼吧主帖與第 1 頁回覆、知乎專欄全文、其餘摘要 |
 | odyssey_validate_evidence | 證據 A–E 分級 schema 驗證 |
 | odyssey_compute_metrics | 9 項量化指標 |
 | odyssey_verify_run | 報告出貨前驗證閘門 |

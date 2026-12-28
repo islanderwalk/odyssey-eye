@@ -3,7 +3,8 @@
 - 知乎、貼吧免登入接進爬蟲路由：core/tieba.py（貼吧搜尋、整串含樓中樓、
   吧內列表，移植自 aiotieba，只用標準庫）、core/no_login.py（知乎專欄全文
   ＋兩站搜尋摘要）、`python3 -m core.cli crawl`、MCP 工具
-  odyssey_crawl_no_login、雲端搜尋同步加入兩站。
+  odyssey_crawl_no_login、雲端搜尋同步加入兩站。長文整篇存在
+  `topic_fields.text`，`excerpt_original` 只放關鍵詞前後 1,500 字。
 - 知乎、貼吧不再「遇到驗證就停」：記錄原因並換下一個方法；其他平台規則不變。
 - 阿富汗地圖的民族頁重做：點臉選民族，人像旁邊直接看分布小地圖，一張表看
   人數、分布、語言、宗教；加上一族／下一族、其他 12 個民族、資料來源；
