@@ -3,6 +3,9 @@
 # D authenticated research with the user's own authorized session.
 # Hard rule: CAPTCHA, account verification, private groups the user has not
 # joined, or any access control -> stop that path, record it, use other sources.
+# zhihu and tieba are the exception (owner's decision, 2026-12-28): they run
+# without login through core/no_login.py, and a verification page on one method
+# does not stop the platform. The reason is recorded and the next method runs.
 from __future__ import annotations
 
 PLATFORMS = {
@@ -14,8 +17,12 @@ PLATFORMS = {
     "backpackers": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/chinese_platforms.md",
                     "auth": "none", "notes": "背包客棧 alias。"},
     "mafengwo": {"group": "chinese", "strategies": ["B", "C"], "adapter": "adapters/chinese_platforms.md", "auth": "none"},
-    "zhihu": {"group": "chinese", "strategies": ["B", "C"], "adapter": "adapters/chinese_platforms.md", "auth": "optional"},
-    "tieba": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/chinese_platforms.md", "auth": "none"},
+    "zhihu": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/zhihu.md", "auth": "none",
+              "runner": "python3 -m core.cli crawl --platforms zhihu",
+              "notes": "免登入：專欄讀全文，問題回答只有搜尋摘要。"},
+    "tieba": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/tieba.md", "auth": "none",
+              "runner": "python3 -m core.cli crawl --platforms tieba",
+              "notes": "免登入：core/tieba.py 搜全吧、讀整串與樓中樓。"},
     "wechat_public": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/chinese_platforms.md", "auth": "none"},
     "ptt": {"group": "chinese", "strategies": ["B"], "adapter": "adapters/ptt.md",
             "auth": "none", "notes": "index 回翻、20 槽 invariant、刪文 404；見 adapters/ptt.md（整合自 Q）。"},
@@ -64,7 +71,7 @@ def route(platforms=None):
                      "strategy_order": info["strategies"], "adapter": info["adapter"],
                      "auth": info["auth"], "notes": info.get("notes", ""),
                      "video_section": bool(info.get("video_section")),
-                     "status": "planned"})
+                     "runner": info.get("runner"), "status": "planned"})
     return plan
 
 

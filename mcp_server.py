@@ -9,6 +9,7 @@ from core.query_planner import expand_queries, detect_topic
 from core.crawler_router import route, coverage_skeleton
 from core.evidence import validate_record
 from core.metrics import compute_metrics
+from core.no_login import PLATFORMS as NO_LOGIN, crawl_all
 from core.verify import verify_run
 
 TOOLS = [
@@ -30,6 +31,13 @@ TOOLS = [
      "description": "Platform routing table: strategy A-D, adapter doc, auth/session type per platform.",
      "inputSchema": {"type": "object",
                      "properties": {"platforms": {"type": "array", "items": {"type": "string"}}}}},
+    {"name": "odyssey_crawl_no_login",
+     "description": "Crawl Baidu Tieba and Zhihu without any account: Tieba threads and Zhihu column articles in full, other Zhihu pages as search summaries. Returns evidence records and coverage rows. Send 1-3 short Chinese queries per call; each takes about 30 seconds.",
+     "inputSchema": {"type": "object", "required": ["queries"],
+                     "properties": {"queries": {"type": "array", "items": {"type": "string"}},
+                                    "platforms": {"type": "array", "items": {"type": "string", "enum": list(NO_LOGIN)}},
+                                    "country": {"type": "string"},
+                                    "limit": {"type": "integer", "description": "threads or articles per query, default 3"}}}},
     {"name": "odyssey_validate_evidence",
      "description": "Validate one evidence record against the A-E grading schema. Missing fields must be null.",
      "inputSchema": {"type": "object", "required": ["record"],
@@ -61,6 +69,7 @@ def call_tool(name, args):
                 "route": route(args.get("platforms")),
                 "coverage": coverage_skeleton(args.get("platforms")),
                 "next_steps": ["crawl in 3 parallel lanes (chinese / meta social / forums+official)",
+                               "tieba and zhihu: call odyssey_crawl_no_login, no account needed",
                                "record every query in search ledger",
                                "store evidence.jsonl in user's Drive run folder",
                                "verify with odyssey_verify_run before reporting"]}
@@ -68,6 +77,10 @@ def call_tool(name, args):
         return expand_queries(args["query"], args["country"], args.get("cities") or [])
     if name == "odyssey_route_platforms":
         return route(args.get("platforms"))
+    if name == "odyssey_crawl_no_login":
+        records, coverage = crawl_all(args.get("platforms") or NO_LOGIN, args["queries"],
+                                      limit=args.get("limit", 3), country=args.get("country", ""))
+        return {"records": records, "coverage": coverage}
     if name == "odyssey_validate_evidence":
         errors = validate_record(args["record"])
         return {"ok": not errors, "errors": errors}

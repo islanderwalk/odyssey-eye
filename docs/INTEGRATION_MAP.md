@@ -36,5 +36,11 @@
 未整合：q1–q6 的原始資料集、截圖 evidence、答案文件、GCP/Terraform
 基礎設施、個人頻道清單。那些是研究成果，不是 pipeline。
 
+## 開源專案 → 本 repo
+| 來源 | 整合到 | 說明 |
+|---|---|---|
+| lumina37/aiotieba（Unlicense，公有領域） | core/tieba.py | 貼吧搜尋、讀整串、吧內列表的請求與回覆格式，改寫成標準庫版；只留讀取，不含帳號、發文與管理功能 |
+| DIYgod/RSSHub（AGPL-3.0） | core/no_login.py | 只參考「知乎專欄介面不必登入」這件事，未複製程式碼 |
+
 ## 客製化入口
 見 docs/CUSTOMIZE.md 與 config/*.example.json。
