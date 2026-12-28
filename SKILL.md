@@ -29,6 +29,8 @@ Lonely Planet、Caravanistan、論壇與官方來源，找第一手正反案例�
   部分符合只是背景，不是證明；缺欄位 null，不推測。
 - 平台存取照 adapters/ 與 core/crawler_router.py；小紅書裸連結缺
   xsec_token 被擋不等於掉登入。CAPTCHA、私人社團、429：停並記錄。
+  知乎、貼吧例外：跑 `python3 -m core.cli crawl`（免登入），
+  一個方法被擋就記錄並換下一個方法，不停下來。
 - 憑證不進 repo／Drive／報告。查不到明說查不到，不用印象補。
 - 先給結論與規劃判斷（能不能靠它、備援是什麼），再給證據表。
 

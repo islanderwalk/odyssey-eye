@@ -84,6 +84,25 @@ def crawl(question, dest, max_queries=6):
                 status = f"inaccessible: {type(e).__name__}"
                 break
         coverage.append({"platform": name, "status": status, "hits": hits})
+    # Tieba and Zhihu need Chinese queries and have their own no-login readers.
+    from .no_login import PLATFORMS as NO_LOGIN, crawl_all
+    # Mixed queries such as "Afghanistan 實測" only return noise there.
+    chinese = [q for q in texts if re.search(r"[\u4e00-\u9fff]", q)]
+    chinese = ([q for q in chinese if not re.search(r"[A-Za-z]", q)] or chinese)[:2]
+    records, rows = crawl_all(NO_LOGIN, chinese, limit=3, country=dest)
+    for r in records:
+        fields = r["topic_fields"]
+        evidence.append({
+            "platform": r["platform"], "url": r["original_url"], "title": fields["title"],
+            "query": fields["query"], "grade": "D", "first_hand": None,
+            "evidence_type": "full_text" if fields["full_text"] else "search_snippet",
+            "event_date": None, "publish_date": r["published_date"],
+            "excerpt": r["excerpt_original"], "replies": fields["replies"],
+            "note": "已讀原文，未判斷是否第一手" if fields["full_text"]
+                    else "只有搜尋摘要，未開原文驗證前不得升級分級"})
+    for row in rows:
+        status = "searched" if row["status"] == "searched" else f"inaccessible: {row['blocked_reason']}"
+        coverage.append({"platform": row["platform"], "status": status, "hits": row["attempted"]})
     return queries, evidence, coverage
 
 
@@ -93,7 +112,7 @@ def main():
     dest = (re.search(r"目的地[^\n]*\n+([^\n]+)", body) or [None, ""])[1].strip()
     question = (re.search(r"研究問題[^\n]*\n+([^\n]+)", body) or [None, title])[1].strip()
     platforms = ["reddit", "lonely_planet", "caravanistan", "official",
-                 "backpackers", "ptt", "wikivoyage", "youtube"]
+                 "backpackers", "ptt", "wikivoyage", "youtube", "tieba", "zhihu"]
     queries, evidence, coverage = crawl(question, dest)
     run = {"research_query": question, "target_country": dest,
            "topic": detect_topic(question), "status": "cloud_crawled",
@@ -108,10 +127,13 @@ def main():
              f"- 主題：{run['topic']}，展開 {len(queries)} 組查詢，"
              f"取得 {len(evidence)} 筆證據片段", "", "**平台覆蓋：**"]
     lines += [f"- {c['platform']}：{c['status']}，{c['hits']} 筆" for c in coverage]
-    lines += ["", "**證據（搜尋片段級，原文未驗證）：**"]
+    lines += ["", "**證據（未判斷第一手，每平台最多列 5 筆）：**"]
     if evidence:
+        shown = [e for c in coverage
+                 for e in [x for x in evidence if x["platform"] == c["platform"]][:5]]
         lines += [f"- [{e['grade']}] [{e['title'] or e['url']}]({e['url']})"
-                  f"（{e['platform']}）" for e in evidence[:20]]
+                  f"（{e['platform']}{'，已讀原文' if e['evidence_type'] == 'full_text' else ''}）"
+                  for e in shown]
     else:
         lines.append("- 本輪公開來源查不到可用證據，明說：無證據，不得推論可行。")
     lines += ["", "登入型平台（小紅書／Facebook／Threads）雲端不代登入；"

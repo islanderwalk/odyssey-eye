@@ -53,6 +53,11 @@ python3 -m core.cli new --query "台灣發行的 Visa 信用卡能否在阿富�
   --country Afghanistan --cities Kabul,Kunduz,Mazar-i-Sharif,Herat \
   --local-language Dari
 ```
+爬貼吧和知乎（不用帳號，結果寫進同一個 run；不給 `--run` 就直接印出 JSON）：
+```sh
+python3 -m core.cli crawl --run reports/<run>
+python3 -m core.cli crawl --query "阿富汗 民族" --platforms tieba
+```
 驗證證據與算指標：
 ```sh
 python3 -m core.cli validate reports/<run>/evidence.jsonl
@@ -73,6 +78,7 @@ python3 -m unittest discover -s tests
 - 成功與失敗案例都要找；官方規定與現場實測分開；發文日與事件日分開。
 - 證據分級 A–E；同一篇轉載只算一份；矛盾保留雙方；缺欄位填 null。
 - CAPTCHA、未加入的私人社團、存取限制、429：停該路並記錄，不繞過。
+  知乎、貼吧例外：免登入讀取，一個方法被擋就記錄並換下一個方法，不停下來。
 - 憑證、cookie、session token 永不進 repo、Drive 或報告。
 - 關鍵平台無法存取時，不宣稱完成該平台研究。
 - 設計原則：不只越來越會爬，而是越來越懂得辨別哪些資料值得相信。

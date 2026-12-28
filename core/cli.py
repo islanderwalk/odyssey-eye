@@ -1,6 +1,8 @@
 # CLI: scaffold a research run, validate evidence, compute metrics.
 # Usage:
 #   python3 -m core.cli new --query "..." --country Afghanistan --cities Kabul,Kunduz
+#   python3 -m core.cli crawl --run reports/<run>          # tieba + zhihu, no login
+#   python3 -m core.cli crawl --query "阿富汗 民族" --platforms tieba
 #   python3 -m core.cli validate reports/<run>/evidence.jsonl
 #   python3 -m core.cli metrics reports/<run>/evidence.jsonl --coverage reports/<run>/coverage.json
 from __future__ import annotations
@@ -11,6 +13,8 @@ from .query_planner import expand_queries, detect_topic
 from .crawler_router import route, coverage_skeleton
 from .evidence import load_jsonl, validate_record
 from .metrics import compute_metrics
+from .no_login import PLATFORMS as NO_LOGIN, crawl_all
+from .search_ledger import SearchLedger
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -52,6 +56,47 @@ def cmd_new(args):
     return 0
 
 
+def cmd_crawl(args):
+    platforms = [p.strip() for p in args.platforms.split(",") if p.strip()]
+    unknown = [p for p in platforms if p not in NO_LOGIN]
+    if unknown or not (args.query or args.run):
+        print(f"no-login crawl covers {', '.join(NO_LOGIN)} and needs --query or --run")
+        return 2
+    run_dir = Path(args.run) if args.run else None
+    run = json.loads((run_dir / "run.json").read_text(encoding="utf-8")) if run_dir else {}
+    queries = args.query or [
+        q["query"] for q in json.loads((run_dir / "queries.json").read_text(encoding="utf-8"))
+        if q["language"] == "zh"][:args.max_queries]
+    records, rows = crawl_all(platforms, queries, limit=args.limit,
+                              country=args.country or run.get("target_country", ""),
+                              run_id=run.get("research_run_id", ""))
+    if not run_dir:
+        print(json.dumps({"coverage": rows, "records": records}, ensure_ascii=False, indent=2))
+        return 0
+    evidence, cover = run_dir / "evidence.jsonl", run_dir / "coverage.json"
+    known = {r["evidence_id"] for _, r in load_jsonl(evidence)} if evidence.exists() else set()
+    new = [r for r in records if r["evidence_id"] not in known]
+    with evidence.open("a", encoding="utf-8") as fh:
+        fh.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in new)
+    done = {row["platform"]: row for row in rows}
+    kept = json.loads(cover.read_text(encoding="utf-8")) if cover.exists() else []
+    kept = [done.pop(row["platform"], row) for row in kept] + list(done.values())
+    cover.write_text(json.dumps(kept, ensure_ascii=False, indent=2), encoding="utf-8")
+    ledger = SearchLedger(run_dir / "search_ledger.jsonl")
+    for row in rows:
+        for query in row["queries_run"]:
+            hits = [r["topic_fields"] for r in records
+                    if r["platform"] == row["platform"] and r["topic_fields"]["query"] == query]
+            ledger.record(row["platform"], query, len(hits), sum(h["matches_query"] for h in hits),
+                          status=row["status"], blocked_reason=row["blocked_reason"])
+    for row in rows:
+        print(f"{row['platform']}: {row['status']}, {row['attempted']} found, "
+              f"{row['retrieved']} read in full, {row['relevant']} match the query"
+              + (f"; {row['blocked_reason']}" if row["blocked_reason"] else ""))
+    print(f"added {len(new)} new record(s) to {evidence}")
+    return 0
+
+
 def cmd_validate(args):
     bad = 0
     for lineno, record in load_jsonl(args.path):
@@ -85,6 +130,14 @@ def main(argv=None):
     n.add_argument("--local-language", default=None)
     n.add_argument("--depth", default="Deep")
     n.set_defaults(fn=cmd_new)
+    c = sub.add_parser("crawl")
+    c.add_argument("--platforms", default=",".join(NO_LOGIN))
+    c.add_argument("--query", action="append", help="repeat for several; default: the run's Chinese queries")
+    c.add_argument("--run", default=None, help="run folder to write into; without it, print JSON")
+    c.add_argument("--country", default="")
+    c.add_argument("--limit", type=int, default=5, help="threads or articles per query")
+    c.add_argument("--max-queries", type=int, default=4)
+    c.set_defaults(fn=cmd_crawl)
     v = sub.add_parser("validate"); v.add_argument("path"); v.set_defaults(fn=cmd_validate)
     m = sub.add_parser("metrics"); m.add_argument("path")
     m.add_argument("--coverage", default=None); m.set_defaults(fn=cmd_metrics)
