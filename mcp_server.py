@@ -32,7 +32,7 @@ TOOLS = [
      "inputSchema": {"type": "object",
                      "properties": {"platforms": {"type": "array", "items": {"type": "string"}}}}},
     {"name": "odyssey_crawl_no_login",
-     "description": "Crawl Baidu Tieba and Zhihu without any account: Tieba threads and Zhihu column articles in full, other Zhihu pages as search summaries. Returns evidence records and coverage rows. Send 1-3 short Chinese queries per call; each takes about 30 seconds.",
+     "description": "Crawl Baidu Tieba and Zhihu without any account: the opening post and first page of replies of Tieba threads, Zhihu column articles in full, other Zhihu pages as search summaries. Returns evidence records (excerpt_original is a short quote, topic_fields.text the complete text) and coverage rows. Send 1-3 short Chinese queries per call; each takes about 30 seconds.",
      "inputSchema": {"type": "object", "required": ["queries"],
                      "properties": {"queries": {"type": "array", "items": {"type": "string"}},
                                     "platforms": {"type": "array", "items": {"type": "string", "enum": list(NO_LOGIN)}},

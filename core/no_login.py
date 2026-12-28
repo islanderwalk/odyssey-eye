@@ -1,7 +1,8 @@
 # No-login crawl for the tieba and zhihu routes in core/crawler_router.py.
 #   python3 -m core.cli crawl --query "阿富汗 民族" --country Afghanistan
 # tieba: this repo's own reader (core/tieba.py) searches every forum and reads
-#        the whole thread; search-engine results fill in when it finds nothing.
+#        the opening post and the first page of replies; search-engine results
+#        fill in when it finds nothing.
 # zhihu: search-engine results give links and summaries, and columns found the
 #        same way are read in full from Zhihu's open column interface. Single
 #        answers and articles outside a column stay summary-only.
@@ -23,7 +24,7 @@ SITES = {
     "zhihu_column": ("site:zhihu.com/column", r"https?://(?:www|zhuanlan)\.zhihu\.com/column/(?!p/)[\w-]+"),
 }
 COLUMN_API = "https://zhuanlan.zhihu.com/api/columns/%s/items"
-EXCERPT = 1500  # characters kept around the first query word
+EXCERPT = 1500  # longest excerpt_original; the complete text is in topic_fields.text
 ENGINE_GAP = 5  # seconds between search-engine requests; faster gets refused
 _engine_lock, _engine_last = threading.Lock(), [0.0]
 
@@ -179,13 +180,22 @@ def zhihu_column(column, query):
 
 
 def _zhihu_columns(query, limit, pause):
-    hits = []
+    """Yields articles column by column. A refused column is skipped; its
+    reason is raised last, after the articles of the others were handed over."""
+    found, refused = 0, []
     for column in site_search("zhihu_column", query, 3):
         time.sleep(pause)
-        hits += zhihu_column(column["url"].rsplit("/", 1)[1], query)
-        if len(hits) >= limit:
-            break
-    return hits[:limit]
+        try:
+            articles = zhihu_column(column["url"].rsplit("/", 1)[1], query)
+        except (OSError, ValueError, KeyError, TypeError) as err:
+            refused.append(reason(err))
+            continue
+        yield from articles[:limit - found]
+        found += len(articles)
+        if found >= limit:
+            return
+    if refused:
+        raise Refused(f"{len(refused)} 個專欄讀不到（{refused[0]}）")
 
 
 # Order matters. "fallback" methods run only when the ones before found nothing.
@@ -204,11 +214,14 @@ def crawl(platform, queries, limit=5, country="", run_id="", pause=2.0):
         for name, method, fallback in METHODS[platform]:
             if fallback and found_any:
                 continue
+            found = []
             try:
-                found = method(query, limit, pause)
+                for hit in method(query, limit, pause):
+                    found.append(hit)
             except (OSError, ValueError, KeyError, TypeError, tieba.TiebaError, Refused) as err:
                 notes.append(f"{name}：{reason(err)}")
-                continue
+                if not found:
+                    continue
             answered = True
             found_any = found_any or bool(found)
             for hit in found:
@@ -251,6 +264,7 @@ def _record(platform, hit, country, run_id, now):
         "topic_fields": {
             "title": hit["title"], "query": hit["query"], "author": hit.get("author"),
             "forum": hit.get("forum"), "full_text": hit["full_text"],
+            "text": hit["text"] if hit["full_text"] else None,
             "matches_query": _matches(hit["query"], hit["title"], hit["text"], *nested),
             "reply_num": hit.get("reply_num"), "pages": hit.get("pages"),
             "replies": replies, "note": hit.get("note")}}

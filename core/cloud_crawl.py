@@ -97,7 +97,7 @@ def crawl(question, dest, max_queries=6):
             "query": fields["query"], "grade": "D", "first_hand": None,
             "evidence_type": "full_text" if fields["full_text"] else "search_snippet",
             "event_date": None, "publish_date": r["published_date"],
-            "excerpt": r["excerpt_original"], "replies": fields["replies"],
+            "excerpt": r["excerpt_original"], "text": fields["text"], "replies": fields["replies"],
             "note": "已讀原文，未判斷是否第一手" if fields["full_text"]
                     else "只有搜尋摘要，未開原文驗證前不得升級分級"})
     for row in rows:

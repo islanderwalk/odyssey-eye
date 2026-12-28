@@ -127,6 +127,7 @@ class TestNoLoginCrawl(unittest.TestCase):
         self.assertEqual(records[0]["excerpt_original"], "原句")
         self.assertEqual((records[0]["topic_fields"]["full_text"], row["retrieved"]), (False, 0))
         self.assertIn("已被删除", records[0]["topic_fields"]["note"])
+        self.assertIsNone(records[0]["topic_fields"]["text"])
 
     def test_column_article_replaces_its_own_summary(self):
         item = {"type": "article", "id": 77, "title": "哈扎拉人", "created": 1728057600,
@@ -143,11 +144,36 @@ class TestNoLoginCrawl(unittest.TestCase):
         self.assertEqual(records[0]["excerpt_original"], "阿富汗的民族\n第二段&結尾")
         self.assertEqual((records[0]["published_date"], row["retrieved"]), ("2024-10-05", 1))
 
+    def test_refused_column_does_not_cost_the_others(self):
+        item = {"type": "article", "id": 77, "title": "阿富汗", "created": 1728057600,
+                "url": "https://zhuanlan.zhihu.com/p/77", "content": "<p>民族</p>"}
+        columns = [{"url": f"https://www.zhihu.com/column/{c}"} for c in ("c_1", "c_2", "c_3")]
+        pages = [refused(), json.dumps({"data": [item]}), refused()]
+        search = lambda site, *_: columns if site == "zhihu_column" else []
+        with mock.patch.object(no_login, "site_search", side_effect=search), \
+                mock.patch.object(no_login, "fetch", side_effect=pages):
+            records, row = no_login.crawl("zhihu", ["阿富汗 民族"], pause=0)
+        self.assertEqual([r["original_url"] for r in records], ["https://zhuanlan.zhihu.com/p/77"])
+        self.assertEqual((row["status"], row["retrieved"]), ("searched", 1))
+        self.assertIn("2 個專欄讀不到（HTTP 403", row["blocked_reason"])
+
     def test_long_text_is_cut_around_the_match(self):
         text = "前" * 5000 + "民族" + "後" * 5000
         cut = no_login._excerpt(text, "民族")
         self.assertIn("民族", cut)
         self.assertEqual((cut[0], cut[-1], len(cut)), ("…", "…", no_login.EXCERPT + 2))
+
+    def test_long_post_keeps_its_complete_text(self):
+        text = "前" * 5000 + "民族" + "後" * 5000
+        hit = {"tid": 9, "url": "https://tieba.baidu.com/p/9", "title": "阿富汗", "text": "摘要",
+               "forum": "歷史", "published": "2024-10-05", "author": None}
+        page = {"title": "阿富汗", "published": "2024-10-05", "author": "樓主", "reply_num": 0,
+                "pages": 1, "floors": [{"floor": 1, "text": text, "replies": []}]}
+        with mock.patch.object(tieba, "search", return_value=[hit]), \
+                mock.patch.object(tieba, "thread", return_value=page):
+            records, _ = no_login.crawl("tieba", ["民族"], pause=0)
+        self.assertEqual(len(records[0]["excerpt_original"]), no_login.EXCERPT + 2)
+        self.assertEqual(records[0]["topic_fields"]["text"], text)
 
 
 class TestRouting(unittest.TestCase):
