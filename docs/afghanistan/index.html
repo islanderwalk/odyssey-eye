@@ -881,14 +881,14 @@ html.veiled,html.veiled body{overflow:hidden;overscroll-behavior:none}
 .vl{position:fixed;inset:0;z-index:200;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:#fdf5e3;display:none;cursor:grab}
 html.veiled .vl{display:block}
 .vl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.vl .say{position:absolute;inset:auto 0 0;max-width:520px;margin:0 auto;padding:0 24px calc(26px + env(safe-area-inset-bottom,0px));text-align:center;will-change:transform,opacity}
+.vl .say{position:absolute;inset:auto 0 0;max-width:520px;margin:0 auto;padding:0 24px calc(26px + env(safe-area-inset-bottom,0px));text-align:center;will-change:transform,opacity;-webkit-text-size-adjust:100%}
 .vl h2{margin:0;font-size:clamp(21px,6.7vw,27px);font-weight:500;line-height:1.5;letter-spacing:.05em;text-wrap:balance}
 .vl p{margin:10px 0 0;font-size:16px;line-height:1.75;color:#cfdfec;text-wrap:balance}
 .vl .en{margin-top:8px;font-size:14px;line-height:1.55;color:#b4c8d3}
 .vl .do{display:block;width:100%;min-height:54px;margin:16px 0 0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:17px;font-weight:500;letter-spacing:.06em;cursor:inherit}
 .vl .do::before{content:"";display:block;width:11px;height:11px;margin:0 auto 7px;border:solid currentColor;border-width:1.5px 0 0 1.5px;transform:rotate(45deg)}
 .vl .sk{min-height:44px;margin-top:2px;padding:0 14px;border:0;background:none;color:#b4c8d3;font:inherit;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
-@media (max-height:640px){.vl p{font-size:15px;line-height:1.6;margin-top:6px}.vl .en{font-size:13px;margin-top:5px}.vl .do{margin-top:8px;min-height:46px}.vl .say{padding-bottom:10px}}@media (max-height:480px){.vl h2{font-size:19px}.vl .en{display:none}}@media (prefers-reduced-motion:reduce){.cv-l,.cv-t,.cv-go{transition:none}}</style>
+@media (max-width:359px){.vl .say{padding-inline:16px}.vl p{text-wrap:pretty}.vl .en{font-size:13.5px}}@media (max-height:640px){.vl p{font-size:15px;line-height:1.6;margin-top:6px}.vl .en{font-size:13px;margin-top:4px}.vl .do{margin-top:4px;min-height:46px}.vl .do::before{margin-bottom:4px}.vl .sk{margin-top:0}.vl .say{padding-bottom:6px}}@media (max-height:480px){.vl h2{font-size:19px}.vl .en{display:none}}@media (prefers-reduced-motion:reduce){.cv-l,.cv-t,.cv-go{transition:none}}</style>
 <script defer src="track.js?v=a0d5394d"></script>
 </head>
 <body>
@@ -905,7 +905,7 @@ html.veiled .vl{display:block}
 <header class="cv" id="cover"><div class="hz"></div><svg class="cv-s" viewBox="0 0 410 569" aria-hidden="true"><path fill="#3c5665" d="M-1600 420L-1330 300L-1180 372L-1010 236L-800 398L-640 306L-470 392L-300 268L-150 402L0 419L94 302L153 353L264 223L410 383L540 300L650 392L812 246L960 384L1120 300L1290 408L1450 270L1700 420V640H-1600Z"/><path fill="#4f6c7a" d="M-1600 470L-1400 396L-1220 470L-1040 380L-860 466L-700 402L-520 462L-330 384L-150 470L0 474L128 400L230 448L343 359L410 409L520 462L690 380L850 468L1010 396L1200 466L1380 388L1700 474V1000H-1600Z"/><g class="fig"><path fill="#92aeba" d="M226.7 326.3C199 326.3 183.5 357 176 392C167 434 163.6 466 163.6 500C163.6 530 164.3 552 165.4 569L190 1000H410L326.3 569C318 522 305 458 288 404C273 356 256 326.3 226.7 326.3Z"/><path fill="#5c7683" d="M183.2 376.3Q227 355.7 271.7 376L276.3 402.7Q226 388.9 180.3 402.7Z"/><path stroke="#c3d4dc" stroke-width="2" d="M185 378.5v19.7m9.92-19.7v19.7m9.92-19.7v19.7m9.92-19.7v19.7m9.92-19.7v19.7m9.92-19.7v19.7m9.92-19.7v19.7m9.92-19.7v19.7m9.92-19.7v19.7"/></g></svg><svg class="cv-l" viewBox="82 62 246 94" role="img" aria-label="Beyond the Burqa"><path fill="#cfdfec" d="M95.4 84.8H101.7C105.4 84.8 107.2 82.9 107.2 80.2C107.2 77.6 105.4 76 103.7 75.8V75.7C105.3 75.3 106.5 74.1 106.5 71.9C106.5 69.2 104.8 67.3 101.4 67.3H95.4ZM97.1 83.3V76.6H101.7C104.1 76.6 105.6 78.2 105.6 80.2C105.6 82 104.3 83.3 101.7 83.3ZM97.1 75.2V68.8H101.3C103.7 68.8 104.9 70.1 104.9 71.9C104.9 73.8 103.5 75.2 101.5 75.2ZM118.8 84.8H129.2V83.3H120.5V76.7H128.5V75.3H120.5V68.8H129V67.3H118.8ZM145.7 84.8H147.4V77.3L153.9 67.3H152L148.3 73C147.6 74 147.1 74.8 146.6 76C146 74.8 145.5 74 144.9 73L141.1 67.3H139.2L145.7 77.3ZM171.4 85C175.9 85 179 81.5 179 76.1C179 70.6 175.9 67.1 171.4 67.1C167 67.1 163.8 70.6 163.8 76.1C163.8 81.5 167 85 171.4 85ZM171.4 83.5C168 83.5 165.5 80.7 165.5 76.1C165.5 71.4 168 68.6 171.4 68.6C174.9 68.6 177.4 71.4 177.4 76.1C177.4 80.7 174.9 83.5 171.4 83.5ZM190.6 84.8H192.3V73.7C192.3 72.8 192.2 71.2 192.2 69.3C193.4 71.4 194.1 72.5 194.9 73.7L202.3 84.8H204.3V67.3H202.6V78.9C202.6 79.9 202.6 81.3 202.7 82.8C201.9 81.3 201.1 80.1 200.5 79.2L192.5 67.3H190.6ZM221.8 84.8C227.1 84.8 230.1 81.5 230.1 76C230.1 70.6 227.1 67.3 222.1 67.3H216.6V84.8ZM218.3 83.3V68.8H222C226.2 68.8 228.5 71.5 228.5 76C228.5 80.6 226.2 83.3 221.7 83.3ZM255.2 68.8H260.7V84.8H262.4V68.8H267.9V67.3H255.2ZM279.2 84.8H280.9V76.6H290.8V84.8H292.4V67.3H290.8V75.1H280.9V67.3H279.2ZM304.8 84.8H315.2V83.3H306.5V76.7H314.5V75.3H306.5V68.8H315V67.3H304.8Z"/><path fill="#fdf5e3" d="M87.3 149H105.2C117 149 122.8 143.6 122.8 135.3C122.8 128.2 118.3 124.6 112.8 123.7V123.6C117.8 121.9 120.7 118.6 120.7 113C120.7 105 114.8 100 105 100H87.3ZM93.2 143.7V126.7H105.6C112.7 126.7 116.7 130.1 116.7 135.5C116.7 140.9 112.6 143.7 105.2 143.7ZM93.2 121.5V105.3H105.2C111.3 105.3 114.9 108.4 114.9 113.4C114.9 118.4 111.3 121.5 105.2 121.5ZM153.7 149.8C165.2 149.8 172.7 142.4 172.7 132.4V100H166.8V131.9C166.8 139.1 161.8 144.3 153.7 144.3C145.5 144.3 140.5 139.1 140.5 131.9V100H134.6V132.4C134.6 142.4 142.1 149.8 153.7 149.8ZM186.8 149H192.7V129.8H204.5C204.7 129.8 204.8 129.8 205 129.8L215.3 149H222.2L211.2 128.8C217.6 126.8 221.6 121.9 221.6 114.9C221.6 105.7 215.2 100 205 100H186.8ZM192.7 124.5V105.3H204.8C211.6 105.3 215.8 108.9 215.8 114.9C215.8 120.8 211.6 124.5 204.9 124.5ZM254.3 149.8C257.4 149.8 260.2 149.2 262.8 148.1L266.8 153.6H273.3L267.3 145.5C273.1 141.1 276.6 133.6 276.6 124.5C276.6 109.8 267.3 99.2 254.3 99.2C241.4 99.2 232.1 109.8 232.1 124.5C232.1 139.2 241.4 149.8 254.3 149.8ZM251.8 133.7 259.3 143.5C257.7 144 256.1 144.3 254.3 144.3C245.4 144.3 238 137.2 238 124.5C238 111.8 245.4 104.7 254.3 104.7C263.2 104.7 270.7 111.8 270.7 124.5C270.7 132.2 268 137.8 263.9 141L263.8 140.8L258.3 133.7ZM284.8 149H291L295.9 135.3H316.4L321.2 149H327.5L309.6 100H302.9ZM297.8 130 301.6 119.5C302.9 116 304.2 112.1 306.3 105.6C308.4 112.1 309.7 116 310.9 119.5L314.6 130Z"/></svg><div class="gl"></div>
 <div class="cv-t"><b>布卡之外</b><p>信仰、邊界與被世界遺忘的人</p></div><a class="cv-go" href="#route-map">看地圖</a></header>
 <div class="vl" id="veil" role="dialog" aria-modal="true" aria-labelledby="vl-h" data-no-i18n><canvas aria-hidden="true"></canvas>
-<div class="say"><h2 id="vl-h">世界每個角落的人，都戴著自己的布卡</h2><p>家鄉、信仰、新聞和習慣織成了它，像一副有色眼鏡。我們願不願意掀開自己的這一塊，用更寬的視野，看見一個多樣的世界？</p><p class="en" lang="en">Everyone, everywhere, looks out through a burqa of their own. Will we lift ours?</p><button type="button" class="do">按住布，往上掀</button><button type="button" class="sk">直接看地圖</button></div></div>
+<div class="say"><h2 id="vl-h">世界每個角落的人，都戴著自己的布卡</h2><p>它是家鄉、信仰、新聞和習慣織成的有色眼鏡。我們願意掀開自己的這一塊，用更寬的視野看見多樣的世界嗎？</p><p class="en" lang="en">We all wear a burqa of our own. Lift yours?</p><button type="button" class="do">按住布，往上掀</button><button type="button" class="sk">直接看地圖</button></div></div>
 <script>
 /* 開場：你在布卡裡往外看。布是一支小 WebGL 程式畫的（網眼、褶、繡邊都是算出來的，不下載圖），洞是透明的，後面就是真的封面。
    手指往上推，九條「線」各自用彈簧跟著，中間快、兩邊慢，布才會有重量；過了四成就自己翻過頭頂。 */
@@ -952,7 +952,7 @@ function init(){
   B=g.createBuffer();g.bindBuffer(34962,B);var k=g.getAttribLocation(p,'a');g.enableVertexAttribArray(k);g.vertexAttribPointer(k,3,5126,false,0,0);
   ['R','M','T','G','X','P'].forEach(function(n){U[n]=g.getUniformLocation(p,n);});
 }
-function size(){W=V.clientWidth;H=V.clientHeight;var st=say.offsetTop,a=Math.max(26,H*.05),b=Math.max(a+110,st-30);mid=(a+b)/2;hh=(b-a)/2-26;
+function size(){W=V.clientWidth;H=V.clientHeight;var st=say.offsetTop,a=Math.max(18,H*.045),b=Math.max(a+110,st-30);mid=(a+b)/2;hh=(b-a)/2-26;
   C.width=Math.round(W*D);C.height=Math.round(H*D);if(g)g.viewport(0,0,C.width,C.height);else cloth();}
 function cloth(){                                                        /* 手機不能用 WebGL：同一塊布畫成平的，整塊往上掀 */
   var c=C.getContext('2d'),l,i,x,y,a;if(!c)return;c.scale(D,D);
@@ -985,11 +985,11 @@ function step(dt){
   }
 }
 function frame(t){
-  raf=0;var dt=Math.min(.05,(t-last)/1000||.016);last=t;
-  if(hint&&!drag&&state==='rest'){var h=(t-hint)/1000;want=h<.75?46*Math.sin(h/.75*Math.PI):0;if(h>=.75)hint=0;}
+  raf=0;var dt=Math.min(.25,(t-last)/1000||.016);last=t;                    /* 手機慢的時候少畫幾格，但布的速度不變 */
+  if(hint&&!drag&&state==='rest'){var h=(t-hint)/1000;want=h<.8?62*Math.sin(h/.8*Math.PI):0;if(h>=.8)hint=0;}
   acc+=dt;while(acc>1/120){step(1/120);acc-=1/120;}
   draw(t);
-  if(g&&++frames>8&&frames<60){slow+=dt;if(frames===40&&slow/32>.026&&D>1){D=1;size();}}      // 手機跟不上就降解析度
+  if(g&&++frames>6&&frames<31){slow+=dt;if(frames===30&&slow/24>.028){if(D>1){D=1;frames=slow=0;size();draw(t);}else if(slow/24>.07)flat();}}      /* 跟不上：先降解析度，再不行換成平面的布 */
   var move=0;for(var i=0;i<N;i++)move=Math.max(move,Math.abs(S[i]));
   if(state==='go'){var lo=1e9;for(i=0;i<N;i++)lo=Math.min(lo,L[i]);if(lo>H+90){done();return;}}
   if(drag||hint||state==='go'||move>.4||(!still&&t<idle)||Math.abs(want)>.1)raf=requestAnimationFrame(frame);
@@ -1007,7 +1007,7 @@ function done(){
   if(how==='skip')go();
 }
 V.addEventListener('pointerdown',function(e){
-  if(state!=='rest'||e.target.closest('.sk')||!e.isPrimary)return;
+  if(state!=='rest'||!e.isPrimary)return;                                  /* 從哪裡開始推都算，按在「直接看地圖」上也一樣；手指沒動才是點 */
   drag=1;hint=0;sx=e.clientX;sy=e.clientY+Math.max(0,mean());py=e.clientY;pt=e.timeStamp;vel=0;V.moved=0;fx=Math.min(1,Math.max(0,e.clientX/W));try{V.setPointerCapture(e.pointerId);}catch(x){}V.style.cursor='grabbing';run();
 });
 V.addEventListener('pointermove',function(e){
@@ -1017,20 +1017,22 @@ V.addEventListener('pointermove',function(e){
 });
 function up(e){
   if(!drag)return;drag=0;V.style.cursor='';
-  if(!V.moved){want=0;if(e.type==='pointerup'&&e.target&&document.elementFromPoint(e.clientX,e.clientY)===V.querySelector('.do'))open('tap');else{hint=performance.now();run();}return;}
+  if(!V.moved){want=0;var t=e.type==='pointerup'&&document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest?t.closest('button'):null;if(b)open(b.className==='sk'?'skip':'tap');else{hint=performance.now();run();}return;}
   if(want+.499*vel>H*.62*.4)open('lift');else{want=0;run();}
 }
 V.addEventListener('pointerup',up);V.addEventListener('pointercancel',up);
 V.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
-V.querySelector('.sk').addEventListener('click',function(){open('skip');});
+V.querySelector('.sk').addEventListener('click',function(e){if(!e.detail)open('skip');});
 V.querySelector('.do').addEventListener('click',function(e){if(!e.detail)open('tap');});                      // 鍵盤和旁白
 function page(){return document.querySelector('main');}                                             /* 開場的程式先跑，那時候後面的頁面還沒讀到 */
 function lock(){var a=page();if(a&&state!=='end')a.inert=true;}
 document.addEventListener('DOMContentLoaded',lock);
-D=Math.min(2,window.devicePixelRatio||1);try{init();}catch(e){g=null;var c2=C.cloneNode();C.parentNode.replaceChild(c2,C);C=c2;if(window.console)console.warn(e);}
-function onsize(){size();run();}
+D=Math.min(2,window.devicePixelRatio||1);function flat(){g=null;var c=C.cloneNode();c.style.transform='';C.parentNode.replaceChild(c,C);C=c;if(W){size();draw(last);}}
+try{init();}catch(e){flat();if(window.console)console.warn(e);}
+function onsize(){size();draw(performance.now());run();}
 size();addEventListener('resize',onsize);draw(born);run();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(onsize);
-if(!still)setTimeout(function(){if(state==='rest'&&!drag){hint=performance.now();run();}},1300),setTimeout(function(){if(state==='rest'&&!drag){hint=performance.now();run();}},6200);
+/* 布自己掀一下，提示可以往上掀；沒動手之前每五秒一次 */
+if(!still)(function nod(ms){setTimeout(function(){if(state!=='rest')return;if(!drag&&!document.hidden){hint=performance.now();run();}nod(5200);},ms);})(1300);
 window.VEIL={skip:function(){open('skip');},open:open,on:1};
 })();
 </script>
