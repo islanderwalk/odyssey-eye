@@ -28,6 +28,8 @@
   手冊的座標；Mazar、Balkh、Takht-e Rostam、Surkh Kotal、Bamiyan、Band-e
   Amir、Ghazni、Bimaran 查自 Wikipedia 並對照 Google Maps。
 - Tapa Shotor 的歷史與尋寶故事補上六種外文；塔吉克段超出邊緣的外文標籤縮短。
+- 修正：iPhone 內建瀏覽器裡，直照片兩側的柔和底色沒有顯示。改成每張照片事先做好
+  一小塊柔化底圖寫進頁面（67 張共 8 KB），不靠 canvas 和 filter，照片載入前也先看到顏色。
 - 納迪爾沙陵墓補上「2012年修復」（Wikivoyage），免得 2005 年的照片讓人以為現在還是廢墟。
 
 ## Unreleased — 2026-12-28
