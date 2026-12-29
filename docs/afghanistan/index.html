@@ -1135,9 +1135,10 @@ a.by{color:var(--accent);font-weight:700;text-decoration:underline;text-decorati
 [data-cr]{display:inline-flex;flex-wrap:wrap;margin:-12px 0;vertical-align:middle}
 .strip figcaption [data-cr]{display:flex;margin:-6px 0 0}
 .twcase [data-cr]{margin:0}
-#langbar button.busy{opacity:.55;animation:lbusy 1s ease-in-out infinite alternate}
-@keyframes lbusy{to{opacity:.95}}
-@media (prefers-reduced-motion:reduce){#langbar button.busy{animation:none}}
+#langbar button.busy{box-shadow:inset 0 0 0 2px var(--accent);color:var(--text)}
+#langbar button.busy::after{content:"";display:inline-block;width:11px;height:11px;margin-inline-start:6px;vertical-align:-1px;border:2px solid var(--accent);border-inline-end-color:transparent;border-radius:50%;animation:lbusy .7s linear infinite}
+@keyframes lbusy{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){#langbar button.busy::after{animation-duration:3s}}
 .langtip{margin:8px 16px 0;font-size:13px;line-height:1.5;color:var(--muted)}
 .card .dock{flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid var(--border);background:var(--surface);touch-action:none}
 .card .dock .nav{flex:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--surface-muted);color:var(--text);display:grid;place-items:center;cursor:pointer}
@@ -1163,7 +1164,7 @@ html[lang="ur"] .card .hist p{line-height:2}
 [dir="rtl"] .lb .lbc{left:auto;right:18px}
 @media (prefers-reduced-motion:reduce){.citymap,.mapbox.city .citymap,.mapbox.city #afgmap,.cp i,.fc .ph,.scrim,.card.back,.card .photodots i,.card .srcs summary::after{transition:none!important}}
 </style>
-<script defer src="track.js?v=db6da694"></script>
+<script defer src="track.js?v=46f5b0e1"></script>
 </head>
 <body>
 <main>
@@ -2327,7 +2328,7 @@ var LANGV={"en":"7930cc20","ja":"6d8dcfdc","ko":"02ffe89c","th":"608e13b4","ru":
 var UIALL={"kabulCity":["Kabul city","カブール市内","카불 시내","ในเมืองคาบูล","Город Кабул","کابل شہر"],"about":["About the city","街の紹介","도시 소개","เกี่ยวกับเมือง","О городе","شہر کا تعارف"],"srcs":["Sources and photo credits","出典・写真クレジット","자료 및 사진 출처","แหล่งข้อมูลและเครดิตภาพ","Источники и авторы фото","ماخذ اور تصاویر کے حوالے"],"zoom":["View full photo","写真を全画面で見る","사진 전체 보기","ดูรูปเต็มจอ","Открыть фото целиком","پوری تصویر دیکھیں"],"play":["Play video","動画を再生","영상 재생","เล่นวิดีโอ","Смотреть видео","ویڈیو چلائیں"],"closeLb":["Close photo","写真を閉じる","사진 닫기","ปิดรูป","Закрыть фото","تصویر بند کریں"],"prev":["Previous","前へ","이전","ก่อนหน้า","Предыдущее","پچھلا"],"next":["Next","次へ","다음","ถัดไป","Следующее","اگلا"],"pickHere":["{n} places here. Pick one","ここに{n}か所あります。1つ選んでください","여기에 {n}곳이 있어요. 하나를 고르세요","ตรงนี้มี {n} จุด เลือกหนึ่งจุด","Здесь мест: {n}. Выберите одно","یہاں {n} مقامات ہیں، ایک چنیں"],"history":["History","歴史","역사","ประวัติ","История","تاریخ"],"copy":["Copy","コピー","복사","ก๊อป","Скопировать","کاپی کریں"],"copied":["Copied","コピー済み","복사됨","ก๊อปแล้ว","Скопировано","کاپی ہو گیا"],"copyPhone":["Copy number","電話番号をコピー","전화번호 복사","ก๊อปเบอร์","Скопировать номер","نمبر کاپی کریں"],"call":["Call","電話","전화","โทร","Позвонить","کال کریں"],"gsearch":["Google Maps search","Google Maps 検索","Google Maps 검색","ค้นใน Google Maps","Поиск в Google Maps","Google Maps میں تلاش کریں"],"nophoto":["No on-site photo","現地写真なし","현장 사진 없음","ไม่มีรูปจริง","Нет фото с места","اصل مقام کی تصویر نہیں"],"photo":["on-site photo","現地写真","현장 사진","รูปจริง","фото с места","اصل مقام کی تصویر"],"close":["Close photo card","写真カードを閉じる","사진 카드 닫기","ปิดบัตรรูป","Закрыть карточку фото","تصویر کارڈ بند کریں"],"coordTbc":["Coordinates to be verified","座標未確認","좌표 미확인","พิกัดยังไม่ชัวร์","Координаты требуют проверки","کوآرڈینیٹس کی تصدیق درکار ہے"],"langLabel":["Language","言語","언어","ภาษา","Язык","زبان"]};
 var UIZH={kabulCity:'喀布爾市區',about:'城市介紹',srcs:'資料與照片來源',zoom:'看整張照片',play:'播放影片',closeLb:'關閉照片',prev:'上一個',next:'下一個',pickHere:'這裡有 {n} 個點，選一個',history:'歷史',copy:'複製',copied:'已複製',copyPhone:'複製電話',call:'撥打',gsearch:'Google Maps 搜尋',nophoto:'無現場照片',photo:'現場照片',close:'關閉照片卡',coordTbc:'座標待核實',langLabel:'語言'};
 function U(k){return LANG==='zh'?UIZH[k]:UIALL[k][LANGS.indexOf(LANG)-1];}
-/* 六種外語各一個檔（lang/en.js …），點了那個語言才下載；用原文的雜湊值查，檔案小一半 */
+/* 六種外語各一個檔（lang/en.js …）；用原文的雜湊值查，檔案小一半 */
 var TX={},langWant='zh';
 window.AFGL=function(l,m){TX[l]=m;};
 function hk(s){for(var h=2166136261,i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(36);}
@@ -2336,24 +2337,42 @@ function tr(s){
   var v=TX[LANG]&&TX[LANG][hk(String(s).trim())];
   return v===undefined?s:v;
 }
+/* 語言檔：網頁載完後在背景一個一個先抓好，點了馬上換；還沒抓到就讓那顆按鈕轉圈。省流量模式不預抓 */
+var langJobs={};
+function getLang(l,cb,now){
+  if(TX[l]){cb(true);return;}
+  if(langJobs[l]){langJobs[l].push(cb);return;}
+  langJobs[l]=[cb];
+  var j=document.createElement('script');j.src='lang/'+l+'.js?v='+LANGV[l];if(now)j.setAttribute('fetchpriority','high');
+  function end(ok){var q=langJobs[l];delete langJobs[l];if(!ok)j.remove();q.forEach(function(f){f(ok&&!!TX[l]);});}
+  j.onload=function(){end(true);};j.onerror=function(){end(false);};document.head.appendChild(j);
+}
+function langIdle(b){b.classList.remove('busy');b.removeAttribute('aria-busy');}
 function pickLang(l){
   langWant=l;
   var b=document.querySelector('#langbar [data-setlang="'+l+'"]'),tip=document.getElementById('langtip');
   if(tip)tip.remove();
+  [].forEach.call(document.querySelectorAll('#langbar .busy'),langIdle);
   if(l==='zh'||TX[l]){setLang(l);return;}
-  if(!b||b.classList.contains('busy'))return;
+  if(!b)return;
   b.classList.add('busy');b.setAttribute('aria-busy','true');
-  var j=document.createElement('script');j.src='lang/'+l+'.js?v='+LANGV[l];
-  function end(ok){
-    b.classList.remove('busy');b.removeAttribute('aria-busy');
-    if(ok&&TX[l]){if(langWant===l)setLang(l);return;}
-    j.remove();
+  getLang(l,function(ok){
+    if(langWant!==l||!b.classList.contains('busy'))return;                    /* 連點同一顆只換一次 */
+    langIdle(b);
+    if(ok){setLang(l);return;}
     var p=document.createElement('p');p.id='langtip';p.className='langtip';p.setAttribute('role','status');
     p.textContent=b.textContent.trim()+'：網路太慢，沒有載完，再點一次。 Slow connection. Please tap again.';
     document.getElementById('langbar').insertAdjacentElement('afterend',p);
-  }
-  j.onload=function(){end(true);};j.onerror=function(){end(false);};document.head.appendChild(j);
+  },1);
 }
+(function(){
+  if((navigator.connection||{}).saveData)return;
+  function go(){
+    var w=[].slice.call(navigator.languages||[]).map(function(x){return x.slice(0,2);}).concat('en','ur',Object.keys(LANGV)).filter(function(x,i,a){return LANGV[x]&&a.indexOf(x)===i;});
+    (function next(){var l=w.shift();if(l)getLang(l,function(){setTimeout(next,150);});})();
+  }
+  if(document.readyState==='complete')setTimeout(go,800);else addEventListener('load',function(){setTimeout(go,800);});
+})();
 /* 收集靜態文字節點與 alt/aria-label，保留原文以便切回中文 */
 var i18nNodes=[],i18nAttrs=[];
 (function collect(){

@@ -113,19 +113,24 @@ doc.addEventListener('click',function(e){
   var t=e.target;if(!t||!t.closest)return;var x;
   if((x=t.closest('a[href]'))&&out(x))return;
   if(x=t.closest('.copybtn')){S.flags|=4;ev('copy',cur&&cur.node,null,null,/^\+/.test(x.getAttribute('data-coord')||'')?'phone':'coord');return;}
-  if(x=t.closest('[data-setlang]')){var l=x.getAttribute('data-setlang'),f=A.lang();if(l!==f)ev('language_switch',cur&&cur.node,null,null,f+'>'+l);return;}
+  if(t.closest('[data-setlang]'))return;                                  // 真的換過去才記，見下面
   for(var k in Z)if(t.closest('#'+k)){S.flags|=1;var s=scope();if(s!=='map:'+Z[k])ev('map_zoom','map:'+Z[k],s);return;}
   if(x=t.closest('.modeseg button[data-mode]')){S.flags|=1;ev('node_click','layer:'+x.getAttribute('data-mode'),cur&&cur.node);return;}
   if(x=t.closest('[data-eth]')){ev('node_click','ethnic:'+x.getAttribute('data-eth'),cur&&cur.node);return;}
   if(x=t.closest('.card .nav[data-go]')){ev('node_click',A.id(+x.getAttribute('data-go')),cur&&cur.node,null,'next');return;}
   if((x=t.closest('.fc[data-i]'))){ev('node_click',A.id(+x.getAttribute('data-i')),cur&&cur.node,null,'strip');return;}
   var box=t.closest('#mapbox');
-  if(box){
+  if(box&&!t.closest('#card')){                                           // 卡片蓋在地圖上，點卡片不算點地圖
     S.flags|=1;var pin=t.closest('[data-i]'),u=A.unit(e.clientX,e.clientY),xy=u?u.join(','):null;
-    if(pin&&pin.getAttribute('data-i')>=0)ev('marker_tap',A.id(+pin.getAttribute('data-i')),cur&&cur.node,null,xy);
+    if(pin&&pin.getAttribute('data-i')>=0){                               // 點很密時地圖會挑最近的那個，所以等卡片打開再看是哪一個
+      var was=cur&&cur.node,id=A.id(+pin.getAttribute('data-i'));
+      setTimeout(function(){ev('marker_tap',card&&card.classList.contains('show')?A.id(+card.getAttribute('data-i')):id,was,null,xy);},0);
+    }
     else if(!lite&&taps++<30)ev('map_tap',scope(),null,null,xy);
   }
 },true);
+/* 換語言：等畫面真的換了才記；慢網連點幾次只算一次 */
+var lg=A.lang();new MutationObserver(function(){var l=A.lang();if(l!==lg){ev('language_switch',cur&&cur.node,null,null,lg+'>'+l);lg=l;}}).observe(root,{attributes:true,attributeFilter:['lang']});
 doc.addEventListener('copy',function(){var n=String(getSelection()||'').length;if(n){S.flags|=4;ev('copy',cur&&cur.node,null,null,'text:'+n);}});
 
 /* 捲動：整頁四個里程碑、卡片內文讀到哪、照片看到第幾張 */
