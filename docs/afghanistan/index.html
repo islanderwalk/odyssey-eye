@@ -1632,29 +1632,29 @@ function kind(i){return isCity(i)?'city':pts[i].classList.contains('hotel')?'hot
 function provName(i){var p=PROV[i];return p==='jalalabad'?tr('Jalalabad'):p?tr(p.charAt(0).toUpperCase()+p.slice(1)+' 省'):'';}
 /* 卡片已標明在喀布爾市區，標題不再重複城市名 */
 /* ---------- 出處：一律是「作者・日期」的短連結。照片的出處跟著那張照片，卡片底部再完整列一次。
-   SRC＝[名字, 日期, 網址, 授權]；x:＝小紅書 編號:鑰匙（沒有鑰匙的連結，沒登入的人打不開）、y:＝YouTube、c:＝Wikimedia Commons。
+   SRC＝[名字, 日期, 網址, 授權]；x:＝小紅書 編號:鑰匙（沒有鑰匙的連結，沒登入的人打不開），日期用北京時間，和小紅書列表一致、y:＝YouTube、c:＝Wikimedia Commons。
    用的時候 'dev11@959' 表示那支影片的第 959 秒。 ---------- */
 var SRC={
 jin:['锦','2026-06-15','x:6a2f6c310000000017008494:ABboQarakA9ROmH8-I2YdsUzQcGlTgS-fXp7WW7cFfxwc='],
 li1:['袁李星','2026-10-01','x:6abdc2890000000018005f6c:AB_Y8CvgPw73hqMnh-KzrILA7E78fnODC6p_pIAkMmLO0='],
-li8:['袁李星','2026-10-08','x:6ac94695000000001400080b:ABu65tvdRj8hLM0MRVuRVP4iwz40ur_i2GkR7SJHg4e-Y='],
-song:['Song','2024-07-03','x:6682d2fe000000000d00c18c:AByhpPyjPu9lnu9ax9bKtOGWvB-sS0xfIWs8f5E7mkNos='],
+li8:['袁李星','2026-10-10','x:6ac94695000000001400080b:ABu65tvdRj8hLM0MRVuRVP4iwz40ur_i2GkR7SJHg4e-Y='],
+song:['Song','2024-07-02','x:6682d2fe000000000d00c18c:AByhpPyjPu9lnu9ax9bKtOGWvB-sS0xfIWs8f5E7mkNos='],
 sean:['Sean','2026-10-01','x:6abdf9240000000018012ec9:AB_Y8CvgPw73hqMnh-KzrILDopPyL5EEZqJqr_qDBdu2U='],
-tiwo:['替我自由','2026-11-01','x:6ae765ce000000000e037da0:ABx8cau7YxoWUwVOi7Pi7Ij9Jnv3jC1iZBLjmTCpYC2gQ='],
-cham:['Chamula','2025-06-11','x:684ae0ee0000000022006107:AB1tT-m-2WGEzR8og6_eWmwSu4qt7zn8bSu9ifRlzPMBY='],
+tiwo:['替我自由','2026-11-02','x:6ae765ce000000000e037da0:ABx8cau7YxoWUwVOi7Pi7Ij9Jnv3jC1iZBLjmTCpYC2gQ='],
+cham:['Chamula','2025-06-12','x:684ae0ee0000000022006107:AB1tT-m-2WGEzR8og6_eWmwSu4qt7zn8bSu9ifRlzPMBY='],
 jiu23:['我不是韭菜盒子','2026-08-23','x:6a8a5f400000000024027380:ABXPlBPdhTDUkXWchUXCnf7eSS34bzLdbkFFL1qWtq2Po='],
 jiu16:['我不是韭菜盒子','2026-08-16','x:6a81d28d0000000033013ea6:ABvG5VarTKeoo_9nBAf8LAe9NFEwccQbOVq9bGRg1E5rM='],
-hai:['不吸水海绵','2025-11-24','x:69252f75000000001f004978:ABz7Pthirf42ShhMDFQ3WiwM2hy1hI2AVegdlfV-5UOFY='],
-silu:['丝路侣行','2026-01-01','x:6954892a000000001e00eed5:ABA67kyf97W8HuFwainkIWbVwI6_BTxSy-0jEYkc5l4SY='],
+hai:['不吸水海绵','2025-11-25','x:69252f75000000001f004978:ABz7Pthirf42ShhMDFQ3WiwM2hy1hI2AVegdlfV-5UOFY='],
+silu:['丝路侣行','2025-12-31','x:6954892a000000001e00eed5:ABA67kyf97W8HuFwainkIWbVwI6_BTxSy-0jEYkc5l4SY='],
 meco:['Meconopsis','2026-11-26','x:6b07af1b000000002b018883:ABFJg2olqy9wOGABK_DW0QDqx1jYQE7xshfyPfzSBUf94='],
 money:['money是只狗狗','2025-08-18','x:68a33085000000001b021a8d:ABwhAp-xcRfdywpNkZv0A1tIaV1n9YjyFjEDkjzbBZ8wQ='],
-marco12:['飘尘Marco','2026-08-12','x:6a7cadc800000000330100bc:ABYIVe72zAyX4B4V9NS9oMHZwhKFpryZhBHnJOUx9NizE='],
+marco12:['飘尘Marco','2026-08-13','x:6a7cadc800000000330100bc:ABYIVe72zAyX4B4V9NS9oMHZwhKFpryZhBHnJOUx9NizE='],
 marco16:['飘尘Marco','2026-08-16','x:6a8177f50000000028006f54:AB2JiZeEBnAJaUlvgptfyIenw71wjzr_pBoPuqhp2vH0c='],
 anxi24:['Anxi','2026-08-24','x:6a8c0528000000001700a22a:ABtmvHy749rZ4CG_u-cYWske0LFdl3jZQnPlaMlfCGbbE='],
 anxi25:['Anxi','2026-08-25','x:6a8d59be000000003300aa6a:ABg_ulZNUdo8-qMO4NJj5gVqwL1Fno1PgEQJj8p19lKeI='],
 amin:['Afghan Amin travels','2024-12-04','x:674fdf1f0000000002038e86:ABoQtDjx0HqHMk_HnhtTHNhVRYRJNIfmjmdG34usqFcBs='],
-qyf:['qyf','2026-05-01','x:69f575e1000000003501ec82:ABobTb5dof5czLl_N12wAp3Cnl0aLswJHTvU0XOoDIQtU='],
-jie:['我是你流氓姐姐','2024-11-20','x:673c8af50000000002038894:ABuE-SrZVXKStj8Vg3kWEAnSHrQIIU8MmAWUQrsbgp5H0='],
+qyf:['qyf','2026-05-02','x:69f575e1000000003501ec82:ABobTb5dof5czLl_N12wAp3Cnl0aLswJHTvU0XOoDIQtU='],
+jie:['我是你流氓姐姐','2024-11-19','x:673c8af50000000002038894:ABuE-SrZVXKStj8Vg3kWEAnSHrQIIU8MmAWUQrsbgp5H0='],
 mao:['毛叔 Maoshu','2026-09-24','y:pUILr_vFXDU'],
 dev11:['Life of Dev','2026-12-11','y:KlJOXwUYf0I'],
 dev15:['Life of Dev','2026-12-15','y:2aetLHxuyf4'],
