@@ -131,7 +131,7 @@ function login(code){
   f.onsubmit=async e=>{
     e.preventDefault();bt.disabled=true;er.textContent='';
     try{
-      const r=await api('/login',{body:code?{code:code,password:f.password.value}:{password:f.password.value},pub:1});put('afg.k',r.token);
+      const r=await api('/login',{body:code?{code:code,password:f.password.value}:{password:f.password.value},pub:1});put('afg.k',r.token);put('afg.off',null);   // 站主這支手機改用「是我」排除；留著「不要記錄我」的話每次還是會算一次
       // 這個瀏覽器是站主自己：給它編號並標記，之後不計入
       let v=get('afg.v');if(!v||!v.id){v={id:'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,14),fa:Date.now(),n:0};put('afg.v',v);}
       await api('/own',{body:{vid:v.id}}).catch(()=>{});close(owner);
