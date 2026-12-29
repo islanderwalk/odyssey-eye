@@ -28,6 +28,7 @@ function link(){const q=new URLSearchParams();q.set('d',F.d);Object.keys(DIM).co
 const save=()=>{try{history.replaceState(history.state,'',location.pathname+location.search+link());}catch(e){}};
 
 /* ── 資料 ── */
+const isNew=r=>r.path&&r.v===2;
 function stops(path){const o=[];let m=null;(path||[]).forEach(p=>{const n=p[0];if(/^map:/.test(n)){if(m===null||n===m){m=n;return;}m=n;}if(o[o.length-1]!==n)o.push(n);});return o;}
 async function load(days){
   const j=await S.api('/stats?view=sessions&hide=&days='+days);
@@ -37,7 +38,7 @@ const ok=(r,skip)=>(r.kind==='visitor'||F.kind.indexOf(r.kind)>=0)&&Object.keys(
 function span(){const n=Date.now(),a=F.d?D0(n)-(F.d-1)*DAY:Math.min(D0(meta.since||n),D0(n));return [a,n+6e4];}
 const inSpan=(a,b,skip)=>rows.filter(r=>r.t0>=a&&r.t0<b&&ok(r,skip));
 function agg(R){
-  const st=R.filter(r=>r.ms>0).map(r=>r.ms),v=new Set(),v2=new Set(),again=new Set(),deep=R.filter(r=>r.path);R.forEach(r=>{if(!r.vid)return;v.add(r.vid);if(r.v===2){v2.add(r.vid);if(r.n>1)again.add(r.vid);}});
+  const st=R.filter(r=>r.ms>0).map(r=>r.ms),v=new Set(),v2=new Set(),again=new Set(),deep=R.filter(isNew);R.forEach(r=>{if(!r.vid)return;v.add(r.vid);if(r.v===2){v2.add(r.vid);if(r.n>1)again.add(r.vid);}});
   return {visits:R.length,visitors:v.size||(R.length?null:0),ret:v2.size?again.size/v2.size*100:null,stay:avg(st),nodes:avg(deep.map(r=>r.st.length)),deep:deep.length};
 }
 const tally=(R,g)=>{const m=new Map();R.forEach(r=>{const k=g(r);if(k!=null&&k!=='')m.set(k,(m.get(k)||0)+1);});return Array.from(m).sort((a,b)=>b[1]-a[1]);};
@@ -58,12 +59,12 @@ function head(R){
 /* 很像站主自己的來訪：先比「和手上這支同一種螢幕」，少見的尺寸就夠認人；常見尺寸要再加上同時區、同電信商 */
 const COMMON=['375×667','375×812','390×844','393×852','402×874','414×896','428×926','430×932','440×956','420×912','360×800','412×915','393×873','1920×1080'],MYDEV=/iPhone|iPad/.test(navigator.userAgent)?'ios':/Android/.test(navigator.userAgent)?'android':'desktop',MYSCR=screen.width+'×'+screen.height;
 function twins(){
-  const no=S.get('afg.notme')||[],V=rows.filter(r=>r.kind==='visitor'),m={},me=V.filter(r=>r.dev===MYDEV&&scr(r)===MYSCR);if(me.length>=3&&COMMON.indexOf(MYSCR)<0&&no.indexOf('mine')<0)return ['mine',me];
-  V.forEach(r=>{const k=[r.dev,scr(r)||'',r.tz||'',r.org||''].join('|');(m[k]=m[k]||[]).push(r);});return Object.keys(m).filter(k=>m[k].length>=8&&m[k].length>=rows.length*.15&&no.indexOf(k)<0).map(k=>[k,m[k]]).sort((a,b)=>b[1].length-a[1].length)[0];
+  const no=S.get('afg.notme')||[],V=rows.filter(r=>r.kind==='visitor'),m={},L0=navigator.language,me=V.filter(r=>r.dev===MYDEV&&scr(r)===MYSCR&&(!r.lang||r.lang===L0));if(me.length>=3&&COMMON.indexOf(MYSCR)<0&&no.indexOf('mine')<0)return ['mine',me];
+  V.forEach(r=>{const k=[r.dev,scr(r)||'',r.lang||''].concat(scr(r)&&COMMON.indexOf(scr(r))<0?[]:[r.tz||'',r.org||'']).join('|');(m[k]=m[k]||[]).push(r);});return Object.keys(m).filter(k=>m[k].length>=8&&m[k].length>=rows.length*.15&&no.indexOf(k)<0).map(k=>[k,m[k]]).sort((a,b)=>b[1].length-a[1].length)[0];
 }
 function mine(){
-  const t=twins();if(!t)return '';const r=t[1][0],own=t[0]==='mine';
-  return '<div class="sx-card" style="margin-top:12px;flex:none"><b>這 '+t[1].length+' 次是你自己嗎？</b><p style="margin:5px 0 0;font-size:13.5px;color:var(--muted)">'+(own?'螢幕和你手上這支一樣，都是 '+MYSCR+'，這個尺寸很少見。':'同一種手機、同一個地方：'+[devName(r.dev),scr(r),r.tz,r.org&&r.org+(r.dc?'（機房，多半是 VPN）':'')].filter(Boolean).map(esc).join('・')+'。')+'排除後，公開頁的總數也會跟著變少，之後隨時可以加回來。</p><div class="sx-row"><button type="button" class="sx-btn pri" data-a="me" data-v="'+esc(t[0])+'">是我，不要算</button><button type="button" class="sx-btn" data-a="notme" data-v="'+esc(t[0])+'">不是我</button></div></div>';
+  const t=twins();if(!t)return '';const r=t[1][0],own=t[0]==='mine',pl=tally(t[1],x=>x.city||x.cc),rare=scr(r)&&COMMON.indexOf(scr(r))<0;
+  return '<div class="sx-card" style="margin-top:12px;flex:none"><b>這 '+t[1].length+' 次是你自己嗎？</b><p style="margin:5px 0 0;font-size:13.5px;color:var(--muted)">'+(own?'螢幕和你手上這支一樣，都是 '+MYSCR+'，語言也一樣，這個尺寸很少見。':'同一種手機：'+[devName(r.dev),scr(r),r.lang&&langName(r.lang)].concat(rare?[]:[r.tz,r.org]).filter(Boolean).map(esc).join('・')+(rare?'，這個螢幕尺寸很少見。':'。'))+'打開的地方：'+pl.slice(0,5).map(x=>esc(x[0])+' '+x[1]).join('、')+(pl.length>5?' 等':'')+'。'+'排除後，公開頁的總數也會跟著變少，之後隨時可以加回來。</p><div class="sx-row"><button type="button" class="sx-btn pri" data-a="me" data-v="'+esc(t[0])+'">是我，不要算</button><button type="button" class="sx-btn" data-a="notme" data-v="'+esc(t[0])+'">不是我</button></div></div>';
 }
 function kpis(R,P){
   const a=agg(R),b=agg(P),n=Date.now(),t=D0(n),T=inSpan(t,n+6e4).length,Y=inSpan(t-DAY,n-DAY).length,all=rows.filter(r=>ok(r)).length;
@@ -113,27 +114,27 @@ function flow(Q,W){
   return '<svg viewBox="0 0 '+W+' '+(Y[3]+HH[3]+2)+'" role="img" aria-label="路徑流向圖">'+g+b+'</svg>';
 }
 function pathPart(R){
-  const Q=R.filter(r=>r.path),old=R.length-Q.length,since=md(day(meta.deepSince||Date.now())),note='<p class="sx-note">路徑從 '+since+' 起收集'+(old?'；這段時間另有 '+num(old)+' 次舊紀錄沒有路徑（未收集）':'')+'。</p>';
-  if(!Q.length)return sect('path','大家怎麼走','',empty('這個範圍還沒有路徑資料，新訪客一進來就會出現。')+note);
-  const first=tally(Q.filter(r=>r.st.length),r=>r.st[0])[0],none=Q.filter(r=>!r.st.length).length,ex=tally(Q,r=>r.exit)[0],src=tally(Q,r=>r.src||'direct'),n=k=>Q.filter(k).length,
-    say=(first?'最多人第一個打開'+bold('「'+esc(name(first[0]))+'」')+'（'+first[1]+' 次）':'還沒有人打開任何一站')+'，'+pct(none,Q.length)+' 只看了地圖就走。',steps=[['進站',Q.length],['動手點過',n(r=>r.flags&15)],['打開過點位',n(r=>r.flags&2)],['複製或點外部連結',n(r=>r.flags&2&&r.flags&4)]];
+  const Q=R.filter(r=>r.path),Z=Q.filter(isNew),old=R.length-Q.length,since=md(day(meta.deepSince||Date.now())),mix=Q.length-Z.length,note='<p class="sx-note">'+(mix?num(mix)+' 次是 '+since+' 以前的舊紀錄，路徑由點擊順序排出來，沒有每一站停多久':'完整路徑從 '+since+' 起收集')+(old?'；另有 '+num(old)+' 次舊紀錄沒有路徑（未收集）':'')+'。</p>',me=rows.filter(r=>r.kind==='owner'&&r.st.length).length;
+  if(!Q.length)return sect('path','大家怎麼走','',empty('還沒有別人的路徑，新訪客一進來就會出現。',me&&F.kind.indexOf('owner')<0?'<div style="margin-top:12px"><button type="button" class="sx-btn" data-a="fkind" data-v="owner">先看我自己的 '+me+' 次</button></div>':'')+note);
+  const first=tally(Q.filter(r=>r.st.length),r=>r.st[0])[0],none=Z.filter(r=>!r.st.length).length,ex=tally(Q,r=>r.exit)[0],src=tally(Q,r=>r.src||'direct'),n=k=>Z.filter(k).length,
+    say=(first?'最多人第一個打開'+bold('「'+esc(name(first[0]))+'」')+'（'+first[1]+' 次）':'還沒有人打開任何一站')+(Z.length?'，'+pct(none,Z.length)+' 只看了地圖就走':'')+'。',steps=[['進站',Z.length],['動手點過',n(r=>r.flags&15)],['打開過點位',n(r=>r.flags&2)],['複製或點外部連結',n(r=>r.flags&2&&r.flags&4)]];
   const rt=tally(Q.filter(r=>r.st.length>1),r=>[r.src||'direct'].concat(r.st.slice(0,5)).join('>')).filter(x=>x[1]>1).slice(0,more.route?12:4),tags=tally([].concat.apply([],Q.map(r=>Array.from(new Set(r.st)))),x=>x).slice(0,more.tags?40:9);
   return sect('path','大家怎麼走',say,'<div class="sx-key" style="margin-bottom:8px">'+src.map(s=>'<span><i class="q" style="background:'+srcCol(s[0])+'"></i>'+esc(srcName(s[0]))+' '+s[1]+'</span>').join('')+'</div><div class="sx-flow" id="sx-flow"></div>'
     +'<h4 style="margin:16px 0 8px;font-size:14px">點一站，看停多久、接著去哪</h4><div class="sx-tags">'+tags.map(x=>'<button type="button" class="sx-tag" data-a="node" data-v="'+esc(x[0])+'">'+esc(name(x[0]))+' <em>'+x[1]+'</em></button>').join('')+(tags.length>=9&&!more.tags?'<button type="button" class="sx-tag" data-a="more" data-v="tags">全部…</button>':'')+'</div>'
-    +'<h4 style="margin:22px 0 4px;font-size:14px">走到哪一步</h4>'+steps.map((s,i)=>'<div class="sx-step"><span>'+s[0]+'</span><span><b>'+s[1]+'</b> <em>'+pct(s[1],Q.length)+(i&&steps[i-1][1]>s[1]?'・少 '+(steps[i-1][1]-s[1]):'')+'</em></span><span class="br"><i style="width:'+Math.max(1,s[1]/Q.length*100)+'%;opacity:'+(1-i*.16)+'"></i></span></div>').join('')
+    +(Z.length?'<h4 style="margin:22px 0 4px;font-size:14px">走到哪一步</h4>'+steps.map((s,i)=>'<div class="sx-step"><span>'+s[0]+'</span><span><b>'+s[1]+'</b> <em>'+pct(s[1],Z.length)+(i&&steps[i-1][1]>s[1]?'・少 '+(steps[i-1][1]-s[1]):'')+'</em></span><span class="br"><i style="width:'+Math.max(1,s[1]/Z.length*100)+'%;opacity:'+(1-i*.16)+'"></i></span></div>').join(''):'')
     +(rt.length?'<h4 style="margin:22px 0 2px;font-size:14px">最多人走的路線</h4>'+rt.map(x=>'<div class="sx-route"><span class="p">'+x[0].split('>').map((k,i)=>(i?'<s>→</s>':'')+'<span>'+esc(i?name(k):srcName(k))+'</span>').join('')+'</span><span class="m">'+x[1]+' 次</span></div>').join(''):'')+note);
 }
 /* 每個節點：打開幾次、停多久、最後停在這裡的比例 */
 function nodes(Q){
-  const m={};Q.forEach(r=>{const s=new Set();r.path.forEach(p=>{const o=m[p[0]]=m[p[0]]||{k:p[0],n:0,s:0,ms:0,x:0};o.n++;o.ms+=p[1];if(!s.has(p[0])){s.add(p[0]);o.s++;}});if(r.exit&&m[r.exit])m[r.exit].x++;});
-  return Object.keys(m).map(k=>{const o=m[k];o.avg=o.ms/o.n;o.out=o.x/o.s*100;return o;});
+  const m={};Q.forEach(r=>{const s=new Set();r.path.forEach(p=>{const o=m[p[0]]=m[p[0]]||{k:p[0],n:0,s:0,ms:0,t:0,z:0,x:0};o.n++;if(p[1]!=null){o.ms+=p[1];o.t++;}if(!s.has(p[0])){s.add(p[0]);o.s++;if(r.v===2)o.z++;}});if(r.v===2&&r.exit&&m[r.exit])m[r.exit].x++;});
+  return Object.keys(m).map(k=>{const o=m[k];o.avg=o.t?o.ms/o.t:null;o.out=o.z?o.x/o.z*100:null;return o;});
 }
 function spotPart(R){
-  const Q=R.filter(r=>r.path),all=nodes(Q),is={sight:/^sight:/,trip:/^(transport|hotel):/,page:/^(sec|map):/}[nt],l=all.filter(o=>is.test(o.k)),by={n:o=>o.s,avg:o=>o.avg,out:o=>o.out}[ns],fm={n:o=>num(o.s)+' 次',avg:o=>stay(o.avg),out:o=>Math.round(o.out)+'%'};
-  l.sort((a,b)=>by(b)-by(a)||b.s-a.s);const max=Math.max.apply(null,l.map(by).concat(1e-9)),top=l.slice(0,more.spot?99:8),never=nt==='page'?[]:A.ids.filter(k=>is.test(k)&&!l.some(o=>o.k===k)),best=all.filter(o=>/^sight:/.test(o.k)).sort((a,b)=>b.s-a.s)[0],long=all.filter(o=>/^sight:/.test(o.k)&&o.s>=3).sort((a,b)=>b.avg-a.avg)[0];
+  const Q=R.filter(r=>r.path),all=nodes(Q),is={sight:/^sight:/,trip:/^(transport|hotel):/,page:/^(sec|map):/}[nt],seen=all.filter(o=>is.test(o.k)),by={n:o=>o.s,avg:o=>o.avg,out:o=>o.out}[ns],fm={n:o=>num(o.s)+' 次',avg:o=>stay(o.avg),out:o=>Math.round(o.out)+'%'},l=seen.filter(o=>by(o)!=null);
+  l.sort((a,b)=>by(b)-by(a)||b.s-a.s);const max=Math.max.apply(null,l.map(by).concat(1e-9)),top=l.slice(0,more.spot?99:8),never=nt==='page'?[]:A.ids.filter(k=>k!=='sight:kabul'&&is.test(k)&&!seen.some(o=>o.k===k)),best=all.filter(o=>/^sight:/.test(o.k)).sort((a,b)=>b.s-a.s)[0],long=all.filter(o=>/^sight:/.test(o.k)&&o.t>=3).sort((a,b)=>b.avg-a.avg)[0];
   return sect('spot','哪些地方最多人看',best?bold(esc(name(best.k)))+' 最多人看'+(long?'；停最久的是 '+bold(esc(name(long.k)))+'，平均 '+stay(long.avg):'')+'。':'',
     seg('nt',[['sight','景點'],['trip','交通住宿'],['page','頁面區塊']],nt)+'<div style="height:8px"></div>'+seg('ns',[['n','多少人次'],['avg','停多久'],['out','從這裡離開']],ns)
-    +(top.length?'<ul class="sx-list" style="margin-top:8px">'+top.map(o=>{const i=A.idx(o.k),t=i>=0&&A.thumb(i);return row({img:t||'',ic:t?'':/^map:/.test(o.k)?'🗺️':/^sec:/.test(o.k)?'📄':'📍',name:esc(name(o.k)),val:fm[ns](o),sub:ns==='n'?'平均停 '+stay(o.avg).replace(/<\/?small>/g,''):o.s+' 次來訪看過',pct:by(o)/max*100,act:'data-a="node" data-v="'+esc(o.k)+'"'});}).join('')+'</ul>':empty('這個範圍還沒有資料。'))
+    +(top.length?'<ul class="sx-list" style="margin-top:8px">'+top.map(o=>{const i=A.idx(o.k),t=i>=0&&A.thumb(i);return row({img:t||'',ic:t?'':/^map:/.test(o.k)?'🗺️':/^sec:/.test(o.k)?'📄':'📍',name:esc(name(o.k)),val:fm[ns](o),sub:ns==='n'?(o.avg==null?'停多久未收集':'平均停 '+stay(o.avg).replace(/<\/?small>/g,'')):o.s+' 次來訪看過',pct:by(o)/max*100,act:'data-a="node" data-v="'+esc(o.k)+'"'});}).join('')+'</ul>':empty(seen.length?'舊紀錄沒有這個數字，從 '+md(day(meta.deepSince||Date.now()))+' 起收集。':'這個範圍還沒有資料。'))
     +'<div class="sx-row">'+(l.length>8&&!more.spot?'<button type="button" class="sx-btn" data-a="more" data-v="spot">看全部 '+l.length+' 個</button>':'')+'<button type="button" class="sx-btn" data-a="heat">在地圖上看大家點哪裡</button></div>'
     +(never.length&&top.length?fold('never','還沒有人看過的 '+never.length+' 個','<p class="sx-note" style="margin:0 0 6px">'+never.map(k=>esc(name(k))).join('、')+'</p>'):''));
 }
@@ -145,7 +146,7 @@ function ring(l,total,cn,lab,act,mid2){
 }
 function fromPart(R){
   const l=tally(R,DIM.src[1]);if(!l.length)return sect('from','從哪裡點進來','',empty('這個範圍沒有來訪。'));
-  const q=l.slice(0,6).map(x=>{const X=R.filter(r=>DIM.src[1](r)===x[0]),Y=X.filter(r=>r.path),a=agg(X);return {k:x[0],n:x[1],stay:a.stay,st:a.nodes,see:Y.length?Y.filter(r=>r.flags&2).length/Y.length*100:null,out:Y.length?Y.filter(r=>r.flags&4).length/Y.length*100:null};}),good=q.filter(x=>x.n>=5&&x.stay).sort((a,b)=>b.stay-a.stay)[0];
+  const q=l.slice(0,6).map(x=>{const X=R.filter(r=>DIM.src[1](r)===x[0]),Y=X.filter(isNew),a=agg(X);return {k:x[0],n:x[1],stay:a.stay,st:a.nodes,see:Y.length?Y.filter(r=>r.flags&2).length/Y.length*100:null,out:Y.length?Y.filter(r=>r.flags&4).length/Y.length*100:null};}),good=q.filter(x=>x.n>=5&&x.stay).sort((a,b)=>b.stay-a.stay)[0];
   return sect('from','從哪裡點進來',good&&q.length>1?bold(esc(srcName(good.k)))+' 來的人看最久，平均 '+stay(good.stay)+'。':'',ring(l,R.length,srcCol,srcName,'src')
     +'<div style="overflow-x:auto;margin-top:14px"><table class="sx-tb"><thead><tr><th>來源</th><th>停留</th><th>站數</th><th>看點位</th><th>外連</th></tr></thead><tbody>'+q.map(x=>'<tr data-a="dim" data-k="src" data-v="'+esc(x.k)+'"><th>'+esc(srcName(x.k))+'</th><td>'+(x.stay==null?na:stay(x.stay))+'</td><td>'+(x.st==null?na:Math.round(x.st*10)/10)+'</td><td>'+(x.see==null?na:Math.round(x.see)+'%')+'</td><td>'+(x.out==null?na:Math.round(x.out)+'%')+'</td></tr>').join('')+'</tbody></table></div>'
     +'<h4 style="margin:20px 0 4px;font-size:14px">做一條分得出來源的連結</h4><p class="sx-note" style="margin:0 0 8px">貼在不同地方就用不同連結，之後這裡會分開算。點一下複製。</p><div class="sx-tags">'+['bio','story','post','whatsapp'].map(k=>'<button type="button" class="sx-tag" data-a="mk" data-v="'+k+'"><i style="background:'+srcCol(k)+'"></i>'+srcName(k)+'</button>').join('')+'<button type="button" class="sx-tag" data-a="mkown">自己取名…</button></div>');
@@ -221,10 +222,10 @@ async function errors(){
 }
 /* 每 15 秒問一次有沒有新動作；區塊收起或切走就不問 */
 async function poll(){
-  const el=root&&root.querySelector('#sx-live');if(!el||document.hidden||!document.getElementById('stats').classList.contains('open')||S.shown())return;
+  const el=root&&root.querySelector('#sx-live'),last=rows.find(r=>r.kind==='visitor');if(!el||document.hidden||!document.getElementById('stats').classList.contains('open')||S.shown())return;
   if(Date.now()-meta.now>6e5&&!busy){loaded=0;return apply();}
   try{const j=await S.api(logQs({view:'live',limit:40,after:LG.last||Date.now()-6e4,from:''}));const f=j.rows.filter(e=>!LG.rows.some(o=>o.sid===e.sid&&o.seq===e.seq)),nv=new Set(f.filter(e=>!rows.some(r=>r.id===e.sid)).map(e=>e.sid)).size;LG.last=j.now||LG.last;
-    el.innerHTML='<span class="sx-dot'+(j.online?' on':'')+'"></span><span>'+(j.online?bold(j.online+' 人')+' 正在看':'現在沒有人在看')+'</span>'+(rows.length?'<span>・最近一次 '+ago(rows[0].t0)+'</span>':'')+(nv?' <button type="button" class="sx-chip" data-a="reload">'+nv+' 次新來訪，更新數字</button>':'');
+    el.innerHTML='<span class="sx-dot'+(j.online?' on':'')+'"></span><span>'+(j.online?bold(j.online+' 人')+' 正在看':'現在沒有人在看')+'</span>'+(last?'<span>・最近一次 '+ago(last.t0)+'</span>':'')+(nv?' <button type="button" class="sx-chip" data-a="reload">'+nv+' 次新來訪，更新數字</button>':'');
     if(f.length&&!LG.err){f.forEach(e=>{e.fresh=1;});LG.rows=f.concat(LG.rows).slice(0,400);drawLog();}}catch(e){if(e.status===401)S.signout(1);}
 }
 /* 匯出：在 App 內建瀏覽器裡直接下載常常沒反應，能分享就開分享選單 */
@@ -248,7 +249,7 @@ const mini=a=>'<div class="sx-mini">'+a.map(x=>'<div><span>'+x[0]+'</span><b>'+x
 function nodeSheet(k,bk){
   const R=cur().filter(r=>r.path),Q=R.filter(r=>r.path.some(p=>p[0]===k)),o=nodes(Q).find(x=>x.k===k),i=A.idx(k);if(!o)return S.sheet(esc(name(k)),empty('這個範圍沒有人打開過。'),{back:bk});
   const nx=tally([].concat.apply([],Q.map(r=>r.st.map((n,j)=>n===k?(r.st[j+1]||'-end'):null).filter(Boolean))),x=>x),pv=tally([].concat.apply([],Q.map(r=>r.st.map((n,j)=>n===k?(j?r.st[j-1]:'src:'+(r.src||'direct')):null).filter(Boolean))),x=>x),co=tally([].concat.apply([],Q.map(r=>Array.from(new Set(r.path.map(p=>p[0]))).filter(n=>n!==k&&/^(sight|hotel|transport):/.test(n)))),x=>x).filter(x=>x[1]>1),lab=x=>x.indexOf('src:')===0?'從 '+srcName(x.slice(4))+' 進來就看這裡':name(x),th=i>=0&&A.thumb(i);
-  S.sheet(esc(name(k)),(th?'<img src="'+th+'" alt="" style="float:right;width:64px;height:64px;border-radius:12px;object-fit:cover;margin:0 0 8px 12px">':'')+'<p style="margin:0 0 10px;color:var(--muted)">'+Q.length+' 次來訪看過這裡，佔 '+pct(Q.length,R.length)+'。</p><div style="clear:both"></div>'+mini([['打開',o.n+' 次'],['平均停留',stay(o.avg)],['從這裡離開',Math.round(o.out)+'%']])
+  S.sheet(esc(name(k)),(th?'<img src="'+th+'" alt="" style="float:right;width:64px;height:64px;border-radius:12px;object-fit:cover;margin:0 0 8px 12px">':'')+'<p style="margin:0 0 10px;color:var(--muted)">'+Q.length+' 次來訪看過這裡，佔 '+pct(Q.length,R.length)+'。</p><div style="clear:both"></div>'+mini([['打開',o.n+' 次'],['平均停留',o.avg==null?na:stay(o.avg)],['從這裡離開',o.out==null?na:Math.round(o.out)+'%']])
     +'<h4>接著去哪</h4>'+(nx.length?bars(nx,nx.reduce((a,x)=>a+x[1],0),'node',lab,6):empty('沒有資料'))+'<h4>從哪裡過來</h4>'+(pv.length?bars(pv,pv.reduce((a,x)=>a+x[1],0),'node',lab,5):empty('沒有資料'))+(co.length?'<h4>看了這裡的人也看</h4>'+bars(co,Q.length,'node',name,5):'')
     +'<div class="sx-row">'+(i>=0?'<button type="button" class="sx-btn pri" data-a="goto" data-v="'+i+'">在地圖上打開</button>':'')+'<button type="button" class="sx-btn" data-a="only" data-k="node" data-v="'+esc(k)+'">只看看過這裡的人</button></div>',{back:bk});
 }
@@ -267,7 +268,7 @@ async function whoSheet(v,bk){
     +'<div class="sx-row"><button type="button" class="sx-btn" data-a="own" data-v="'+esc(v)+'" data-on="'+(own?0:1)+'">'+(own?'不是我，重新計入':'這是我自己，不要算')+'</button></div>',{back:bk});
 }
 function line(s,E,i){
-  if(!s.path)return E.length?'<ol class="sx-tl">'+E.map(e=>'<li><b>'+esc(what(e))+'</b><small>'+hms(e.ts)+'</small></li>').join('')+'</ol><p class="sx-note">舊紀錄只有點擊，沒有每一站停多久。</p>':'<p class="sx-note">舊紀錄，沒有收集路徑。</p>';const o=[],ex={};E.forEach(e=>{if(e.type==='node_exit')(ex[e.node]=ex[e.node]||[]).push(e.ms);});const sk={node_exit:1,node_enter:1,marker_tap:1,map_tap:1};
+  if(s.v===1)return E.length?'<ol class="sx-tl">'+E.map(e=>'<li><b>'+esc(what(e))+'</b><small>'+hms(e.ts)+'</small></li>').join('')+'</ol><p class="sx-note">舊紀錄只有點擊，沒有每一站停多久。</p>'+((s.path||[]).some(p=>A.idx(p[0])>=0)?'<button type="button" class="sx-btn" data-a="play" data-v="'+i+'" style="margin-top:8px">在地圖上重播這一趟</button>':''):'<p class="sx-note">舊紀錄，沒有收集路徑。</p>';const o=[],ex={};E.forEach(e=>{if(e.type==='node_exit')(ex[e.node]=ex[e.node]||[]).push(e.ms);});const sk={node_exit:1,node_enter:1,marker_tap:1,map_tap:1};
   E.forEach(e=>{if(e.type==='node_enter'){const m=ex[e.node]&&ex[e.node].shift();o.push('<li><b>'+esc(name(e.node))+'</b><small>'+hms(e.ts)+(m==null?'':'・停 '+stay(m).replace(/<\/?small>/g,''))+'</small></li>');}else if(!sk[e.type]&&!(e.type==='node_click'&&A.idx(e.node)>=0))o.push('<li class="s">'+esc(what(e))+' <small>'+hms(e.ts)+'</small></li>');});
   if(!o.length)s.path.forEach(p=>o.push('<li><b>'+esc(name(p[0]))+'</b><small>停 '+stay(p[1]).replace(/<\/?small>/g,'')+'</small></li>'));
   return '<ol class="sx-tl">'+o.join('')+'<li class="s">離開'+(s.exit?'，最後停在 '+esc(name(s.exit)):'')+' <small>'+hms(s.t1)+'</small></li></ol><button type="button" class="sx-btn" data-a="play" data-v="'+i+'" style="margin-top:8px">在地圖上重播這一趟</button>';
@@ -294,7 +295,7 @@ async function play(s){
   for(let i=0;i<T&&!me.off;i++){
     const n=P[i][0],k=A.idx(n),kd=k>=0&&A.kind(k);let to=SCOPE[n]||(kd==='city'?(A.scope()==='city'?'city':scope==='city'?'city':A.scope()):null);if(k>=0&&kd!=='city'&&A.scope()==='city')to='north';if(k>=0&&(k===38||k===39)&&A.scope()!=='tj'&&A.scope()!=='full')to='tj';
     if(to&&to!==A.scope()){A.setScope(to);trail=[];layer().innerHTML='';await wait(S.still()?30:430);}scope=A.scope();if(me.off)return;
-    bar(esc(name(n)),'第 '+(i+1)+'／'+T+' 站・停 '+stay(P[i][1]).replace(/<\/?small>/g,'')+'・'+esc(srcName(s.src||'direct'))+' 進來');
+    bar(esc(name(n)),'第 '+(i+1)+'／'+T+' 站'+(P[i][1]==null?'':'・停 '+stay(P[i][1]).replace(/<\/?small>/g,''))+'・'+esc(srcName(s.src||'direct'))+' 進來');
     const xy=k>=0&&spot(k),g=layer();if(xy){const last=trail[trail.length-1];trail.push(xy);
       g.innerHTML=trail.map((p,j)=>j?'<path d="M'+trail[j-1]+'L'+p+'" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none" opacity="'+(j===trail.length-1?1:.45)+'"'+(j===trail.length-1&&!S.still()?' stroke-dasharray="900" stroke-dashoffset="900"><animate attributeName="stroke-dashoffset" from="900" to="0" dur=".9s" fill="freeze"/></path>':'/>'):'').join('')+trail.map((p,j)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="11" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/><text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-accent)">'+(j+1)+'</text>').join('')+'<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="16" fill="none" stroke="var(--accent)" stroke-width="2.5">'+(S.still()?'':'<animate attributeName="r" values="12;24" dur="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1s" repeatCount="indefinite"/>')+'</circle>';}
     await wait(Math.min(2600,900+Math.log1p(P[i][1]/1000)*320));

@@ -50,6 +50,8 @@ main{max-width:640px;margin:0 auto}
   font-size:14.5px;line-height:1.6;
 }
 .jsalert b{color:#b45309}
+.jsalert .reload{display:block;margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#b45309;color:#fff;font:inherit;font-weight:700}
+.is-wait{opacity:.5;transition:opacity .15s}
 .jsalert .en{display:block;margin-top:6px;font-size:13px;color:#7c2d12}
 @media (prefers-color-scheme: dark){
   .jsalert{background:#2a1a08;color:#ffedd5}
@@ -1143,13 +1145,22 @@ html[lang="ur"] .card .hist p{line-height:2}
 <div id="jsalert" class="jsalert" hidden data-no-i18n><b>按鈕沒反應？</b>你現在是在檔案預覽裡打開的，預覽不執行程式，所以語言、地圖、複製按鈕都不會動。請先把這個檔案下載到手機，再用 <b>Safari（iPhone）或瀏覽器</b>開啟它，全部按鈕就會正常，離線也能用。下面的電話與 WhatsApp 連結在預覽裡也能直接點。<span class="en">Buttons not responding? This is a file preview, which does not run scripts. Download this file and open it in Safari or a browser — every button will work, offline too.</span></div>
 <noscript><div class="jsalert" data-no-i18n><b>按鈕沒反應？</b>你現在是在檔案預覽裡打開的，預覽不執行程式，所以語言、地圖、複製按鈕都不會動。請先把這個檔案下載到手機，再用 <b>Safari（iPhone）或瀏覽器</b>開啟它，全部按鈕就會正常，離線也能用。下面的電話與 WhatsApp 連結在預覽裡也能直接點。<span class="en">Buttons not responding? This is a file preview, which does not run scripts. Download this file and open it in Safari or a browser — every button will work, offline too.</span></div></noscript>
 <script>
-/* 看門狗：主腳本若沒跑完（預覽擋程式、檔案太大解析失敗），6 秒後顯示上方提示 */
-setTimeout(function(){
-  if(!window.__afgReady){
-    var a=document.getElementById('jsalert');
-    if(a)a.hidden=false;
-  }
-},6000);
+/* 這頁在網站上打開（http/https）時，網路再慢也不跳「檔案預覽」的提示；那段只給存成檔案來看的人。
+   程式還在下載時點的按鈕先記住，載好立刻補做，不會白點 */
+(function(){
+  var web=/^https?:$/.test(location.protocol),q=null;
+  function box(){return document.getElementById('jsalert');}
+  if(!web)setTimeout(function(){if(!window.__afgReady&&box())box().hidden=false;},6000);
+  else addEventListener('load',function(){setTimeout(function(){
+    if(window.__afgReady||!box())return;
+    box().innerHTML='<b>沒有載完整 Not fully loaded</b><button type="button" class="reload" onclick="location.reload()">重新整理 Reload</button>';box().hidden=false;
+  },2500);});
+  document.addEventListener('click',function(e){
+    if(window.__afgReady||!e.target.closest)return;var b=e.target.closest('button:not(.reload),[data-i]');if(!b)return;
+    if(q)q.classList.remove('is-wait');q=b;b.classList.add('is-wait');
+  },true);
+  window.__afgFlush=function(){if(!q)return;var b=q;q=null;b.classList.remove('is-wait');if(b.click)b.click();else b.dispatchEvent(new MouseEvent('click',{bubbles:true}));};
+})();
 </script>
 <nav class="langbar" id="langbar" data-no-i18n aria-label="語言">
   <button type="button" data-setlang="zh" aria-pressed="true">中文</button>
@@ -2625,7 +2636,7 @@ window.AFG={
   ids:["sight:kunduz-permit","sight:blue-mosque","sight:no-gumbad","sight:takht-e-rostam","sight:surkh-kotal","sight:kabul","sight:bamiyan-buddhas","sight:band-e-amir","sight:herat","sight:ghazni-minarets","sight:chil-zina","sight:bimaran-stupa","transport:shir-khan-bandar","transport:taxi-border-kunduz","transport:taxi-kunduz-kabul","sight:sakhi-shrine","sight:bird-market","sight:tv-hill","sight:babur-gardens","sight:soviet-mosaic","sight:national-museum","sight:tank-graveyard","sight:tepe-sardar","sight:shahr-e-gholghola","sight:gun-market","transport:taxi-mazar","transport:taxi-aybak","hotel:rahat","hotel:barat","hotel:walid","hotel:afghan-arya","hotel:spinzar","hotel:shahr","hotel:noor-band-qala","hotel:shahram","hotel:movafaq","hotel:herat-star","hotel:kunduz-five-star","transport:dushanbe-sakhovat","transport:panji-poyon","hotel:khyber","hotel:bamiyan-shahi","sight:darul-aman","sight:mine-museum","sight:jihad-museum","sight:tapa-shotor","sight:shewaki-stupa","sight:swimming-pool-hill","sight:nadir-shah-tomb","sight:timur-shah-tomb","sight:shah-do-shamshira","sight:soviet-silo","sight:telecom-tower","sight:chicken-street"],
   id:function(i){return this.ids[i]||null;},idx:function(n){return this.ids.indexOf(n);},
   name:function(i){return i===5?U('kabulCity'):title(i);},kind:kind,thumb:function(i){return THUMB.indexOf(i)>=0?'thumb/'+i+'.jpg':'';},
-  lang:function(){return LANG;},tr:tr,show:show,scope:function(){return mode;},setScope:setMode,box:box,ver:{"css":"c2b21a59","js":"390407bb","own":"16742a58"},
+  lang:function(){return LANG;},tr:tr,show:show,scope:function(){return mode;},setScope:setMode,box:box,ver:{"css":"c2b21a59","js":"390407bb","own":"87271f61"},
   pin:function(i){return mode==='city'&&isCity(i)?cpins.querySelector('.cp[data-i="'+i+'"]'):pts[i];},
   /* 螢幕位置 ↔ 地圖自己的座標：不同手機的點擊才能疊在同一張圖上比 */
   ctm:function(){return (mode==='city'?cm.querySelector('.cbase'):svg).getScreenCTM();},
@@ -2650,6 +2661,7 @@ window.AFG={
 window.__afgReady=true;
 var jsalert=document.getElementById('jsalert');
 if(jsalert)jsalert.hidden=true;
+if(window.__afgFlush)setTimeout(window.__afgFlush,0);
 })();
 </script>
 <script src="track.js?v=d91aab4c" async fetchpriority="low"></script><script>(function(){var cache={};function loadImg(im){var p=im.getAttribute('data-img')||im.getAttribute('src');if(!p||!/^img\//.test(p)||im.dataset.loaded)return;im.dataset.loaded='1';if(!cache[p])cache[p]=fetch(p+'.txt').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});cache[p].then(function(b){var ext=p.split('.').pop();var mime=ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg';im.src='data:'+mime+';base64,'+b.trim();}).catch(function(){delete im.dataset.loaded;});}function scan(root){if(root.querySelectorAll)root.querySelectorAll('img[data-img],img[src^="img/"]').forEach(loadImg);if(root.tagName==='IMG')loadImg(root);}scan(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});});}).observe(document.body,{childList:true,subtree:true});})();</script></body>

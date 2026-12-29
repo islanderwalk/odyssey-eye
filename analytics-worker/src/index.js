@@ -182,7 +182,7 @@ async function owner(req, env, url) {
     if (p.get('after')) { w.push('e.ts>?'); a.push(num(p.get('after')) || 0); } else { w.push('e.ts>=?', 'e.ts<=?'); a.push(R.from, num(p.get('before')) || R.to); }
     const lim = int(p.get('limit') || 60, 1, 1000), skip = int(p.get('skip') || 0, 0, 1e5);
     const rows = await all(`SELECT e.ts,e.type,e.node,e.prev,e.ms,e.val,e.sid,e.seq,s.vid,s.cc,s.city,s.dev,s.model,s.src,s.ref,s.ip,s.org,s.kind,s.dc FROM events e JOIN sessions s ON s.id=e.sid WHERE ${w.join(' AND ')} ORDER BY e.ts DESC,e.seq DESC LIMIT ${lim} OFFSET ${skip}`, ...a);
-    const online = view === 'live' ? (await all(`SELECT count(DISTINCT vid) c FROM sessions WHERE t1>?1 AND kind NOT IN ('bot')`, Date.now() - 3e5))[0].c : undefined;
+    const online = view === 'live' ? (await all(`SELECT count(DISTINCT vid) c FROM sessions WHERE t1>?1 AND kind='visitor'`, Date.now() - 3e5))[0].c : undefined;
     return json(req, { now: Date.now(), online, rows });
   }
   const f = filters(p, ''), W = ['t0>=?', 't0<?', ...f.w].join(' AND '), A = [R.from, R.to, ...f.a], EV = `FROM events e JOIN sessions s ON s.id=e.sid WHERE s.t0>=? AND s.t0<? ${filters(p).w.map(x => 'AND ' + x).join(' ')}`;
