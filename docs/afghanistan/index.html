@@ -972,7 +972,7 @@ function draw(t){
   pic.style.transform='translate3d(-50%,'+(-23*q).toFixed(2)+'%,0) scale('+(1+.10*q).toFixed(3)+')';fig.style.opacity=Math.min(1,Math.max(0,(k-.03)/.16)).toFixed(3);
   say.style.transform='translate3d(0,'+(-m*.9).toFixed(1)+'px,0)';say.style.opacity=Math.max(0,1-k*3.6).toFixed(3);
   if(g){hems();g.uniform2f(U.R,W,H);g.uniform2f(U.M,mid,hh);g.uniform1f(U.T,still?0:(t-born)/1000);g.uniform1f(U.G,grip);g.uniform1f(U.X,fx);g.uniform1f(U.P,C.height);g.drawArrays(5,0,(K+1)*2);}
-  else C.style.transform='translate3d(0,'+(-m*1.04).toFixed(1)+'px,0)';
+  else C.style.transform='translate3d(0,'+(-Math.max(0,m)*1.04).toFixed(1)+'px,0)';
 }
 function step(dt){
   var go=state==='go',goal=go?H*1.35:want;
