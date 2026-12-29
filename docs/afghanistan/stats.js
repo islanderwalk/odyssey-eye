@@ -69,7 +69,7 @@ const row=o=>'<li><button type="button" class="sx-li'+(o.img||o.ic?' th':'')+'" 
   +'<span class="nm">'+o.name+(o.sub?'<small>'+o.sub+'</small>':'')+'</span><span class="vl">'+o.val+(o.more?'<small>'+o.more+'</small>':'')+'</span><span class="br"><i style="width:'+Math.max(1.5,o.pct)+'%'+(o.color?';background:'+o.color:'')+'"></i></span></button></li>';
 /* 數字跑上去：只在第一次出現時跑，系統關掉動畫就直接給結果 */
 function count(root){
-  if(still())return;root.querySelectorAll('[data-up]').forEach(el=>{const to=+el.getAttribute('data-up'),t0=performance.now();if(!(to>4))return;(function f(now){const p=Math.min(1,(now-t0)/620),e=1-Math.pow(1-p,3);el.textContent=num(to*e);if(p<1)requestAnimationFrame(f);})(t0);});
+  if(still())return;root.querySelectorAll('[data-up]').forEach(el=>{const to=+el.getAttribute('data-up'),t0=performance.now();if(!(to>4))return;(function f(now){const p=Math.max(0,Math.min(1,(now-t0)/620)),e=1-Math.pow(1-p,3);el.textContent=num(to*e);if(p<1)requestAnimationFrame(f);})(t0);});
 }
 
 /* ── 底部明細：手機返回鍵會先關它 ── */
