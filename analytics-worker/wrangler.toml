@@ -10,7 +10,7 @@ crons = ["10 20 * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "afghanistan-analytics-v2"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "7a21b4fb-5348-4f9b-89ee-79ce1015f24b"
 
 # 舊版統計的原始紀錄（2026-12-18 到 12-29），只讀
 [[durable_objects.bindings]]
