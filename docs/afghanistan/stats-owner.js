@@ -71,7 +71,7 @@ function kpis(R,P){
   return '<div class="sx-kpi">'+k('visits',a.visits,F.d?diff(a.visits,b.visits):'從 '+md(day(meta.since||n))+' 起',1)+k('today',T,T===Y?'和昨天同時一樣':'<span class="'+(T>Y?'sx-up':'sx-down')+'">'+(T>Y?'▲':'▼')+' '+Math.abs(T-Y)+'</span> 比昨天同時',1)+k('visitors',a.visitors,diff(a.visitors,b.visitors),1)+k('ret',a.ret,diff(a.ret,b.ret,1))+k('stay',a.stay,diff(a.stay,b.stay))+k('nodes',a.nodes,diff(a.nodes,b.nodes))+'</div>'+(all!==a.visits?'<p class="sx-note">目前篩選下累計 '+num(all)+' 次訪問。</p>':'');
 }
 function points(R){                                 // 走勢圖的點：逐日，或最近 7 天逐時；今日則和昨天比
-  const n=Date.now(),out=[],val=X=>metric==='visits'||metric==='today'?X.length:X.length?agg(X)[metric]:null,slot=(a,w,k,full,back)=>{const X=inSpan(a,a+w),Z=back?inSpan(a-back,a-back+w):[];out.push({k:k,full:full,v:a>n?null:a+w<(meta.since||0)-DAY?null:val(X),p:back&&a-back+w>(meta.since||0)?val(Z):null});};
+  const n=Date.now(),out=[],all=rows.filter(r=>ok(r)),cutT=(a,b)=>all.filter(r=>r.t0>=a&&r.t0<b),val=X=>metric==='visits'||metric==='today'?X.length:X.length?agg(X)[metric]:null,slot=(a,w,k,full,back)=>{const X=cutT(a,a+w),Z=back?cutT(a-back,a-back+w):[];out.push({k:k,full:full,v:a>n?null:a+w<(meta.since||0)-DAY?null:val(X),p:back&&a-back+w>(meta.since||0)?val(Z):null});};
   if(metric==='today'){const t=D0(n);for(let h=0;h<24;h++)slot(t+h*36e5,36e5,h+' 時','今天 '+h+'–'+(h+1)+' 時',DAY);return out;}
   if(hour){const t=Math.floor((n+OFF)/36e5)*36e5-OFF;for(let h=167;h>=0;h--){const a=t-h*36e5;slot(a,36e5,md(day(a)),md(day(a))+'（'+WD[L(a).getUTCDay()]+'）'+hm(a),0);}return out;}
   const s=span();for(let a=s[0];a<=D0(n);a+=DAY)slot(a,DAY,md(day(a)),md(day(a))+'（'+WD[L(a).getUTCDay()]+'）',F.d?F.d*DAY:0);return out;
@@ -221,6 +221,7 @@ async function errors(){
 /* 每 15 秒問一次有沒有新動作；區塊收起或切走就不問 */
 async function poll(){
   const el=root&&root.querySelector('#sx-live');if(!el||document.hidden||!document.getElementById('stats').classList.contains('open')||S.shown())return;
+  if(Date.now()-meta.now>6e5&&!busy){loaded=0;return apply();}
   try{const j=await S.api(logQs({view:'live',limit:40,after:LG.last||Date.now()-6e4,from:''}));const f=j.rows.filter(e=>!LG.rows.some(o=>o.sid===e.sid&&o.seq===e.seq)),nv=new Set(f.filter(e=>!rows.some(r=>r.id===e.sid)).map(e=>e.sid)).size;LG.last=j.now||LG.last;
     el.innerHTML='<span class="sx-dot'+(j.online?' on':'')+'"></span><span>'+(j.online?bold(j.online+' 人')+' 正在看':'現在沒有人在看')+'</span>'+(rows.length?'<span>・最近一次 '+ago(rows[0].t0)+'</span>':'')+(nv?' <button type="button" class="sx-chip" data-a="reload">'+nv+' 次新來訪，更新數字</button>':'');
     if(f.length&&!LG.err){f.forEach(e=>{e.fresh=1;});LG.rows=f.concat(LG.rows).slice(0,400);drawLog();}}catch(e){if(e.status===401)S.signout(1);}

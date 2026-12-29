@@ -31,7 +31,7 @@ function visit(p, day, legacy, kind = 'visitor') {
   ses.push(o); evs.push(...E);
 }
 const own = person(CITY[2][0], DEV[4][0]); own.ip = '3.88.12.7'; for (let i = 0; i < 60; i++) visit(own, 22 + (R() * 20 | 0), true); for (let i = 0; i < 97; i++) visit(person(pick(CITY), pick(DEV)), 22 + (R() * 32 | 0), true);
-const back = []; for (let d = 21; d >= 0; d--) { const k = Math.round((d < 5 ? 15 : 9) * (.5 + R())); for (let i = 0; i < k; i++) { const p = back.length && R() < .28 ? back[R() * back.length | 0] : person(pick(CITY), pick(DEV)); if (R() < .4) back.push(p); visit(p, d, false); } }
+const back = []; for (let d = 21; d >= 0; d--) { const k = Math.round((d < 5 ? 15 : 9) * (.5 + R()) * (+process.env.SCALE || 1)); for (let i = 0; i < k; i++) { const p = back.length && R() < .28 ? back[R() * back.length | 0] : person(pick(CITY), pick(DEV)); if (R() < .4) back.push(p); visit(p, d, false); } }
 const bot = person(CITY[2][0], DEV[7][0]); bot.kind = 'bot'; for (let i = 0; i < 5; i++) visit(bot, i, false, 'bot'); const me = person(CITY[4][0], DEV[4][0]); me.kind = 'owner'; for (let i = 0; i < 7; i++) visit(me, i, false, 'owner');
 const bulk = (t, c, rows) => { for (let i = 0; i < rows.length; i += 60) out.push(`INSERT INTO ${t}(${c.join(',')}) VALUES ${rows.slice(i, i + 60).map(r => '(' + r.map(q).join(',') + ')').join(',')}`); };
 bulk('sessions', SC, ses.map(o => SC.map(k => o[k]))); bulk('events', ['sid', 'seq', 'ts', 'type', 'node', 'prev', 'ms', 'val'], evs); bulk('visitors', ['id', 'first_at', 'last_at', 'visits', 'kind'], vis.filter(v => v.n && ses.some(s => s.vid === v.vid)).map(v => [v.vid, v.f, v.t, v.n, v.kind || 'visitor']));
