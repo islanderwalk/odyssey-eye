@@ -1,0 +1,19 @@
+name = "afghanistan-analytics"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# 每天喀布爾時間 00:40 把前幾天加總進 daily
+[triggers]
+crons = ["10 20 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "afghanistan-analytics-v2"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+# 動作明細保留幾天；0 = 不刪
+RETENTION_DAYS = "0"
+
+# 站主登入不用設機密：密碼由站主在頁面上自己設，資料庫只存雜湊（auth 表）
