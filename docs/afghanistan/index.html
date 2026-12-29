@@ -273,6 +273,8 @@ html[lang="ur"] .bookcard h2{line-height:1.65}
   scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
 }
+.card .photos{align-items:flex-start;transition:height .2s ease}
+@media (prefers-reduced-motion:reduce){.card .photos{transition:none}}
 .card .photos::-webkit-scrollbar{display:none}
 .card .photos figure{margin:0;flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
 .card .photos figcaption{
@@ -1154,8 +1156,8 @@ setTimeout(function(){
 <g class="pt pv-samangan cat-sight permit-must" data-i="3"><circle cx="385" cy="167" r="30" fill="transparent"/><circle class="dotc" cx="385" cy="167" fill="#d97706"/><text x="378" y="181" class="plabel north-only lbl-main" text-anchor="end">Takht-e Rostam</text></g>
 <g class="pt pv-baghlan cat-sight permit-opt" data-i="4"><circle cx="412.3" cy="179.4" r="30" fill="transparent"/><circle class="dotc" cx="412.3" cy="179.4" fill="#d97706"/><text x="419" y="195" class="plabel north-only lbl-main">Surkh Kotal</text></g>
 <g class="pt pv-kabul cat-sight permit-must" data-i="5"><circle cx="439.8" cy="268" r="30" fill="transparent"/><circle class="dotc" cx="439.8" cy="268" fill="#0e7c66"/><text x="441" y="290.2" class="plabel lbl-main" text-anchor="middle">Kabul</text></g>
-<g class="pt pv-bamiyan hide-tj cat-sight permit-must" data-i="6"><circle cx="375.7" cy="250.3" r="30" fill="transparent"/><circle class="dotc" cx="375.7" cy="250.3" fill="#0e7c66"/><text x="377.5" y="229.7" class="plabel north-only lbl-bamiyan lbl-main" text-anchor="middle">Bamiyan 大佛龕</text><text x="375.7" y="229.4" class="plabel full-only lbl-main" text-anchor="middle">Bamiyan</text></g>
-<g class="pt pv-bamiyan hide-tj cat-sight permit-must" data-i="7"><circle cx="347.2" cy="249.8" r="30" fill="transparent"/><circle class="dotc" cx="347.2" cy="249.8" fill="#0e7c66"/><text x="342.5" y="265.2" class="plabel north-only lbl-main" text-anchor="middle">Band-e Amir</text></g>
+<g class="pt pv-bamiyan hide-tj cat-sight permit-must" data-i="6"><circle cx="375.7" cy="250.3" r="30" fill="transparent"/><circle class="dotc" cx="375.7" cy="250.3" fill="#0e7c66"/><text x="371" y="232.2" class="plabel north-only lbl-bamiyan lbl-main" text-anchor="middle">Bamiyan 大佛龕</text><text x="375.7" y="229.4" class="plabel full-only lbl-main" text-anchor="middle">Bamiyan</text></g>
+<g class="pt pv-bamiyan hide-tj cat-sight permit-must" data-i="7"><circle cx="347.2" cy="249.8" r="30" fill="transparent"/><circle class="dotc" cx="347.2" cy="249.8" fill="#0e7c66"/><text x="337.5" y="265.7" class="plabel north-only lbl-main" text-anchor="middle">Band-e Amir</text></g>
 <g class="pt pv-herat cat-sight permit-ext" data-i="8"><circle cx="105.4" cy="278.8" r="30" fill="transparent"/><circle class="dotc" cx="105.4" cy="278.8" fill="#7c6aae"/><text x="118" y="283" class="plabel lbl-main">Herat</text></g>
 <g class="pt pv-ghazni cat-sight permit-ext" data-i="9"><circle cx="404.2" cy="325" r="30" fill="transparent"/><circle class="dotc" cx="404.2" cy="325" fill="#7c6aae"/><text x="396" y="329" class="plabel north-only lbl-main" text-anchor="end">Ghazni</text><text x="389.1" y="338.7" class="plabel full-only lbl-low" text-anchor="end">Ghazni 宣禮塔</text></g>
 <g class="pt pv-kandahar cat-sight permit-ext" data-i="10"><circle cx="271.9" cy="434.9" r="30" fill="transparent"/><circle class="dotc" cx="271.9" cy="434.9" fill="#7c6aae"/><text x="284" y="439" class="plabel north-only lbl-main">Chil Zina</text><text x="284" y="452" class="plabel full-only lbl-main">Chil Zina</text></g>
@@ -1494,8 +1496,11 @@ var svg=document.getElementById('afgmap'),
 /* 點位真實經緯度 Web Mercator（Google Maps 投影）換算：x=48*(lon-60), y=48*(merc(39)-merc(lat)), merc=deg(ln(tan(pi/4+lat/2)))。點中心為真實座標，標籤只做偏移避重疊。 */
 var VIEWS={north:[300,92,234,260],tj:[300,-10,240,288],full:[0,0,740,590]};
 
+/* 2026-12-29 橫圖直圖混排：照片列高度跟著目前這張走，橫圖下面不留空白；照片仍照原比例完整顯示 */
+var fitPhotos=null;
+window.addEventListener('resize',function(){if(fitPhotos)fitPhotos();});
 function show(i){
-  if(i===cur)return;cur=i;
+  if(i===cur)return;cur=i;fitPhotos=null;
   for(var k=0;k<pts.length;k++)pts[k].classList.toggle('on',k===i);
   if(i<0){card.classList.remove('show','multi');card.innerHTML='';return;}
   var d=D[i],photo='',coordHtml='',contactHtml='';
@@ -1546,9 +1551,15 @@ function show(i){
   var strip=card.querySelector('.photos');
   if(strip){
     var dots=card.querySelectorAll('.photodots button');
+    fitPhotos=function(){
+      var f=strip.children[Math.round(Math.abs(strip.scrollLeft)/strip.clientWidth)];
+      if(f)strip.style.height=f.offsetHeight+'px';
+    };
+    strip.querySelectorAll('img').forEach(function(im){im.addEventListener('load',function(){if(fitPhotos)fitPhotos();});});
     strip.addEventListener('scroll',function(){
       var k=Math.round(Math.abs(strip.scrollLeft)/strip.clientWidth);
       dots.forEach(function(b,j){b.classList.toggle('on',j===k);});
+      if(fitPhotos)fitPhotos();
     },{passive:true});
     dots.forEach(function(b){
       b.addEventListener('click',function(){
