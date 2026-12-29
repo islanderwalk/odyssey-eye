@@ -353,6 +353,6 @@ S.owner=async box=>{
   root=box;readHash();S.live=()=>{if(rows.length)draw(true);};S.onclose=save;                  // 關掉明細會退回上一筆瀏覽紀錄，網址要補回目前的篩選
  root.innerHTML=S.skel();
   try{await load(F.d?Math.max(60,F.d*2):400);}catch(e){return fail(e);}
-  draw(false);S.count(root);getLog();errors();poll();clearInterval(S.owner.t);S.owner.t=setInterval(poll,15e3);
+  draw(false);S.land1();S.count(root);getLog();errors();poll();clearInterval(S.owner.t);S.owner.t=setInterval(poll,15e3);
 };
 })();

@@ -90,7 +90,8 @@ async function copy(s){try{await navigator.clipboard.writeText(s);}catch(e){cons
 function goto(i){close(()=>{A.box.scrollIntoView({block:'start',behavior:still()?'auto':'smooth'});setTimeout(()=>A.show(i),still()?0:420);});}
 
 /* ── 公開畫面 ── */
-let D=null,peek=0;
+let D=null,peek=0,jump=/[?&]stats\b/.test(location.search)||/^#stats/.test(location.hash);
+const land1=()=>{if(jump){jump=false;sec.scrollIntoView();}};   // 從統計連結進來：內容畫好之後才捲，不然會停在半路
 const skel=()=>'<div class="sx"><div class="sx-skel" role="status" aria-label="'+esc(A.tr('載入中…'))+'"><i></i><i></i><i></i></div></div>';
 const oops=()=>'<div class="sx"><div class="sx-empty">'+esc(A.tr('統計服務未回應。'))+'<br><button type="button" class="sx-btn" data-p="retry">'+t('retry')+'</button></div></div>';
 function foot(){
@@ -111,7 +112,7 @@ async function start(){
   sec.classList.add('sx-on');
   if(get('afg.k')||window.AFG_KEY)return owner();
   if(!D)box.innerHTML=skel();
-  try{D=await api('/stats?days=30',{pub:1});if(D.v!==2)D=Object.assign({daily:[],since:'9999'},D,{countries:[],hotSpots:[]});pub();}catch(e){box.innerHTML=oops();}
+  try{D=await api('/stats?days=30',{pub:1});if(D.v!==2)D=Object.assign({daily:[],since:'9999'},D,{countries:[],hotSpots:[]});pub();land1();}catch(e){box.innerHTML=oops();}
 }
 /* ── 站主 ── */
 function owner(){
@@ -144,7 +145,7 @@ box.addEventListener('click',e=>{
 });
 document.querySelectorAll('#langbar button').forEach(b=>b.addEventListener('click',()=>{if(D&&!S.live)pub();}));
 let rw=0,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rw);rw=setTimeout(()=>{if(S.live)S.live();else if(D)pub();},200);});
-const S=window.AFGS={A,api,esc,num,stay,day,md,flag,land,trend,row,count,sheet,close,toast,copy,goto,get,put,signout,still,skel,oops,nice,DAY,OFF,API,start,look,shown:()=>!!sh};
+const S=window.AFGS={A,api,esc,num,stay,day,md,flag,land,trend,row,count,sheet,close,toast,copy,goto,get,put,signout,still,skel,oops,nice,DAY,OFF,API,start,look,land1,shown:()=>!!sh};
 /* 一次性連結 #owner=代碼：拿到就從網址拿掉，不留在歷史紀錄裡 */
 const c=/^#stats-owner=([\w-]{8,})/.exec(location.hash);
 if(c){try{history.replaceState(history.state,'',location.pathname+location.search+'#stats');}catch(e){}put('afg.k',null);start();login(c[1]);}else start();
