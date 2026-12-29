@@ -10,6 +10,11 @@ export { AnalyticsStore } from './legacy.js';
 
 const SITES = [/^https:\/\/islanderwalk\.github\.io$/, /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/];
 const TYPES = new Set(['node_enter', 'node_exit', 'node_click', 'marker_tap', 'map_tap', 'map_zoom', 'scroll_depth', 'language_switch', 'photo_view', 'video_play', 'video_progress', 'copy', 'outbound_click', 'error', 'perf']);
+// Instagram、Facebook 會把自己的程式塞進頁面，它出錯不是這個網頁的錯
+const INJECTED = /dispatchToBridge|sendPostMessage|webkit\.messageHandlers|_AutofillCallback|instantSearchSDK|^Script error\.?$/;
+// Instagram 在個人檔案連結後面自己加 utm_source=ig&utm_content=link_in_bio
+const srcOf = (x, utm) => x === 'ig' ? (utm && utm.content === 'link_in_bio' ? 'bio' : 'instagram') : x;
+const params = x => typeof x === 'string' ? x.replace(/(^|&)(fbclid|igsh|igshid|gclid)=[^&]*/g, '').replace(/^&/, '') || null : null;
 const DAY = 864e5, KABUL = 270, MAX_BODY = 48e3, MAX_EVENTS = 120, MAX_SEQ = 4000, WRITE_LIMIT = 80000;
 
 const cut = (s, n) => typeof s === 'string' && s ? s.slice(0, n) : null;
@@ -93,7 +98,7 @@ async function collect(req, env) {
   const clean = o => { const q = {}; for (const k of ['sw', 'sh', 'vw', 'vh', 'dpr', 'touch', 'cores', 'mem', 'batt', 'down', 'rtt']) if (num(o[k]) != null && o[k] !== null) q[k] = num(o[k]); for (const k of ['orient', 'scheme', 'net', 'etype']) if (cut(o[k], 24)) q[k] = cut(o[k], 24); for (const k of ['rm', 'save', 'charging']) if (typeof o[k] === 'boolean') q[k] = o[k]; return JSON.stringify(q); };
   const pf = b.p && typeof b.p === 'object' ? (() => { const q = {}; for (const k of ['ttfb', 'dcl', 'load', 'fcp', 'lcp', 'rerr']) if (b.p[k] != null && num(b.p[k]) != null) q[k] = int(b.p[k], 0, 6e5); return Object.keys(q).length ? JSON.stringify(q) : null; })() : null;
   const ev = (Array.isArray(b.e) ? b.e.slice(0, MAX_EVENTS) : []).map(e => {
-    if (!Array.isArray(e) || !TYPES.has(e[2])) return null; const q = int(e[0], 0, 1e6); if (q == null || q > MAX_SEQ) return null;
+    if (!Array.isArray(e) || !TYPES.has(e[2]) || (e[2] === 'error' && INJECTED.test(String(e[6])))) return null; const q = int(e[0], 0, 1e6); if (q == null || q > MAX_SEQ) return null;
     return [q, fix(e[1]), e[2], node(e[3]), node(e[4]), e[5] == null ? null : int(e[5], 0, DAY), e[6] == null ? null : cut(String(e[6]), e[2] === 'error' ? 600 : 160)];
   }).filter(Boolean);
 
@@ -109,7 +114,7 @@ async function collect(req, env) {
       nodes=CASE WHEN excluded.ev>=ev THEN excluded.nodes ELSE nodes END, exit=CASE WHEN excluded.ev>=ev THEN excluded.exit ELSE exit END,
       path=CASE WHEN excluded.ev>=ev THEN excluded.path ELSE path END, lang=COALESCE(excluded.lang,lang), kind=CASE WHEN excluded.kind='owner' THEN 'owner' ELSE kind END, ev=max(ev,excluded.ev)`)
     .bind(b.sid, vid, m ? null : int(b.n, 1, 1e5), t0, fix(r.t1), int(r.ms, 0, DAY), int(r.ev, 0, 1e6) || 0, m ? null : path.length, m ? null : node(s.entry), m ? null : node(r.exit), m ? null : JSON.stringify(path), m ? 0 : int(r.flags, 0, 255) || 0,
-      cut(s.src, 60), m ? null : cut(s.ref, 300), m || !utm || !Object.keys(utm).length ? null : JSON.stringify(utm), m ? null : cut(s.qs, 200),
+      srcOf(cut(s.src, 60), utm), m ? null : cut(s.ref, 300), m || !utm || !Object.keys(utm).length ? null : JSON.stringify(utm), m ? null : cut(params(s.qs), 200),
       cut(cf.country, 2), m ? null : cut(cf.region, 60), m ? null : cut(cf.city, 60), m || num(cf.latitude) == null ? null : Math.round(cf.latitude * 10) / 10, m || num(cf.longitude) == null ? null : Math.round(cf.longitude * 10) / 10,
       m ? null : ip, m ? null : num(cf.asn), m ? null : org, m ? null : cut(cf.colo, 8), m ? null : cut(cf.tlsVersion, 12), m ? null : cut(cf.httpProtocol, 12),
       u.dev, m ? null : u.model, u.os, m ? null : u.osv, m ? null : u.br, m ? null : u.brv, m ? null : u.engine, u.app, m ? null : cut(ua, 400),
@@ -170,10 +175,10 @@ async function owner(req, env, url) {
     if (!S.length) return json(req, { error: 'not found' }, 404);
     const E = await all(`SELECT sid,seq,ts,type,node,prev,ms,val FROM events WHERE sid IN (${S.map(() => '?').join(',')}) ORDER BY sid,seq LIMIT 4000`, ...S.map(s => s.id));
     for (const s of S) { for (const k of ['path', 'utm', 'd', 'perf']) s[k] = s[k] ? JSON.parse(s[k]) : null; }
-    return json(req, { visitor: (await all('SELECT * FROM visitors WHERE id=?1', S[0].vid))[0] || null, sessions: S, events: E });
+    return json(req, { visitor: (await all('SELECT * FROM visitors WHERE id=?1', S[0].vid))[0] || null, sessions: S, events: E.filter(e => e.type !== 'error' || !INJECTED.test(e.val || '')) });
   }
   if (view === 'events' || view === 'live') {   // log：關鍵字比對節點、城市、設備、來源、電信商、IP
-    const f = filters(p), w = f.w, a = f.a, inList = (col, v) => { const x = v.split(',').filter(Boolean).slice(0, 20); w.push(`e.${col} IN (${x.map(() => '?').join(',')})`); a.push(...x); };
+    const f = filters(p), w = [...f.w, `NOT (e.type='error' AND e.val LIKE '%dispatchToBridge%')`], a = f.a, inList = (col, v) => { const x = v.split(',').filter(Boolean).slice(0, 20); w.push(`e.${col} IN (${x.map(() => '?').join(',')})`); a.push(...x); };
     if (p.get('type')) inList('type', p.get('type')); if (p.get('node')) inList('node', p.get('node'));
     const q = (p.get('q') || '').trim().slice(0, 60); if (q) { const like = '%' + q.replace(/[\\%_]/g, '\\$&') + '%'; const c = ['e.node', 'e.val', 'e.type', 's.city', 's.region', 's.cc', 's.model', 's.br', 's.ref', 's.src', 's.org', 's.ip', 's.vid'], or = c.map(x => `${x} LIKE ? ESCAPE '\\'`), v = c.map(() => like);
       // 中文名稱在頁面那邊先換成代號再帶過來：謝瓦基 → sight:shewaki-stupa、台灣 → TW

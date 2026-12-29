@@ -26,6 +26,13 @@ ok('other sites refused', (await post(base(), { Origin: 'https://evil.example' }
 await post(base({ e: [[6, now, 'drop table', 'sight:x', null], [7, now, 'node_enter', "sight:x';--", null], [8, now, 'copy', 'sight:shewaki', null, null, 'x'.repeat(999)]], r: { ...r2, ev: 8 } }));
 [, j] = await get('?session_id=' + sid, KEY); ok('unknown types dropped, bad node blanked, long text cut', j.events.length === 7 && j.events.find(e => e.seq === 7).node === null && j.events.find(e => e.seq === 8).val.length === 160, j.events.slice(-3));
 
+// Instagram 自己加的參數、自己塞的程式
+const s9 = 's' + R + 'iiiiii', bb = base({ sid: s9, vid: 'v' + R + 'iiiiii', e: [...e1, [4, now, 'error', 'map:north', null, null, 'promise: x ⏎ postMessage@[native code] ⏎ dispatchToBridge@https://a/:1:42'], [5, now, 'error', 'map:north', null, null, 'boom ⏎ show@https://a/:2000:5']], r: r1 });
+bb.s = { ...bb.s, src: 'ig', utm: { source: 'ig', medium: 'social', content: 'link_in_bio' }, qs: 'utm_source=ig&utm_content=link_in_bio&fbclid=PAZXh0bgNh' }; await post(bb); [, j] = await get('?session_id=' + s9, KEY);
+ok('Instagram bio link counts as bio, click id dropped', j.sessions[0].src === 'bio' && j.sessions[0].qs === 'utm_source=ig&utm_content=link_in_bio', j.sessions[0]);
+ok('errors of Instagram\'s own script dropped, ours kept', j.events.filter(e => e.type === 'error').map(e => e.val).join() === 'boom ⏎ show@https://a/:2000:5', j.events);
+bb.sid = 's' + R + 'jjjjjj'; bb.vid = 'v' + R + 'jjjjjj'; bb.s = { ...bb.s, utm: { source: 'ig' } }; await post(bb); [, j] = await get('?session_id=' + bb.sid, KEY); ok('other Instagram links count as Instagram', j.sessions[0].src === 'instagram', j.sessions[0]);
+
 const s2 = 's' + R + 'bbbbbb'; await post(base({ sid: s2, vid: 'v' + R + 'bbbbbb', min: 1, e: e1, r: r1 }));
 [, j] = await get('?session_id=' + s2, KEY); const M = j.sessions[0]; ok('opted out: counted, nothing else kept', M && !M.ip && !M.path && !M.city && !M.ua && !M.model && !M.tz && j.events.length === 0 && M.vid !== 'v' + R + 'bbbbbb', M);
 const s3 = 's' + R + 'cccccc'; await post(base({ sid: s3, vid: 'v' + R + 'cccccc', e: e1, r: r1 }), { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)' }); [, j] = await get('?session_id=' + s3, KEY); ok('bot flagged', j.sessions[0].kind === 'bot', j.sessions[0]?.kind);

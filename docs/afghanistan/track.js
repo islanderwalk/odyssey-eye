@@ -17,7 +17,9 @@ function send(body,last){
 
 /* 從哪裡來：網址參數優先，再看來源網站，再看是不是在某個 App 裡面開的 */
 function source(){
-  var p=P.get('src')||P.get('from')||P.get('utm_source');if(p)return p.toLowerCase().replace(/[^\w.\-\u4e00-\u9fff]/g,'').slice(0,40)||'direct';
+  var p=P.get('src')||P.get('from')||P.get('utm_source');
+  if(p==='ig')return P.get('utm_content')==='link_in_bio'?'bio':'instagram';                     // Instagram 自己加在連結後面的參數
+  if(p)return p.toLowerCase().replace(/[^\w.\-\u4e00-\u9fff]/g,'').slice(0,40)||'direct';
   var h='';try{h=doc.referrer?new URL(doc.referrer).hostname.replace(/^(www|l|lm|m)\./,''):'';}catch(e){}
   if(/instagram/i.test(h)||(!h&&/Instagram/.test(nav.userAgent)))return 'instagram';
   if(h&&h!==location.hostname)return h;
@@ -146,7 +148,9 @@ doc.addEventListener('play',function(e){if(e.target.tagName==='VIDEO'&&!e.target
 doc.addEventListener('timeupdate',function(e){var v=e.target;if(v.tagName!=='VIDEO'||!v.__p||!v.duration)return;act=now();var p=v.currentTime/v.duration*100;[25,50,75,99].forEach(function(m){if(p>=m&&v.__p.indexOf(m)<0){v.__p.push(m);ev('video_progress',cur&&cur.node,null,null,m===99?100:m);}});},true);
 
 /* 錯誤與速度 */
-function bug(m,st){if(errs++<5)ev('error',cur&&cur.node,null,null,String(m).slice(0,200)+(st?' ⏎ '+String(st).split('\n').slice(0,3).join(' ⏎ ').slice(0,360):''));}
+/* Instagram、Facebook 塞進頁面的程式出錯，不是這個網頁的錯 */
+var INJ=/dispatchToBridge|sendPostMessage|webkit\.messageHandlers|_AutofillCallback|instantSearchSDK|^Script error\.? *$/;
+function bug(m,st){if(INJ.test(m+' '+(st||'')))return;if(errs++<5)ev('error',cur&&cur.node,null,null,String(m).slice(0,200)+(st?' ⏎ '+String(st).split('\n').slice(0,3).join(' ⏎ ').slice(0,360):''));}
 addEventListener('error',function(e){if(e.target&&e.target!==window&&e.target.tagName){perf.rerr=(perf.rerr||0)+1;return;}bug(e.message||'error',e.error&&e.error.stack||(e.filename||'')+':'+(e.lineno||''));},true);
 addEventListener('unhandledrejection',function(e){var r=e.reason||{};bug('promise: '+(r.message||r),r.stack);});
 try{new PerformanceObserver(function(l){l.getEntries().forEach(function(x){perf.lcp=Math.round(x.startTime);});}).observe({type:'largest-contentful-paint',buffered:true});}catch(e){}

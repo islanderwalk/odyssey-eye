@@ -269,7 +269,7 @@ async function whoSheet(v,bk){
 }
 function line(s,E,i){
   if(s.v===1)return E.length?'<ol class="sx-tl">'+E.map(e=>'<li><b>'+esc(what(e))+'</b><small>'+hms(e.ts)+'</small></li>').join('')+'</ol><p class="sx-note">舊紀錄只有點擊，沒有每一站停多久。</p>'+((s.path||[]).some(p=>A.idx(p[0])>=0)?'<button type="button" class="sx-btn" data-a="play" data-v="'+i+'" style="margin-top:8px">在地圖上重播這一趟</button>':''):'<p class="sx-note">舊紀錄，沒有收集路徑。</p>';const o=[],ex={};E.forEach(e=>{if(e.type==='node_exit')(ex[e.node]=ex[e.node]||[]).push(e.ms);});const sk={node_exit:1,node_enter:1,marker_tap:1,map_tap:1};
-  E.forEach(e=>{if(e.type==='node_enter'){const m=ex[e.node]&&ex[e.node].shift();o.push('<li><b>'+esc(name(e.node))+'</b><small>'+hms(e.ts)+(m==null?'':'・停 '+stay(m).replace(/<\/?small>/g,''))+'</small></li>');}else if(!sk[e.type]&&!(e.type==='node_click'&&A.idx(e.node)>=0))o.push('<li class="s">'+esc(what(e))+' <small>'+hms(e.ts)+'</small></li>');});
+  E.filter((e,j)=>!(e.type==='scroll_depth'&&E[j+1]&&E[j+1].type==='scroll_depth')).forEach(e=>{if(e.type==='node_enter'){const m=ex[e.node]&&ex[e.node].shift();o.push('<li><b>'+esc(name(e.node))+'</b><small>'+hms(e.ts)+(m==null?'':'・停 '+stay(m).replace(/<\/?small>/g,''))+'</small></li>');}else if(!sk[e.type]&&!(e.type==='node_click'&&A.idx(e.node)>=0))o.push('<li class="s">'+esc(what(e))+' <small>'+hms(e.ts)+'</small></li>');});
   if(!o.length)s.path.forEach(p=>o.push('<li><b>'+esc(name(p[0]))+'</b><small>停 '+stay(p[1]).replace(/<\/?small>/g,'')+'</small></li>'));
   return '<ol class="sx-tl">'+o.join('')+'<li class="s">離開'+(s.exit?'，最後停在 '+esc(name(s.exit)):'')+' <small>'+hms(s.t1)+'</small></li></ol><button type="button" class="sx-btn" data-a="play" data-v="'+i+'" style="margin-top:8px">在地圖上重播這一趟</button>';
 }
