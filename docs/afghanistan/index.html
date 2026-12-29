@@ -2,7 +2,7 @@
 <!-- build 2026-12-18: sight + permit modes per-province colors (10 provinces, same province same color, legend swatches in both); transport diamonds + hotel squares unchanged, 7 languages. Public share snapshot must be refreshed after this build. -->
 <!-- build 2026-12-28: ethnic section redesigned in this repo (face picker, portrait beside a mini map, facts, twelve more peoples, sources), 7 languages. Copy it into the master file before the next sync, or the sync will undo it. -->
 <!-- build 2026-12-29: eight more Kabul sights (Shewaki stupa, Swimming Pool Hill, Nadir Shah and Timur Shah tombs, Shah-Do Shamshira, Silo, Kabul Tower, Chicken Street), coordinates for the bird market and the polytechnic, Kabul points spread by real direction, 16 freely licensed photos with credits, 7 languages. Copy it into the master file before the next sync, or the sync will undo it. -->
-<!-- build 2026-12-29 b: visit statistics v2. New files beside this one: track.js (tracker), stats.js + stats.css (public view), stats-owner.js (owner view, loaded after sign-in), lang/ (six translation files, loaded when a language is tapped). Back end: analytics-worker/ in this repo. Copy all of them into the master before the next sync. -->
+<!-- build 2026-12-29 c: visit statistics v2. New files beside this one: track.js (tracker), stats.js + stats.css (public view), stats-owner.js (owner view, loaded after sign-in), lang/ (six translation files, loaded when a language is tapped). Back end: analytics-worker/ in this repo. Copy all of them into the master before the next sync. -->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -891,7 +891,7 @@ html[lang="ur"] :is(.eth-intro,.eth-body,.eth-specs dt,.eth-specs dd,.eth-fold p
 
 /* ---------- 喀布爾領錢／換匯：比照過境手冊，座標列全寬、照片展開才載入 ---------- */
 .coordwrap{margin:12px 14px 0}
-.step .photo img[data-src]{background:var(--surface-muted)}
+.step img[src^="data:image/svg"]{background:var(--surface-muted)}
 .photo.atm-photo{position:relative}
 .atm-box{
   position:absolute;border:3px solid #e11d1d;border-radius:8px;
@@ -1163,6 +1163,7 @@ html[lang="ur"] .card .hist p{line-height:2}
 [dir="rtl"] .lb .lbc{left:auto;right:18px}
 @media (prefers-reduced-motion:reduce){.citymap,.mapbox.city .citymap,.mapbox.city #afgmap,.cp i,.fc .ph,.scrim,.card.back,.card .photodots i,.card .srcs summary::after{transition:none!important}}
 </style>
+<script defer src="track.js?v=d91aab4c"></script>
 </head>
 <body>
 <main>
@@ -1443,8 +1444,8 @@ html[lang="ur"] .card .hist p{line-height:2}
 <div class="step acc-step open">
 <h3 class="step-h"><button type="button" class="step-btn" aria-expanded="true" aria-controls="step-body-1"><span class="num" aria-hidden="true">1</span><span class="step-title">塔吉克側出境，搭接駁車過橋</span><span class="acc-arrow" aria-hidden="true">↓</span></button></h3>
 <div class="acc-body step-body" id="step-body-1"><div class="acc-inner step-inner">
-  <figure class="photo"><img class="main" data-img="img/1.jpg" alt="Shir Khan Bandar 邊境橋面，黃黑護欄，遠處藍色門架"></figure>
-  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Bridge</span><span class="coord">37.194600, 68.605300</span><button type="button" class="copybtn" data-coord="37.194600, 68.605300">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=37.194600,68.605300" target="_blank" rel="noopener">Google Maps</a></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Bridge 在橋上"><img data-img="img/2.png" alt=""><span class="rbox " style="left:30%;top:41.5%;width:40%;height:17%"><span class="rlabel">Bridge</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
+  <figure class="photo"><img class="main" data-wait="img/1.jpg" width="480" height="270" alt="Shir Khan Bandar 邊境橋面，黃黑護欄，遠處藍色門架"></figure>
+  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Bridge</span><span class="coord">37.194600, 68.605300</span><button type="button" class="copybtn" data-coord="37.194600, 68.605300">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=37.194600,68.605300" target="_blank" rel="noopener">Google Maps</a></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Bridge 在橋上"><img data-wait="img/2.png" width="840" height="1040" alt=""><span class="rbox " style="left:30%;top:41.5%;width:40%;height:17%"><span class="rlabel">Bridge</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
   <p class="figcap">橋面實拍（機車視角，你搭接駁車過同一座橋）。<span data-cr="mao@1055" data-no-i18n><b>毛叔 Maoshu・9月24日</b></span></p>
   <p class="do">塔吉克側辦完出境，搭強制接駁車過橋。<b>橋上禁止步行，不要自己走。</b></p>
   <span class="meta">接駁車約 10 TJS</span>
@@ -1453,8 +1454,8 @@ html[lang="ur"] .card .hist p{line-height:2}
 <div class="step acc-step">
 <h3 class="step-h"><button type="button" class="step-btn" aria-expanded="false" aria-controls="step-body-2"><span class="num" aria-hidden="true">2</span><span class="step-title">阿富汗側邊境站面談，拿單子</span><span class="acc-arrow" aria-hidden="true">↓</span></button></h3>
 <div class="acc-body step-body" id="step-body-2" inert><div class="acc-inner step-inner">
-  <figure class="photo"><img class="main" data-img="img/3.jpg" alt="藍色門架 WELCOME TO AFGHANISTAN，Shir Khan Bandar 邊境站"></figure>
-  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Visa Office</span><span class="coord">37.191563, 68.604438</span><button type="button" class="copybtn" data-coord="37.191563, 68.604438">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=37.191563,68.604438" target="_blank" rel="noopener">Google Maps</a><span class="cnote">近似座標</span></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Visa Office"><img data-img="img/4.png" alt=""><span class="rbox " style="left:30%;top:41.5%;width:40%;height:17%"><span class="rlabel">Visa Office</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
+  <figure class="photo"><img class="main" data-wait="img/3.jpg" width="480" height="270" alt="藍色門架 WELCOME TO AFGHANISTAN，Shir Khan Bandar 邊境站"></figure>
+  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Visa Office</span><span class="coord">37.191563, 68.604438</span><button type="button" class="copybtn" data-coord="37.191563, 68.604438">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=37.191563,68.604438" target="_blank" rel="noopener">Google Maps</a><span class="cnote">近似座標</span></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Visa Office"><img data-wait="img/4.png" width="840" height="1040" alt=""><span class="rbox " style="left:30%;top:41.5%;width:40%;height:17%"><span class="rlabel">Visa Office</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
   <p class="figcap">看到這個藍色 WELCOME 門架就是到了。<span data-cr="dev11@959" data-no-i18n><b>Life of Dev・12月11日</b></span></p>
   <p class="do">在邊境站面談，拿到繳費單子。先不要離開邊境鎮，下一步去鎮上銀行。</p>
   <div class="twcase">
@@ -1473,13 +1474,13 @@ html[lang="ur"] .card .hist p{line-height:2}
     <p><span class="k">換匯</span>＝鎮主街露天攤位（玻璃櫃檯一排），不是銀行</p>
     <p><span class="k">繳費</span>＝銀行櫃檯（央行 Teller Counter），拿單子繳現金</p>
   </div>
-  <figure class="photo"><img class="main" data-img="img/5.jpg" alt="Shir Khan Bandar 鎮主街，左側一排露天換匯攤"></figure>
-  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Exchange</span><span class="coord">37.187438, 68.615188</span><button type="button" class="copybtn" data-coord="37.187438, 68.615188">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=37.187438,68.615188" target="_blank" rel="noopener">Google Maps</a></div><div class="coordrow"><span class="cname">Bank (Maiwand)</span><span class="coord">37.191688, 68.612778</span><button type="button" class="copybtn" data-coord="37.191688, 68.612778">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=37.191688,68.612778" target="_blank" rel="noopener">Google Maps</a><span class="cnote">Google 唯一銀行標記，未證實為繳費櫃檯</span></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Exchange 與 Bank"><img data-img="img/6.png" alt=""><span class="rbox " style="left:43.9%;top:53.5%;width:30%;height:17%"><span class="rlabel">Exchange</span></span><span class="rbox " style="left:26.1%;top:29.5%;width:30%;height:17%"><span class="rlabel">Bank</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
+  <figure class="photo"><img class="main" data-wait="img/5.jpg" width="650" height="576" alt="Shir Khan Bandar 鎮主街，左側一排露天換匯攤"></figure>
+  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Exchange</span><span class="coord">37.187438, 68.615188</span><button type="button" class="copybtn" data-coord="37.187438, 68.615188">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=37.187438,68.615188" target="_blank" rel="noopener">Google Maps</a></div><div class="coordrow"><span class="cname">Bank (Maiwand)</span><span class="coord">37.191688, 68.612778</span><button type="button" class="copybtn" data-coord="37.191688, 68.612778">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=37.191688,68.612778" target="_blank" rel="noopener">Google Maps</a><span class="cnote">Google 唯一銀行標記，未證實為繳費櫃檯</span></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Exchange 與 Bank"><img data-wait="img/6.png" width="840" height="1040" alt=""><span class="rbox " style="left:43.9%;top:53.5%;width:30%;height:17%"><span class="rlabel">Exchange</span></span><span class="rbox " style="left:26.1%;top:29.5%;width:30%;height:17%"><span class="rlabel">Bank</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
   <p class="figcap">鎮主街左側一排換匯攤。下方地圖紅框：Exchange 在南、Bank 在北，座標在左邊可複製。<span data-cr="whirled" data-no-i18n><b>Whirled Away・2023年12月</b></span></p>
   <div class="strip">
-    <figure><img data-img="img/7.jpg" alt="Shir Khan Bandar 攤位排與玻璃櫃檯"><figcaption>攤位＋玻璃櫃檯<span data-cr="dev15@240" data-no-i18n><b>Life of Dev・12月15日</b></span></figcaption></figure>
-    <figure><img data-img="img/8.jpg" alt="Shir Khan Bandar 主街攤位排"><figcaption>主街攤位排<span data-cr="dev11@2100" data-no-i18n><b>Life of Dev・12月11日</b></span></figcaption></figure>
-    <figure><img data-img="img/9.jpg" alt="邊境鎮換匯櫃檯，玻璃櫃台上放著一疊索莫尼紙鈔"><figcaption>換匯櫃檯（反向換索莫尼）<span data-cr="mazhar@385" data-no-i18n><b>Travel With Mazhar・2025年11月6日</b></span></figcaption></figure>
+    <figure><img data-wait="img/7.jpg" width="640" height="360" alt="Shir Khan Bandar 攤位排與玻璃櫃檯"><figcaption>攤位＋玻璃櫃檯<span data-cr="dev15@240" data-no-i18n><b>Life of Dev・12月15日</b></span></figcaption></figure>
+    <figure><img data-wait="img/8.jpg" width="854" height="480" alt="Shir Khan Bandar 主街攤位排"><figcaption>主街攤位排<span data-cr="dev11@2100" data-no-i18n><b>Life of Dev・12月11日</b></span></figcaption></figure>
+    <figure><img data-wait="img/9.jpg" width="640" height="360" alt="邊境鎮換匯櫃檯，玻璃櫃台上放著一疊索莫尼紙鈔"><figcaption>換匯櫃檯（反向換索莫尼）<span data-cr="mazhar@385" data-no-i18n><b>Travel With Mazhar・2025年11月6日</b></span></figcaption></figure>
   </div>
   <p class="flowline">① 簽證樓拿單 → 鎮中心換匯 → ② 銀行繳費 → ③ 回簽證樓領貼紙</p>
   <p class="do">Visa拿單 → 露天攤換AFN（單子寫美金就免換）→ 銀行繳費 → 回Visa領貼紙</p>
@@ -1490,8 +1491,8 @@ html[lang="ur"] .card .hist p{line-height:2}
 <div class="step acc-step">
 <h3 class="step-h"><button type="button" class="step-btn" aria-expanded="false" aria-controls="step-body-4"><span class="num" aria-hidden="true">4</span><span class="step-title">回邊境站領簽證貼紙</span><span class="acc-arrow" aria-hidden="true">↓</span></button></h3>
 <div class="acc-body step-body" id="step-body-4" inert><div class="acc-inner step-inner">
-  <figure class="photo"><img class="main" data-img="img/10.jpg" alt="Shir Khan Bandar 邊境站招牌與大門"></figure>
-  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Visa Office</span><span class="coord">37.191563, 68.604438</span><button type="button" class="copybtn" data-coord="37.191563, 68.604438">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=37.191563,68.604438" target="_blank" rel="noopener">Google Maps</a><span class="cnote">近似座標</span></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Visa Office"><img data-img="img/4.png" alt=""><span class="rbox " style="left:30%;top:41.5%;width:40%;height:17%"><span class="rlabel">Visa Office</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
+  <figure class="photo"><img class="main" data-wait="img/10.jpg" width="480" height="270" alt="Shir Khan Bandar 邊境站招牌與大門"></figure>
+  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Visa Office</span><span class="coord">37.191563, 68.604438</span><button type="button" class="copybtn" data-coord="37.191563, 68.604438">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=37.191563,68.604438" target="_blank" rel="noopener">Google Maps</a><span class="cnote">近似座標</span></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Visa Office"><img data-wait="img/4.png" width="840" height="1040" alt=""><span class="rbox " style="left:30%;top:41.5%;width:40%;height:17%"><span class="rlabel">Visa Office</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
   <p class="figcap">邊境站招牌大門。<span data-cr="dev11@1578" data-no-i18n><b>Life of Dev・12月11日</b></span></p>
   <p class="do">繳完費回步驟 2 同一個邊境站，領簽證貼紙。確認貼紙貼進護照，再離開。</p>
   <span class="meta">領到貼紙才算入境完成</span>
@@ -1500,8 +1501,8 @@ html[lang="ur"] .card .hist p{line-height:2}
 <div class="step acc-step">
 <h3 class="step-h"><button type="button" class="step-btn" aria-expanded="false" aria-controls="step-body-5"><span class="num" aria-hidden="true">5</span><span class="step-title">邊境鎮搭 shared taxi 直達 Kunduz</span><span class="acc-arrow" aria-hidden="true">↓</span></button></h3>
 <div class="acc-body step-body" id="step-body-5" inert><div class="acc-inner step-inner">
-  <figure class="photo"><img class="main" data-img="img/11.jpg" alt="邊境鎮街邊一排淺藍色計程車"></figure>
-  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Shared Taxi</span><span class="coord">37.189933, 68.609674</span><button type="button" class="copybtn" data-coord="37.189933, 68.609674">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=37.189933,68.609674" target="_blank" rel="noopener">Google Maps</a><span class="cnote">鎮中心</span></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Shared Taxi 在鎮中心"><img data-img="img/12.png" alt=""><span class="rbox " style="left:30%;top:41.5%;width:40%;height:17%"><span class="rlabel">Shared Taxi</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
+  <figure class="photo"><img class="main" data-wait="img/11.jpg" width="480" height="270" alt="邊境鎮街邊一排淺藍色計程車"></figure>
+  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Shared Taxi</span><span class="coord">37.189933, 68.609674</span><button type="button" class="copybtn" data-coord="37.189933, 68.609674">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=37.189933,68.609674" target="_blank" rel="noopener">Google Maps</a><span class="cnote">鎮中心</span></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Shared Taxi 在鎮中心"><img data-wait="img/12.png" width="840" height="1040" alt=""><span class="rbox " style="left:30%;top:41.5%;width:40%;height:17%"><span class="rlabel">Shared Taxi</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
   <p class="figcap">邊境鎮的計程車排。<span data-cr="dev15@165" data-no-i18n><b>Life of Dev・12月15日</b></span></p>
   <p class="do">就在邊境鎮上車，shared taxi 約 4 人共乘，直達 Kunduz 市區。<b>不用走路去找車，車就在鎮上。</b></p>
   <p class="do">司機多收 100–200 AFN 或沿途有問題，打給 Murtaza：<a href="tel:+93779901312" style="color:#e11d48;font-weight:800">+93 779 901 312</a>（WhatsApp 同號），他認識司機可代為溝通。</p>
@@ -1511,8 +1512,8 @@ html[lang="ur"] .card .hist p{line-height:2}
 <div class="step acc-step">
 <h3 class="step-h"><button type="button" class="step-btn" aria-expanded="false" aria-controls="step-body-6"><span class="num" aria-hidden="true">6</span><span class="step-title">Kunduz 資訊與文化局辦 travel permit</span><span class="acc-arrow" aria-hidden="true">↓</span></button></h3>
 <div class="acc-body step-body" id="step-body-6" inert><div class="acc-inner step-inner">
-  <figure class="photo"><img class="main" data-img="img/13.jpg" alt="Kunduz 資訊與文化局藍色大門與招牌"></figure>
-  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Permit Office</span><span class="coord">36.697762, 68.884577</span><button type="button" class="copybtn" data-coord="36.697762, 68.884577">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=36.697762,68.884577" target="_blank" rel="noopener">Google Maps</a><span class="cnote">待核實</span></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Permit Office 在 Kunduz"><img data-img="img/14.png" alt=""><span class="rbox " style="left:30%;top:41.5%;width:40%;height:17%"><span class="rlabel">Permit Office</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
+  <figure class="photo"><img class="main" data-wait="img/13.jpg" width="640" height="360" alt="Kunduz 資訊與文化局藍色大門與招牌"></figure>
+  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Permit Office</span><span class="coord">36.697762, 68.884577</span><button type="button" class="copybtn" data-coord="36.697762, 68.884577">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=36.697762,68.884577" target="_blank" rel="noopener">Google Maps</a><span class="cnote">待核實</span></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Permit Office 在 Kunduz"><img data-wait="img/14.png" width="840" height="1040" alt=""><span class="rbox " style="left:30%;top:41.5%;width:40%;height:17%"><span class="rlabel">Permit Office</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
   <p class="figcap">Kunduz 資訊與文化局大門。<span data-cr="dev15@3075" data-no-i18n><b>Life of Dev・12月15日</b></span></p>
   <p class="do">到 Kunduz 先辦 travel permit，把要去的省份一次寫齊（費用看下方 permit 表）。</p>
   <span class="meta">預留一整天跑辦公室</span>
@@ -1521,12 +1522,12 @@ html[lang="ur"] .card .hist p{line-height:2}
 <div class="step acc-step">
 <h3 class="step-h"><button type="button" class="step-btn" aria-expanded="false" aria-controls="step-body-7"><span class="num" aria-hidden="true">7</span><span class="step-title">Kunduz 車站搭巴士／minibus 往 Kabul</span><span class="acc-arrow" aria-hidden="true">↓</span></button></h3>
 <div class="acc-body step-body" id="step-body-7" inert><div class="acc-inner step-inner">
-  <figure class="photo"><img class="main" data-img="img/15.jpg" alt="Kunduz 車站的大型巴士"></figure>
-  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Bus Station</span><span class="coord">36.738884, 68.869858</span><button type="button" class="copybtn" data-coord="36.738884, 68.869858">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=36.738884,68.869858" target="_blank" rel="noopener">Google Maps</a><span class="cnote">市中心近似，依路線分站</span></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Bus Station 在 Kunduz"><img data-img="img/16.png" alt=""><span class="rbox " style="left:30%;top:41.5%;width:40%;height:17%"><span class="rlabel">Bus Station</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
+  <figure class="photo"><img class="main" data-wait="img/15.jpg" width="480" height="270" alt="Kunduz 車站的大型巴士"></figure>
+  <div class="inforow"><div class="coords"><div class="coordrow"><span class="cname">Bus Station</span><span class="coord">36.738884, 68.869858</span><button type="button" class="copybtn" data-coord="36.738884, 68.869858">複製</button><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=36.738884,68.869858" target="_blank" rel="noopener">Google Maps</a><span class="cnote">市中心近似，依路線分站</span></div></div><div class="side"><div class="minimap" aria-label="地圖：紅框 Bus Station 在 Kunduz"><img data-wait="img/16.png" width="840" height="1040" alt=""><span class="rbox " style="left:30%;top:41.5%;width:40%;height:17%"><span class="rlabel">Bus Station</span></span></div><span class="attr"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span></div></div>
   <p class="figcap">Kunduz 車站實拍車型是大型 coach，不一定是 minibus。<span data-cr="bankrupt@135" data-no-i18n><b>Travelling Bankrupt・9月25日</b></span></p>
   <p class="do">在 Kunduz 車站買票上車往 Kabul。上車前先確認這台車的目的地是 Kabul。往西去 Mazar-i-Sharif 也在 Kunduz 搭 shared taxi，約 4–5 小時，permit 要列 Balkh 省。</p>
   <p class="do"><b>Mazar → Kabul 一天走法：</b>清晨從 Mazar-i-Sharif 搭 shared taxi 到 Samangan（Aybak）約 2 小時，Takht-e Rostam 停 1 小時，再到主路邊找 shared taxi 直達 Kabul，傍晚到。Permit 要列 Samangan；Baghlan 不過夜、同日到 Kabul 不用列。冬季 Salang Pass 路面可能積雪濕滑。<span data-cr="murtaza" data-no-i18n><b>Murtaza・12月17日</b></span></p>
-  <figure class="photo" style="margin-top:12px"><img class="main" data-img="img/17.jpg" alt="Salang 初雪，淺藍計程車停在雪地路邊，地上放著雪鏈"></figure>
+  <figure class="photo" style="margin-top:12px"><img class="main" data-wait="img/17.jpg" width="640" height="360" alt="Salang 初雪，淺藍計程車停在雪地路邊，地上放著雪鏈"></figure>
   <p class="figcap">Salang 初雪警告：計程車停路邊、雪鏈放地上，冬季過 Salang Pass 先確認路況。<span data-cr="yourafg@70" data-no-i18n><b>Your Afghanistan・12月10日</b></span></p>
   <span class="meta">車站買票・上車前確認目的地</span>
 </div></div>
@@ -2443,6 +2444,24 @@ document.querySelectorAll('.step-btn').forEach(function(b){
     });
   });
 })();
+/* 還沒下載的照片先佔好位置（Safari 不看 width／height，用同比例的空白 SVG 撐住），照片到了畫面不會跳 */
+[].forEach.call(document.querySelectorAll('img[data-wait],img[data-src]'),function(im){
+  im.src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 "+im.getAttribute('width')+' '+im.getAttribute('height')+"'/%3E";
+});
+/* 過境步驟：照片等展開才下載。先載正在看的那一步，其餘在背景兩張兩張補齊，走到訊號差的地方也看得到 */
+(function(){
+  var sec=document.getElementById('border-steps'),got={},busy=0,bad=0;if(!sec)return;
+  function next(){
+    if(busy>1||!sec.classList.contains('open'))return;
+    var im=sec.querySelector('.acc-step.open img[data-wait]')||sec.querySelector('img[data-wait]');if(!im)return;
+    var p=im.getAttribute('data-wait');im.removeAttribute('data-wait');busy++;
+    (got[p]=got[p]||fetch(p+'.txt').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}))
+      .then(function(b){im.src='data:image/'+(/png$/.test(p)?'png':'jpeg')+';base64,'+b.trim();bad=0;busy--;next();})
+      .catch(function(){delete got[p];busy--;setTimeout(function(){im.setAttribute('data-wait',p);next();},4000*++bad);});
+    next();
+  }
+  new MutationObserver(next).observe(sec,{attributes:true,attributeFilter:['class'],subtree:true});
+})();
 renderFilm();renderCity();
 if(location.hash==='#kabul')setMode('city');
 if(location.hash==='#border-steps'||location.hash==='#sos-acc'||location.hash==='#permit-acc'){
@@ -2740,5 +2759,5 @@ if(jsalert)jsalert.hidden=true;
 if(window.__afgFlush)setTimeout(window.__afgFlush,0);
 })();
 </script>
-<script src="track.js?v=d91aab4c" async fetchpriority="low"></script><script>(function(){var cache={};function loadImg(im){var p=im.getAttribute('data-img')||im.getAttribute('src');if(!p||!/^img\//.test(p)||im.dataset.loaded)return;im.dataset.loaded='1';if(!cache[p])cache[p]=fetch(p+'.txt').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});cache[p].then(function(b){var ext=p.split('.').pop();var mime=ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg';im.src='data:'+mime+';base64,'+b.trim();}).catch(function(){delete im.dataset.loaded;});}function scan(root){if(root.querySelectorAll)root.querySelectorAll('img[data-img],img[src^="img/"]').forEach(loadImg);if(root.tagName==='IMG')loadImg(root);}scan(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});});}).observe(document.body,{childList:true,subtree:true});})();</script></body>
+<script>(function(){var cache={};function loadImg(im){var p=im.getAttribute('data-img')||im.getAttribute('src');if(!p||!/^img\//.test(p)||im.dataset.loaded)return;im.dataset.loaded='1';if(!cache[p])cache[p]=fetch(p+'.txt').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});cache[p].then(function(b){var ext=p.split('.').pop();var mime=ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg';im.src='data:'+mime+';base64,'+b.trim();}).catch(function(){delete im.dataset.loaded;});}function scan(root){if(root.querySelectorAll)root.querySelectorAll('img[data-img],img[src^="img/"]').forEach(loadImg);if(root.tagName==='IMG')loadImg(root);}scan(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});});}).observe(document.body,{childList:true,subtree:true});})();</script></body>
 </html>
