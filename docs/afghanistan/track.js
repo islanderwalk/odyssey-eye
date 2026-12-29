@@ -131,6 +131,9 @@ doc.addEventListener('click',function(e){
 },true);
 /* 換語言：等畫面真的換了才記；慢網連點幾次只算一次 */
 var lg=A.lang();new MutationObserver(function(){var l=A.lang();if(l!==lg){ev('language_switch',cur&&cur.node,null,null,lg+'>'+l);lg=l;}}).observe(root,{attributes:true,attributeFilter:['lang']});
+/* 布卡開場：用手掀開（lift）、點一下掀開（tap）還是直接看地圖（skip），花了多久 */
+function veil(){var v=window.VEIL;if(!v||!v.how)return false;ev('node_click','sec:veil',cur&&cur.node,v.ms,v.how);return true;}
+if(!veil())doc.addEventListener('veil',veil);
 doc.addEventListener('copy',function(){var n=String(getSelection()||'').length;if(n){S.flags|=4;ev('copy',cur&&cur.node,null,null,'text:'+n);}});
 
 /* 捲動：整頁四個里程碑、卡片內文讀到哪、照片看到第幾張 */
