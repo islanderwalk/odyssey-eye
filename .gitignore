@@ -7,6 +7,8 @@ __pycache__/
 reports/*/evidence_lane_*.jsonl
 .DS_Store
 *.mp4
+# 互動地圖自己拍的影片要一起發布；爬來的影片仍然不收
+!docs/afghanistan/video/*.mp4
 *.wav
 *.transcript.json
 .venv/
