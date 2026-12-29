@@ -12,6 +12,15 @@ binding = "DB"
 database_name = "afghanistan-analytics-v2"
 database_id = "00000000-0000-0000-0000-000000000000"
 
+# 舊版統計的原始紀錄（2026-12-18 到 12-29），只讀
+[[durable_objects.bindings]]
+name = "ANALYTICS_DO"
+class_name = "AnalyticsStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AnalyticsStore"]
+
 [vars]
 # 動作明細保留幾天；0 = 不刪
 RETENTION_DAYS = "0"

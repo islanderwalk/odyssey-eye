@@ -55,14 +55,15 @@ function head(R){
   return '<div class="sx-bar"><button type="button" class="sx-fbtn" data-a="filter">'+range()+(chips?'・已篩選':'')+' <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5"/></svg></button><nav class="sx-jump" aria-label="跳到">'+PARTS.map(p=>'<button type="button" data-a="jump" data-v="'+p[0]+'">'+p[1]+'</button>').join('')+'</nav></div>'
     +'<div class="sx-chips">'+chips+'</div><p class="sx-live" id="sx-live"><span class="sx-dot"></span><span>讀取即時人數…</span></p>'+mine();
 }
-/* 很像站主自己的一群：同一種手機、同一個時區、同一家電信商，次數又多 */
+/* 很像站主自己的來訪：先比「和手上這支同一種螢幕」，少見的尺寸就夠認人；常見尺寸要再加上同時區、同電信商 */
+const COMMON=['375×667','375×812','390×844','393×852','402×874','414×896','428×926','430×932','440×956','420×912','360×800','412×915','393×873','1920×1080'],MYDEV=/iPhone|iPad/.test(navigator.userAgent)?'ios':/Android/.test(navigator.userAgent)?'android':'desktop',MYSCR=screen.width+'×'+screen.height;
 function twins(){
-  const no=S.get('afg.notme')||[],m={};rows.forEach(r=>{if(r.kind!=='visitor')return;const k=[r.dev,scr(r)||'',r.tz||'',r.org||''].join('|');(m[k]=m[k]||[]).push(r);});
-  return Object.keys(m).filter(k=>m[k].length>=8&&m[k].length>=rows.length*.15&&no.indexOf(k)<0).map(k=>[k,m[k]]).sort((a,b)=>b[1].length-a[1].length)[0];
+  const no=S.get('afg.notme')||[],V=rows.filter(r=>r.kind==='visitor'),m={},me=V.filter(r=>r.dev===MYDEV&&scr(r)===MYSCR);if(me.length>=3&&COMMON.indexOf(MYSCR)<0&&no.indexOf('mine')<0)return ['mine',me];
+  V.forEach(r=>{const k=[r.dev,scr(r)||'',r.tz||'',r.org||''].join('|');(m[k]=m[k]||[]).push(r);});return Object.keys(m).filter(k=>m[k].length>=8&&m[k].length>=rows.length*.15&&no.indexOf(k)<0).map(k=>[k,m[k]]).sort((a,b)=>b[1].length-a[1].length)[0];
 }
 function mine(){
-  const t=twins();if(!t)return '';const r=t[1][0];
-  return '<div class="sx-card" style="margin-top:12px;flex:none"><b>這 '+t[1].length+' 次是你自己嗎？</b><p style="margin:5px 0 0;font-size:13.5px;color:var(--muted)">同一種手機、同一個地方：'+[devName(r.dev),scr(r),r.tz,r.org&&r.org+(r.dc?'（機房，多半是 VPN）':'')].filter(Boolean).map(esc).join('・')+'</p><div class="sx-row"><button type="button" class="sx-btn pri" data-a="me" data-v="'+esc(t[0])+'">是我，不要算</button><button type="button" class="sx-btn" data-a="notme" data-v="'+esc(t[0])+'">不是我</button></div></div>';
+  const t=twins();if(!t)return '';const r=t[1][0],own=t[0]==='mine';
+  return '<div class="sx-card" style="margin-top:12px;flex:none"><b>這 '+t[1].length+' 次是你自己嗎？</b><p style="margin:5px 0 0;font-size:13.5px;color:var(--muted)">'+(own?'螢幕和你手上這支一樣，都是 '+MYSCR+'，這個尺寸很少見。':'同一種手機、同一個地方：'+[devName(r.dev),scr(r),r.tz,r.org&&r.org+(r.dc?'（機房，多半是 VPN）':'')].filter(Boolean).map(esc).join('・')+'。')+'排除後，公開頁的總數也會跟著變少，之後隨時可以加回來。</p><div class="sx-row"><button type="button" class="sx-btn pri" data-a="me" data-v="'+esc(t[0])+'">是我，不要算</button><button type="button" class="sx-btn" data-a="notme" data-v="'+esc(t[0])+'">不是我</button></div></div>';
 }
 function kpis(R,P){
   const a=agg(R),b=agg(P),n=Date.now(),t=D0(n),T=inSpan(t,n+6e4).length,Y=inSpan(t-DAY,n-DAY).length,all=rows.filter(r=>ok(r)).length;
@@ -191,7 +192,7 @@ function wireHeat(){
 }
 
 /* ── 紀錄：在後端找，一次 40 筆 ── */
-const LG={q:'',type:[],rows:[],show:12,end:false,last:0,err:null},MAIN='node_enter,outbound_click,copy,photo_view,video_play,language_switch,error';
+const LG={q:'',type:[],rows:[],show:12,end:false,last:0,err:null},MAIN='node_enter,node_click,outbound_click,copy,photo_view,video_play,language_switch,error';
 function logQs(x,all){const h=['owner','bot','test'].filter(k=>F.kind.indexOf(k)<0),p=new URLSearchParams(Object.assign({view:'events',limit:40,from:span()[0],hide:h.join(',')},x));if(!all){if(LG.q){const q=LG.q.toLowerCase(),has=x=>String(x).toLowerCase().indexOf(q)>=0,put=(k,l)=>{if(l.length)p.set(k,l.slice(0,25).join(','));};p.set('q',LG.q);put('qn',A.ids.concat(Object.keys(NAME)).filter(n=>n[0]!=='-'&&has(name(n))));put('qc',tally(rows,r=>r.cc).map(x=>x[0]).filter(c=>has(land(c))));put('qs',Object.keys(SRC).filter(k=>has(SRC[k][0])));put('qd',Object.keys(DEV).filter(k=>has(DEV[k][0])));}if(LG.type.length)p.set('type',LG.type.join(','));else if(!LG.q)p.set('type',MAIN);}if(F.node.length)p.set('node',F.node.join(','));if(F.src.length)p.set('source',F.src.join(','));if(F.cc.length)p.set('country',F.cc.join(','));if(F.dev.length)p.set('device',F.dev.join(','));return '/stats?'+p;}
 function what(e){
   const v=e.val;switch(e.type){case 'node_exit':return '離開 '+name(e.node)+'，停了 '+stay(e.ms).replace(/<\/?small>/g,'');case 'node_enter':return '打開 '+name(e.node);case 'scroll_depth':return '整頁捲到 '+v+'%';case 'language_switch':return '換語言 '+(v||'').split('>').map(langName).join(' → ');
@@ -204,7 +205,7 @@ function logPart(){
   return sect('log','每一個動作','','<input class="sx-in" id="sx-q" type="search" enterkeyhint="search" autocapitalize="off" autocomplete="off" placeholder="找景點、城市、手機、IP、電信商…" aria-label="搜尋紀錄" value="'+esc(LG.q)+'"><div class="sx-chips" id="sx-ty"></div><div id="sx-lg" style="margin-top:8px"></div><div class="sx-row" id="sx-lm"></div>'
     +fold('exp','匯出目前篩選的結果','<div class="sx-row" style="margin:0 0 12px"><button type="button" class="sx-btn" data-a="exp" data-v="csv">動作 CSV</button><button type="button" class="sx-btn" data-a="exp" data-v="json">動作 JSON</button><button type="button" class="sx-btn" data-a="exp" data-v="visits">來訪 CSV</button></div>')+'<div id="sx-er"></div>');
 }
-const TY=[['node_enter','打開'],['marker_tap','點地圖'],['outbound_click','外部連結'],['copy','複製'],['photo_view','看大圖'],['video_play','影片'],['language_switch','換語言'],['node_exit','停留'],['error','錯誤']];
+const TY=[['node_enter','打開'],['marker_tap','點地圖'],['node_click','點按鈕'],['outbound_click','外部連結'],['copy','複製'],['photo_view','看大圖'],['video_play','影片'],['language_switch','換語言'],['node_exit','停留'],['error','錯誤']];
 function drawLog(){
   const g=root.querySelector('#sx-lg');if(!g)return;root.querySelector('#sx-ty').innerHTML=TY.map(t=>'<button type="button" class="sx-chip" style="min-height:44px" data-a="ty" data-v="'+t[0]+'" aria-pressed="'+(LG.type.indexOf(t[0])>=0)+'">'+t[1]+'</button>').join('');
   g.innerHTML=LG.err?empty('紀錄讀不到。','<br><button type="button" class="sx-btn" data-a="logre">重試</button>'):LG.rows.length?LG.rows.slice(0,LG.show).map(e=>logRow(e,e.fresh)).join(''):LG.last?empty(LG.q||LG.type.length?'沒有符合的紀錄。':'這個範圍還沒有動作紀錄。'):S.skel();LG.rows.forEach(e=>{e.fresh=0;});
@@ -266,7 +267,7 @@ async function whoSheet(v,bk){
     +'<div class="sx-row"><button type="button" class="sx-btn" data-a="own" data-v="'+esc(v)+'" data-on="'+(own?0:1)+'">'+(own?'不是我，重新計入':'這是我自己，不要算')+'</button></div>',{back:bk});
 }
 function line(s,E,i){
-  if(!s.path)return '<p class="sx-note">沒有收集路徑。</p>';const o=[],ex={};E.forEach(e=>{if(e.type==='node_exit')(ex[e.node]=ex[e.node]||[]).push(e.ms);});const sk={node_exit:1,node_enter:1,marker_tap:1,map_tap:1};
+  if(!s.path)return E.length?'<ol class="sx-tl">'+E.map(e=>'<li><b>'+esc(what(e))+'</b><small>'+hms(e.ts)+'</small></li>').join('')+'</ol><p class="sx-note">舊紀錄只有點擊，沒有每一站停多久。</p>':'<p class="sx-note">舊紀錄，沒有收集路徑。</p>';const o=[],ex={};E.forEach(e=>{if(e.type==='node_exit')(ex[e.node]=ex[e.node]||[]).push(e.ms);});const sk={node_exit:1,node_enter:1,marker_tap:1,map_tap:1};
   E.forEach(e=>{if(e.type==='node_enter'){const m=ex[e.node]&&ex[e.node].shift();o.push('<li><b>'+esc(name(e.node))+'</b><small>'+hms(e.ts)+(m==null?'':'・停 '+stay(m).replace(/<\/?small>/g,''))+'</small></li>');}else if(!sk[e.type]&&!(e.type==='node_click'&&A.idx(e.node)>=0))o.push('<li class="s">'+esc(what(e))+' <small>'+hms(e.ts)+'</small></li>');});
   if(!o.length)s.path.forEach(p=>o.push('<li><b>'+esc(name(p[0]))+'</b><small>停 '+stay(p[1]).replace(/<\/?small>/g,'')+'</small></li>'));
   return '<ol class="sx-tl">'+o.join('')+'<li class="s">離開'+(s.exit?'，最後停在 '+esc(name(s.exit)):'')+' <small>'+hms(s.t1)+'</small></li></ol><button type="button" class="sx-btn" data-a="play" data-v="'+i+'" style="margin-top:8px">在地圖上重播這一趟</button>';

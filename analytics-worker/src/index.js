@@ -5,6 +5,8 @@
 // POST /login     密碼換通行證；第一次用一次性代碼設定密碼
 // POST /own       站主：把某個瀏覽器或某幾次來訪標成自己，之後不計入統計
 import { parseUA, BOT, DATACENTER } from './ua.js';
+import { copyLegacy } from './legacy.js';
+export { AnalyticsStore } from './legacy.js';
 
 const SITES = [/^https:\/\/islanderwalk\.github\.io$/, /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/];
 const TYPES = new Set(['node_enter', 'node_exit', 'node_click', 'marker_tap', 'map_tap', 'map_zoom', 'scroll_depth', 'language_switch', 'photo_view', 'video_play', 'video_progress', 'copy', 'outbound_click', 'error', 'perf']);
@@ -202,12 +204,12 @@ async function owner(req, env, url) {
 async function publicStats(req, env, url) {
   const days = int(url.searchParams.get('days') || 30, 1, 90) || 30, now = Date.now(), today = dayOf(now), from = dayOf(now - (days - 1) * DAY), start = d => Date.parse(d + 'T00:00:00Z') - KABUL * 6e4, q = s => env.DB.prepare(s);
   // 已經加總過的日子讀 daily，之後的日子（通常只有今天）直接數；跨過午夜到加總完成之間也不會少算
-  const sum0 = (await q(`SELECT COALESCE(sum(visits),0) c, min(day) since, max(day) last FROM daily WHERE k='all' AND day<?1`).bind(today).first()) || {}, edge = sum0.last ? start(sum0.last) + DAY : 0, live = `kind='visitor' AND (t0>=${edge}${sum0.since ? ` OR t0<${start(sum0.since)}` : ''})`, D = `date((t0+${KABUL}*60000)/1000,'unixepoch')`;
+  const sum0 = (await q(`SELECT COALESCE(sum(visits),0) c, min(CASE WHEN visits>0 THEN day END) since, max(day) last FROM daily WHERE k='all' AND day<?1`).bind(today).first()) || {}, edge = sum0.last ? start(sum0.last) + DAY : 0, live = `kind='visitor' AND (t0>=${edge}${sum0.since ? ` OR t0<${start(sum0.since)}` : ''})`, D = `date((t0+${KABUL}*60000)/1000,'unixepoch')`;
   const [past, cur, curDim, uniq] = (await env.DB.batch([
     q(`SELECT day,k,v,visits,ms,timed FROM daily WHERE day>=?1 AND day<?2 AND k IN ('all','cc','node')`).bind(from, today),
     q(`SELECT ${D} day, count(*) visits, sum(ms) ms, sum(ms>0) timed FROM sessions WHERE ${live} GROUP BY 1`),
-    q(`SELECT 'cc' k, COALESCE(cc,'') v, count(*) visits FROM sessions WHERE ${live} AND t0>=${start(from)} GROUP BY 2 UNION ALL SELECT 'node', e.node, count(DISTINCT e.sid) FROM events e JOIN sessions s ON s.id=e.sid WHERE s.kind='visitor' AND (s.t0>=${edge}${sum0.since ? ` OR s.t0<${start(sum0.since)}` : ''}) AND s.t0>=${start(from)} AND e.type='node_enter' AND e.node LIKE 'sight:%' GROUP BY 2`),
-    q(`SELECT count(DISTINCT vid) c, (SELECT min(t0) FROM sessions WHERE v=2) deep FROM sessions WHERE kind='visitor' AND t0>=${start(from)}`)
+    q(`SELECT 'cc' k, COALESCE(cc,'') v, count(*) visits FROM sessions WHERE ${live} AND t0>=${start(from)} GROUP BY 2 UNION ALL SELECT 'node', e.node, count(DISTINCT e.sid) FROM events e JOIN sessions s ON s.id=e.sid WHERE s.kind='visitor' AND (s.t0>=${edge}${sum0.since ? ` OR s.t0<${start(sum0.since)}` : ''}) AND s.t0>=${start(from)} AND e.type IN ('node_enter','node_click') AND e.node LIKE 'sight:%' GROUP BY 2`),
+    q(`SELECT count(DISTINCT vid) c, (SELECT min(e.ts) FROM events e JOIN sessions s ON s.id=e.sid WHERE s.kind='visitor' AND e.node LIKE 'sight:%') deep FROM sessions WHERE kind='visitor' AND t0>=${start(from)}`)
   ])).map(r => r.results);
   const T = {}, add = (k, v, n) => { (T[k] ||= {})[v] = (T[k]?.[v] || 0) + n; }; let ms = 0, timed = 0, total = sum0.c || 0; const daily = {};
   for (const r of past) { if (r.k === 'all') { daily[r.day] = r.visits; ms += r.ms || 0; timed += r.timed || 0; } else add(r.k, r.v, r.visits); }
@@ -226,7 +228,7 @@ export async function rollup(env, now = Date.now(), back = 3) {
     const day = dayOf(now - i * DAY), a = Date.parse(day + 'T00:00:00Z') - KABUL * 6e4, b = a + DAY, S = `FROM sessions WHERE kind='visitor' AND t0>=${a} AND t0<${b}`, put = (k, v) => `INSERT OR REPLACE INTO daily(day,k,v,visits,visitors,ms,timed) SELECT '${day}','${k}',${v},count(*),count(DISTINCT vid),sum(ms),sum(ms>0) ${S} GROUP BY 3`;
     await env.DB.batch([env.DB.prepare(`DELETE FROM daily WHERE day='${day}'`), env.DB.prepare(`INSERT INTO daily(day,k,v,visits,visitors,ms,timed) SELECT '${day}','all','',count(*),count(DISTINCT vid),sum(ms),sum(ms>0) ${S}`),
       env.DB.prepare(put('cc', `COALESCE(cc,'')`)), env.DB.prepare(put('dev', `COALESCE(dev,'')`)), env.DB.prepare(put('src', `COALESCE(src,'direct')`)),
-      env.DB.prepare(`INSERT OR REPLACE INTO daily(day,k,v,visits,visitors,ms,timed) SELECT '${day}','node',e.node,count(DISTINCT e.sid),count(DISTINCT s.vid),sum(CASE WHEN e.type='node_exit' THEN e.ms END),sum(e.type='node_exit') FROM events e JOIN sessions s ON s.id=e.sid WHERE s.kind='visitor' AND s.t0>=${a} AND s.t0<${b} AND e.node LIKE 'sight:%' GROUP BY e.node`)]);
+      env.DB.prepare(`INSERT OR REPLACE INTO daily(day,k,v,visits,visitors,ms,timed) SELECT '${day}','node',e.node,count(DISTINCT e.sid),count(DISTINCT s.vid),sum(CASE WHEN e.type='node_exit' THEN e.ms END),sum(e.type='node_exit') FROM events e JOIN sessions s ON s.id=e.sid WHERE s.kind='visitor' AND s.t0>=${a} AND s.t0<${b} AND e.type IN ('node_enter','node_exit','node_click') AND e.node LIKE 'sight:%' GROUP BY e.node`)]);
   }
   const keep = int(env.RETENTION_DAYS, 0, 5000); if (keep >= 30) await env.DB.prepare('DELETE FROM events WHERE ts<?1').bind(now - keep * DAY).run();
   await env.DB.prepare(`DELETE FROM meta WHERE k LIKE 'w%' AND k<?1`).bind('w' + new Date(now - 40 * DAY).toISOString().slice(0, 10)).run();
@@ -266,6 +268,7 @@ export default {
         if (!await isOwner(req, env)) { tooMany('k' + ip, 12); return json(req, { error: 'key' }, 401); }
         await rollup(env, (num(url.searchParams.get('before')) || Date.now()), 7); return json(req, { ok: 1 });
       }
+      if (env.LEGACY_COPY && P === '/' + env.LEGACY_COPY) return json(req, await copyLegacy(env));
       if (P === '/health') return json(req, { ok: true, v: 2, owner: !!await env.DB.prepare(`SELECT 1 x FROM auth WHERE k='pw'`).first() });
       return json(req, { error: 'not found' }, 404);
     } catch (e) { console.log(P, e.stack || e.message); return json(req, { error: 'server' }, 500); }
