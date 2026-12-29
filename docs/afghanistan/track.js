@@ -150,10 +150,10 @@ function bug(m,st){if(errs++<5)ev('error',cur&&cur.node,null,null,String(m).slic
 addEventListener('error',function(e){if(e.target&&e.target!==window&&e.target.tagName){perf.rerr=(perf.rerr||0)+1;return;}bug(e.message||'error',e.error&&e.error.stack||(e.filename||'')+':'+(e.lineno||''));},true);
 addEventListener('unhandledrejection',function(e){var r=e.reason||{};bug('promise: '+(r.message||r),r.stack);});
 try{new PerformanceObserver(function(l){l.getEntries().forEach(function(x){perf.lcp=Math.round(x.startTime);});}).observe({type:'largest-contentful-paint',buffered:true});}catch(e){}
+try{new PerformanceObserver(function(l){l.getEntries().forEach(function(x){if(x.name==='first-contentful-paint')perf.fcp=Math.round(x.startTime);});}).observe({type:'paint',buffered:true});}catch(e){}   // 用監聽的：載入事件可能比第一次畫面還早
 function speed(){
   var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
   if(n.responseStart>0)perf.ttfb=Math.round(n.responseStart);if(n.domContentLoadedEventEnd>0)perf.dcl=Math.round(n.domContentLoadedEventEnd);if(n.loadEventEnd>0)perf.load=Math.round(n.loadEventEnd);
-  try{performance.getEntriesByType('paint').forEach(function(x){if(x.name==='first-contentful-paint')perf.fcp=Math.round(x.startTime);});}catch(e){}
 }
 if(doc.readyState==='complete')setTimeout(speed,50);else addEventListener('load',function(){setTimeout(speed,50);});
 
