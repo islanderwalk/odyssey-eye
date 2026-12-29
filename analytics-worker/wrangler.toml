@@ -1,0 +1,28 @@
+name = "afghanistan-analytics"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# 每天喀布爾時間 00:40 把前幾天加總進 daily
+[triggers]
+crons = ["10 20 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "afghanistan-analytics-v2"
+database_id = "7a21b4fb-5348-4f9b-89ee-79ce1015f24b"
+
+# 舊版統計的原始紀錄（2026-12-18 到 12-29），只讀
+[[durable_objects.bindings]]
+name = "ANALYTICS_DO"
+class_name = "AnalyticsStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AnalyticsStore"]
+
+[vars]
+# 動作明細保留幾天；0 = 不刪
+RETENTION_DAYS = "0"
+
+# 站主登入不用設機密：密碼由站主在頁面上自己設，資料庫只存雜湊（auth 表）
