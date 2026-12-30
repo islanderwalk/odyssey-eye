@@ -1,8 +1,9 @@
-a.woff2, b.woff2  Kufi Line TC. Chinese lettering drawn on the grid of square Kufic. Skeletons taken from Cubic 11 (https://github.com/ACh-K/Cubic-11), redrawn as even lines with rounded bends and rhombic dots.
-l.woff2           Subset of Firjar (https://github.com/Mestaratype/Firjar).
-s1  Cubic 11 (redrawn), Rack Kufi      s4  Cubic 11 (redrawn), Kufam          s5  Noto Sans TC, Gulzar
-s6  Dela Gothic One, Lalezar           (s1 to s6 are only used while choosing a style in the preview)
-s7  WD-XL Lubrifont TC (https://github.com/NightFurySL2001/WD-XL-font) for Chinese, Rakkas (https://github.com/zeynepakay/Rakkas) for Latin and Urdu,
-    WD-XL Lubrifont JP N for Japanese, Do Hyeon for Korean, Chonburi for Thai, Philosopher for Russian. Subsets.
+Lettering of the page. q<set>z = Chinese, q<set>l = Latin, q<set>f = Persian (Dari). All files are subsets.
+A  Gulzar (https://github.com/googlefonts/Gulzar) for Persian and Latin; qiji-font (https://github.com/LingDong-/qiji-font) for Chinese,
+   outlines simplified, two characters redrawn. Characters missing in the Ming prints come from its own fallback, based on Source Han Serif.
+B  Qahiri (https://github.com/aliftype/qahiri); Zen Antique (https://github.com/googlefonts/zen-antique), a few characters built from its parts.
+C  Noto Nastaliq Urdu (https://github.com/notofonts/nastaliq); Cactus Classical Serif (https://github.com/MoonlitOwen/CactusSerif);
+   Cormorant Garamond (https://github.com/CatharsisFonts/Cormorant).
+D  Aref Ruqaa (https://github.com/aliftype/aref-ruqaa); Yuji Mai (https://github.com/Kinutafontfactory/Yuji), a few characters built from its parts.
 All sources and these files: SIL Open Font License 1.1, https://openfontlicense.org
 Map relief: ETOPO1, NOAA (public domain).
