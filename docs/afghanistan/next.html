@@ -912,7 +912,7 @@ function frame(t){
   acc+=dt;while(acc>1/120){step(1/120);acc-=1/120;}draw(t);
   if(g&&++frames>6&&frames<31){slow+=dt;if(frames===30&&slow/24>.028){if(D>1){D=1;frames=slow=0;size();draw(t);}else if(slow/24>.07)plain();}}
   var move=0;for(var i=0;i<N;i++)move=Math.max(move,Math.abs(S[i]));
-  if(state==='go'){var lo=1e9;for(i=0;i<N;i++)lo=Math.min(lo,L[i]);if(lo>hv*.5)words();if(lo>H+90){bare();return;}}
+  if(state==='go'){var lo=1e9;for(i=0;i<N;i++)lo=Math.min(lo,L[i]);if(lo>hv*.5)words();if(lo>H+Math.min(90,H*.12)){bare();return;}}
   if(drag||hint||state==='go'||move>.4||(!still&&t<idle)||Math.abs(want)>.1)raf=requestAnimationFrame(frame);
 }
 function run(){if(!raf&&(state==='rest'||state==='go')){last=performance.now();raf=requestAnimationFrame(frame);}}
