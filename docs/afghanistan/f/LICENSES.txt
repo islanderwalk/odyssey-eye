@@ -1,4 +1,8 @@
 a.woff2, b.woff2  Kufi Line TC. Chinese lettering drawn on the grid of square Kufic. Skeletons taken from Cubic 11 (https://github.com/ACh-K/Cubic-11), redrawn as even lines with rounded bends and rhombic dots.
 l.woff2           Subset of Firjar (https://github.com/Mestaratype/Firjar).
-Both sources and these files: SIL Open Font License 1.1, https://openfontlicense.org
+s1  Cubic 11 (redrawn), Rack Kufi      s4  Cubic 11 (redrawn), Kufam          s5  Noto Sans TC, Gulzar
+s6  Dela Gothic One, Lalezar           (s1 to s6 are only used while choosing a style in the preview)
+s7  WD-XL Lubrifont TC (https://github.com/NightFurySL2001/WD-XL-font) for Chinese, Rakkas (https://github.com/zeynepakay/Rakkas) for Latin and Urdu,
+    WD-XL Lubrifont JP N for Japanese, Do Hyeon for Korean, Chonburi for Thai, Philosopher for Russian. Subsets.
+All sources and these files: SIL Open Font License 1.1, https://openfontlicense.org
 Map relief: ETOPO1, NOAA (public domain).
