@@ -1,0 +1,4 @@
+a.woff2, b.woff2  Kufi Line TC. Chinese lettering drawn on the grid of square Kufic. Skeletons taken from Cubic 11 (https://github.com/ACh-K/Cubic-11), redrawn as even lines with rounded bends and rhombic dots.
+l.woff2           Subset of Firjar (https://github.com/Mestaratype/Firjar).
+Both sources and these files: SIL Open Font License 1.1, https://openfontlicense.org
+Map relief: ETOPO1, NOAA (public domain).
