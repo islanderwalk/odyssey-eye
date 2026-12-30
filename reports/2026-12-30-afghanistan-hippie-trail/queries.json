@@ -1,0 +1,79 @@
+[
+  {
+    "topic": "嬉皮之路的年代、路線、人數、花費",
+    "language": "en",
+    "intent": "base",
+    "round": 1,
+    "note": "這是查的題目，實際搜尋字串沒有存下來"
+  },
+  {
+    "topic": "走這條路的是什麼人（樣本研究）",
+    "language": "en",
+    "intent": "base",
+    "round": 1,
+    "note": "這是查的題目，實際搜尋字串沒有存下來"
+  },
+  {
+    "topic": "嬉皮文化的起因：戰後就業、垮掉的一代、越戰、愛之夏、東方宗教",
+    "language": "en",
+    "intent": "base",
+    "round": 1,
+    "note": "這是查的題目，實際搜尋字串沒有存下來"
+  },
+  {
+    "topic": "阿富汗遊客人數（1958、1965、1966、1977）",
+    "language": "en",
+    "intent": "base",
+    "round": 1,
+    "note": "這是查的題目，實際搜尋字串沒有存下來"
+  },
+  {
+    "topic": "雞街街名、店家、阿富汗大衣、Sigi’s 旅館位置",
+    "language": "en",
+    "intent": "base",
+    "round": 1,
+    "note": "這是查的題目，實際搜尋字串沒有存下來"
+  },
+  {
+    "topic": "1959 年揭面紗、1964 年憲法、女性就學就業",
+    "language": "en",
+    "intent": "base",
+    "round": 1,
+    "note": "這是查的題目，實際搜尋字串沒有存下來"
+  },
+  {
+    "topic": "反證：只限城裡菁英、1959 暴動、1970 潑酸",
+    "language": "en",
+    "intent": "counter",
+    "round": 2,
+    "note": "這是查的題目，實際搜尋字串沒有存下來"
+  },
+  {
+    "topic": "大麻法令 1957、1973，現在是否違法",
+    "language": "en",
+    "intent": "base",
+    "round": 1,
+    "note": "這是查的題目，實際搜尋字串沒有存下來"
+  },
+  {
+    "topic": "中斷原因：1973、1977、1978、1979 與機票",
+    "language": "en",
+    "intent": "base",
+    "round": 1,
+    "note": "這是查的題目，實際搜尋字串沒有存下來"
+  },
+  {
+    "topic": "反查 ChatGPT：33→5,143 名英國遊客",
+    "language": "en",
+    "intent": "counter",
+    "round": 2,
+    "note": "這是查的題目，實際搜尋字串沒有存下來"
+  },
+  {
+    "topic": "可公開使用的老照片（1950 年代–1976）",
+    "language": "en",
+    "intent": "base",
+    "round": 1,
+    "note": "這是查的題目，實際搜尋字串沒有存下來"
+  }
+]

@@ -1,0 +1,329 @@
+[
+  {
+    "platform": "xiaohongshu",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": [],
+    "video_section": {
+      "enabled_by_default": true,
+      "status": "phone_node_required",
+      "query_groups_run": 0,
+      "video_titles_reviewed": 0,
+      "videos_downloaded": 0,
+      "videos_transcribed": 0,
+      "subtitle_hits": 0,
+      "whisper_hits": 0,
+      "keyword_hits": 0,
+      "failed": 0,
+      "failure_reasons": []
+    }
+  },
+  {
+    "platform": "backpackers_tw",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "backpackers",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "mafengwo",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "zhihu",
+    "status": "inaccessible",
+    "attempted": 1,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "這次的網路環境不放行",
+    "queries_run": []
+  },
+  {
+    "platform": "tieba",
+    "status": "inaccessible",
+    "attempted": 1,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "這次的網路環境不放行",
+    "queries_run": []
+  },
+  {
+    "platform": "wechat_public",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "ptt",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "dcard",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "google_maps",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "bilibili",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": [],
+    "video_section": {
+      "enabled_by_default": true,
+      "status": "planned",
+      "query_groups_run": 0,
+      "video_titles_reviewed": 0,
+      "videos_downloaded": 0,
+      "videos_transcribed": 0,
+      "subtitle_hits": 0,
+      "whisper_hits": 0,
+      "keyword_hits": 0,
+      "failed": 0,
+      "failure_reasons": []
+    }
+  },
+  {
+    "platform": "facebook",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "沒有查；可能有當年旅客的回憶，下次補",
+    "queries_run": []
+  },
+  {
+    "platform": "threads",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "reddit",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "沒有查；可能有當年旅客的回憶，下次補",
+    "queries_run": []
+  },
+  {
+    "platform": "instagram",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "youtube",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "沒有查；可能有當年旅客的回憶，下次補",
+    "queries_run": [],
+    "video_section": {
+      "enabled_by_default": true,
+      "status": "planned",
+      "query_groups_run": 0,
+      "video_titles_reviewed": 0,
+      "videos_downloaded": 0,
+      "videos_transcribed": 0,
+      "subtitle_hits": 0,
+      "whisper_hits": 0,
+      "keyword_hits": 0,
+      "failed": 0,
+      "failure_reasons": []
+    }
+  },
+  {
+    "platform": "x_twitter",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "telegram_public",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "lonely_planet",
+    "status": "inaccessible",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1973 年原書沒有線上全文，只有別人的引文",
+    "queries_run": []
+  },
+  {
+    "platform": "caravanistan",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "tripadvisor",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "horizons_unlimited",
+    "status": "planned",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "沒有查；可能有當年旅客的回憶，下次補",
+    "queries_run": []
+  },
+  {
+    "platform": "wikivoyage",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "flyertalk",
+    "status": "not_applicable",
+    "attempted": 0,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "queries_run": []
+  },
+  {
+    "platform": "independent_blogs",
+    "status": "searched",
+    "attempted": 4,
+    "retrieved": 3,
+    "relevant": 4,
+    "blocked_reason": "richardgregory.org.uk 回 403，只有搜尋摘錄",
+    "queries_run": []
+  },
+  {
+    "platform": "official",
+    "status": "searched",
+    "attempted": 2,
+    "retrieved": 2,
+    "relevant": 2,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "books_and_journals",
+    "status": "searched",
+    "attempted": 5,
+    "retrieved": 3,
+    "relevant": 3,
+    "blocked_reason": "TWQ 有人機驗證沒有開，TCBH 只有摘要",
+    "queries_run": []
+  },
+  {
+    "platform": "news",
+    "status": "searched",
+    "attempted": 5,
+    "retrieved": 4,
+    "relevant": 4,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "wikipedia",
+    "status": "searched",
+    "attempted": 7,
+    "retrieved": 7,
+    "relevant": 7,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "wikimedia_commons",
+    "status": "searched",
+    "attempted": 5,
+    "retrieved": 5,
+    "relevant": 5,
+    "blocked_reason": null,
+    "queries_run": []
+  },
+  {
+    "platform": "photo_archives",
+    "status": "inaccessible",
+    "attempted": 1,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "ackuimages.photoshelter.com 擋雲端瀏覽器，只有搜尋摘錄",
+    "queries_run": []
+  },
+  {
+    "platform": "historyextra",
+    "status": "inaccessible",
+    "attempted": 1,
+    "retrieved": 0,
+    "relevant": 0,
+    "blocked_reason": "擋雲端瀏覽器；ChatGPT 的 33→5,143 可能出自這裡，沒能核對",
+    "queries_run": []
+  }
+]

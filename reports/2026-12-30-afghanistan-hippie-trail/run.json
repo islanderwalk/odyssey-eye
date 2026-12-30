@@ -1,0 +1,19 @@
+{
+  "research_run_id": "2026-12-30-afghanistan-hippie-trail",
+  "research_query": "喀布爾雞街與嬉皮之路的歷史：嬉皮文化為什麼興起、1960–70 年代喀布爾有多開放、後來怎麼中斷",
+  "target_country": "Afghanistan",
+  "target_cities": [
+    "Kabul"
+  ],
+  "traveler_profile": null,
+  "date_range": "1957–1979 的事件；資料不限出版年份",
+  "languages": [
+    "en"
+  ],
+  "research_depth": "Deep",
+  "output_language": "zh-TW",
+  "status": "completed_with_gaps",
+  "database": "Google Drive: Travel-Intelligence-Agent-DB/01_runs/<research_run_id>/",
+  "topic": "history",
+  "output": "docs/afghanistan/index.html 的「雞街」卡片（七種語言）"
+}

@@ -1,0 +1,352 @@
+[
+  {
+    "platform": "xiaohongshu",
+    "group": "chinese",
+    "strategy_order": [
+      "D",
+      "C"
+    ],
+    "adapter": "adapters/rednote.md",
+    "auth": "user session",
+    "notes": "裸連結缺 xsec_token 會回安全限制；從站內搜尋/主頁點入。見 xiaohongshu_note_extraction skill。",
+    "video_section": true,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "backpackers_tw",
+    "group": "chinese",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/chinese_platforms.md",
+    "auth": "none",
+    "notes": "背包客棧：台灣旅客第一手串，查更新日期與回覆串。",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "backpackers",
+    "group": "chinese",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/chinese_platforms.md",
+    "auth": "none",
+    "notes": "背包客棧 alias。",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "mafengwo",
+    "group": "chinese",
+    "strategy_order": [
+      "B",
+      "C"
+    ],
+    "adapter": "adapters/chinese_platforms.md",
+    "auth": "none",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "zhihu",
+    "group": "chinese",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/zhihu.md",
+    "auth": "none",
+    "notes": "免登入：專欄讀全文，問題回答只有搜尋摘要。",
+    "video_section": false,
+    "runner": "python3 -m core.cli crawl --platforms zhihu",
+    "status": "planned"
+  },
+  {
+    "platform": "tieba",
+    "group": "chinese",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/tieba.md",
+    "auth": "none",
+    "notes": "免登入：core/tieba.py 搜全吧、讀整串與樓中樓。",
+    "video_section": false,
+    "runner": "python3 -m core.cli crawl --platforms tieba",
+    "status": "planned"
+  },
+  {
+    "platform": "wechat_public",
+    "group": "chinese",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/chinese_platforms.md",
+    "auth": "none",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "ptt",
+    "group": "chinese",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/ptt.md",
+    "auth": "none",
+    "notes": "index 回翻、20 槽 invariant、刪文 404；見 adapters/ptt.md（整合自 Q）。",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "dcard",
+    "group": "chinese",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/chinese_platforms.md",
+    "auth": "none",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "google_maps",
+    "group": "forums",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/travel_forums.md",
+    "auth": "none",
+    "notes": "評論為留言級證據，查評論日期與是否親訪。",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "bilibili",
+    "group": "chinese",
+    "strategy_order": [
+      "B",
+      "C"
+    ],
+    "adapter": "adapters/chinese_platforms.md",
+    "auth": "none",
+    "notes": "影片字幕與留言分開擷取；標題黨不等於實測。",
+    "video_section": true,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "facebook",
+    "group": "social",
+    "strategy_order": [
+      "D",
+      "C"
+    ],
+    "adapter": "adapters/facebook.md",
+    "auth": "user session",
+    "notes": "只查公開貼文與使用者已加入的社團；未加入的私人社團不繞過。留言級證據通常 C/D 級。",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "threads",
+    "group": "social",
+    "strategy_order": [
+      "D",
+      "C",
+      "B"
+    ],
+    "adapter": "adapters/threads.md",
+    "auth": "user session",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "reddit",
+    "group": "social",
+    "strategy_order": [
+      "A",
+      "B"
+    ],
+    "adapter": "adapters/reddit.md",
+    "auth": "none/api",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "instagram",
+    "group": "social",
+    "strategy_order": [
+      "D",
+      "C"
+    ],
+    "adapter": "adapters/threads.md",
+    "auth": "user session",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "youtube",
+    "group": "social",
+    "strategy_order": [
+      "A",
+      "B"
+    ],
+    "adapter": "adapters/reddit.md",
+    "auth": "none",
+    "notes": "字幕 + 留言 + 影片發布日 vs 旅行日分開。",
+    "video_section": true,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "x_twitter",
+    "group": "social",
+    "strategy_order": [
+      "B",
+      "C"
+    ],
+    "adapter": "adapters/threads.md",
+    "auth": "optional",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "telegram_public",
+    "group": "social",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/threads.md",
+    "auth": "none",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "lonely_planet",
+    "group": "forums",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/travel_forums.md",
+    "auth": "none",
+    "notes": "Thorn Tree 已關閉刪檔（2021）；只剩文章與歷史殘留，查不到要明說。",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "caravanistan",
+    "group": "forums",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/travel_forums.md",
+    "auth": "none",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "tripadvisor",
+    "group": "forums",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/travel_forums.md",
+    "auth": "none",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "horizons_unlimited",
+    "group": "forums",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/travel_forums.md",
+    "auth": "none",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "wikivoyage",
+    "group": "forums",
+    "strategy_order": [
+      "A",
+      "B"
+    ],
+    "adapter": "adapters/travel_forums.md",
+    "auth": "none",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "flyertalk",
+    "group": "forums",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/travel_forums.md",
+    "auth": "none",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "independent_blogs",
+    "group": "forums",
+    "strategy_order": [
+      "B"
+    ],
+    "adapter": "adapters/travel_forums.md",
+    "auth": "none",
+    "notes": "",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  },
+  {
+    "platform": "official",
+    "group": "official",
+    "strategy_order": [
+      "B",
+      "A"
+    ],
+    "adapter": "adapters/official_sources.md",
+    "auth": "none",
+    "notes": "政府/使館/移民局/銀行/支付網路/航空公司。官方說法 = C 級，不證明現場可行。",
+    "video_section": false,
+    "runner": null,
+    "status": "planned"
+  }
+]
