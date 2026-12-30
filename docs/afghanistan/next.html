@@ -565,9 +565,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #langbar button:last-of-type{border:0}
 #langbar .busy{opacity:.5}
 #langbar .langtip{margin:0;padding:8px 14px 10px;font-size:13px;line-height:1.5;max-width:220px;background:none;color:var(--ink)}
-#alt{position:absolute;inset-inline-end:0;top:58px;z-index:5;display:grid}
-#alt::before{content:"";position:absolute;inset-inline-end:15px;top:20px;bottom:20px;width:1px;background:rgba(253,245,227,.5)}
-#alt button{position:relative;height:40px;min-width:64px;padding:0;padding-inline:8px 10px;border:0;background:none;display:flex;align-items:center;justify-content:flex-end;gap:9px;color:var(--thread);font-size:12.5px;white-space:nowrap}
+#alt{position:absolute;inset-inline-end:0;top:54px;z-index:5;display:grid;touch-action:none;-webkit-user-select:none;user-select:none}
+#alt::before{content:"";position:absolute;inset-inline-end:15px;top:22px;bottom:22px;width:1px;background:rgba(253,245,227,.5)}
+#alt button{position:relative;height:44px;min-width:64px;padding:0;padding-inline:8px 10px;border:0;background:none;display:flex;align-items:center;justify-content:flex-end;gap:9px;color:var(--thread);font-size:12.5px;white-space:nowrap}
 #alt span{text-shadow:0 0 3px #1c2a35,0 0 5px #1c2a35}
 #alt i{flex:none;width:11px;height:11px;display:grid;place-items:center}
 #alt i::before{content:"";width:6px;height:6px;background:var(--burqa);transform:rotate(45deg);transition:.25s}
@@ -705,7 +705,7 @@ html:not([lang="zh-Hant"]) .cl b{font-size:15.5px}
 .step+.step{border-top:1px dashed rgba(253,245,227,.5)}
 .eth-fold h4{margin:26px 0 8px;font-size:21px;line-height:1.35;font-weight:400;color:var(--cream)}
 .eth-fold h5{margin:18px 0 6px;font-size:15px;font-weight:600;color:var(--cream)}
-@media (min-width:900px),(min-width:640px) and (max-height:519px){:root{--pw:min(440px,46vw)}#map{right:var(--pw)}#bar{right:var(--pw)}.cosm{bottom:8px}#afgmap,.loc,#pins,#wire{transform-origin:50% 50%}.loc::after{background:radial-gradient(ellipse 74% 66% at 50% 52%,rgba(34,50,62,0) 66%,#22323e 100%)}#alt{inset-inline-end:var(--pw);top:auto;bottom:24px}#pan{left:auto;width:var(--pw);top:0;transform:none!important}#grip,#peek{display:none}#full{opacity:1;padding-inline:22px}[dir="rtl"] #map,[dir="rtl"] #bar{right:0;left:var(--pw)}[dir="rtl"] #pan{left:0;right:auto}.pn{font-size:14px}#bar h1{font-size:32px}#say{font-size:14.5px}.card,.help{left:auto;right:0;transform:none;width:max(var(--pw),480px)}}@media (max-width:339px){#alt button{min-width:58px;font-size:12px}.pn{font-size:12.5px}}@media (min-width:380px) and (min-height:640px){.pn{font-size:13.5px}.c b.q{font-size:20px}#alt button{height:44px}#alt{top:64px;bottom:auto}}@media (hover:hover){.c:hover .ph,.r:hover .ph{outline:1.5px solid var(--burqa)}.cl:hover .a{fill:#6b8a98}#langbar button:hover{background:#eee9da}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}[lang="ur"] .q{line-height:1.9!important}
+@media (min-width:900px),(min-width:640px) and (max-height:519px){:root{--pw:min(440px,46vw)}#map{right:var(--pw)}#bar{right:var(--pw)}.cosm{bottom:8px}#afgmap,.loc,#pins,#wire{transform-origin:50% 50%}.loc::after{background:radial-gradient(ellipse 74% 66% at 50% 52%,rgba(34,50,62,0) 66%,#22323e 100%)}#alt{inset-inline-end:var(--pw);top:auto;bottom:24px}#pan{left:auto;width:var(--pw);top:0;transform:none!important}#grip,#peek{display:none}#full{opacity:1;padding-inline:22px}[dir="rtl"] #map,[dir="rtl"] #bar{right:0;left:var(--pw)}[dir="rtl"] #pan{left:0;right:auto}.pn{font-size:14px}#bar h1{font-size:32px}#say{font-size:14.5px}.card,.help{left:auto;right:0;transform:none;width:max(var(--pw),480px)}}@media (max-width:339px){#alt button{min-width:58px;font-size:12px}.pn{font-size:12.5px}}@media (min-width:380px) and (min-height:640px){.pn{font-size:13.5px}.c b.q{font-size:20px}#alt{top:64px;bottom:auto}}@media (hover:hover){.c:hover .ph,.r:hover .ph{outline:1.5px solid var(--burqa)}.cl:hover .a{fill:#6b8a98}#langbar button:hover{background:#eee9da}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}[lang="ur"] .q{line-height:1.9!important}
 .mo-hazara{background:#70cfc6 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2718%27 height=%2718%27%3E%3Cpath d=%27M9 1 17 9 9 17 1 9z%27 fill=%27none%27 stroke=%27%2322323e%27 stroke-width=%271.5%27 stroke-dasharray=%272.4 1.2%27/%3E%3Cpath d=%27M9 5.5 12.5 9 9 12.5 5.5 9z%27 fill=%27%2322323e%27/%3E%3Cpath d=%27M0 0l2 2M18 0l-2 2M0 18l2-2M18 18l-2-2%27 stroke=%27%2322323e%27 stroke-width=%271.5%27/%3E%3C/svg%3E") 50% 50%/16px 16px}
 .mo-pashtun{background:#dfe9ee url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2720%27 height=%2720%27%3E%3Cpath d=%27M18.0 10.0L10.0 18.0L2.0 10.0L10.0 2.0ZM15.7 15.7L4.3 15.7L4.3 4.3L15.7 4.3Z%27 fill=%27none%27 stroke=%27%235c7683%27 stroke-width=%271.3%27/%3E%3Ccircle cx=%2710%27 cy=%2710%27 r=%272.2%27 fill=%27%235c7683%27/%3E%3Cpath d=%27M0-1.8 1.8 0 0 1.8-1.8 0zM20-1.8 21.8 0 20 1.8 18.2 0zM0 18.2 1.8 20 0 21.8-1.8 20zM20 18.2 21.8 20 20 21.8 18.2 20z%27 fill=%27%235c7683%27/%3E%3C/svg%3E") 50% 50%/16px 16px}
 .mo-tajik{background:#e6d27e url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2722%27 height=%2722%27%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%273.2%27 fill=%27%2322323e%27/%3E%3Cpath d=%27M15.8 11.0L19.6 11.0M15.2 13.4L18.4 15.3M13.4 15.2L15.3 18.4M11.0 15.8L11.0 19.6M8.6 15.2L6.7 18.4M6.8 13.4L3.6 15.3M6.2 11.0L2.4 11.0M6.8 8.6L3.6 6.7M8.6 6.8L6.7 3.6M11.0 6.2L11.0 2.4M13.4 6.8L15.3 3.6M15.2 8.6L18.4 6.7%27 stroke=%27%2322323e%27 stroke-width=%271.4%27/%3E%3Cpath d=%27M0 0h1.5M20.5 0H22M0 22h1.5M20.5 22H22%27 stroke=%27%2322323e%27 stroke-width=%272.4%27/%3E%3C/svg%3E") 50% 50%/16px 16px}
@@ -739,7 +739,7 @@ html.opening{overflow:visible;height:auto;scrollbar-width:none}
 /* 布卡開場。OPEN=1：每個人打開都先看到；OPEN=0：只有網址帶 ?burqa 的人看得到。
    網址帶 # 或 ?stats 的直接去那一段，不擋路；同一次瀏覽掀過就不再蓋上 */
 (function(){
-  var OPEN=/*OPEN*/1,R=document.documentElement,q=location.search,me=/[?&]burqa\b/.test(q),s=0;
+  var OPEN=1,R=document.documentElement,q=location.search,me=/[?&]burqa\b/.test(q),s=0;
   try{history.scrollRestoration='manual';s=sessionStorage.getItem('burqa');}catch(e){}
   if(OPEN||me)R.classList.add('hasveil');
   if(/[?&]stats\b/.test(q)||location.hash||(!me&&(!OPEN||s)))return;
@@ -923,7 +923,7 @@ D=Math.min(2,window.devicePixelRatio||1);function onsize(){if(state==='rest'||st
 try{init();}catch(e){g=null;var c0=C.cloneNode();C.parentNode.replaceChild(c0,C);C=c0;if(window.console)console.warn(e);}
 size();addEventListener('resize',onsize);draw(born);run();
 if(!still)(function nod(ms){setTimeout(function(){if(state!=='rest')return;if(!drag&&!document.hidden){hint=performance.now();run();}nod(5200);},ms);})(1300);
-window.VEIL={skip:function(){open('skip');},open:open,on:1,replay:0};try{scrollTo(0,0);}catch(e){}
+window.VEIL={skip:function(){open('skip');},open:open,on:1,replay:0};if(!first)try{sk.focus({preventScroll:true});}catch(e){}try{scrollTo(0,0);}catch(e){}
 }
 function replay(){R.classList.remove('land1');R.classList.add('opening','veiled');if(window.PAGE&&PAGE.lift)PAGE.lift(false);make(0);}
 if(R.classList.contains('veiled'))make(1);else window.VEIL={how:'',on:0,replay:R.classList.contains('hasveil')?replay:0};
@@ -1480,6 +1480,8 @@ function place(){
   roads();pins.classList.remove('off');wire.classList.remove('off');hot(hotI);if(cur>=0&&PIN[cur])PIN[cur].classList.add('on');
   map.dispatchEvent(new CustomEvent('placed'));
 }
+/* 板子高度、畫面大小、字型變了：鏡頭和名牌重算 */
+function refit(){LAYC={};C=camFor(region());put(base1(),C);place();}
 function hits(a,b){return a[0]<b[2]+2&&a[2]>b[0]-2&&a[1]<b[3]+2&&a[3]>b[1]-2;}
 
 /* 絲線：手指停在哪張照片，就有一條線從照片牽到地圖上的那個點 */
@@ -1545,12 +1547,12 @@ function tapPin(b){
   show(+i);
 }
 var ptr={},g0=null,dragged=0;
-map.addEventListener('pointerdown',function(e){
-  if(e.target.closest('a'))return;ptr[e.pointerId]=[e.clientX,e.clientY];var k=Object.keys(ptr);
+app.addEventListener('pointerdown',function(e){                              /* 手指落在右邊的高度尺上也算在推地圖 */
+  if(!e.target.closest('#map,#alt')||e.target.closest('a'))return;ptr[e.pointerId]=[e.clientX,e.clientY];var k=Object.keys(ptr);
   if(k.length===1){g0={y:e.clientY,x:e.clientX,d:0};dragged=0;}
   else if(k.length===2){var a=ptr[k[0]],b=ptr[k[1]];g0={pin:Math.hypot(a[0]-b[0],a[1]-b[1])};}
 });
-map.addEventListener('pointermove',function(e){
+app.addEventListener('pointermove',function(e){
   if(!ptr[e.pointerId]||!g0)return;ptr[e.pointerId]=[e.clientX,e.clientY];var k=Object.keys(ptr),v;
   if(g0.pin){var a=ptr[k[0]],b=ptr[k[1]];if(!b)return;v=(g0.pin/Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1]))-1)*1.2;}
   else v=(g0.y-e.clientY)/110;
@@ -1585,7 +1587,7 @@ function setMode(m,quiet){
   move();say();
 }
 function beads(){app.setAttribute('data-mode',mode);[['zNorth','north'],['zCity','city'],['zTj','tj'],['zFull','full']].forEach(function(b){$(b[0]).setAttribute('aria-pressed',mode===b[1]||(mode==='town'&&b[1]==='tj'));});}
-[['zNorth','north'],['zCity','city'],['zTj','tj'],['zFull','full']].forEach(function(b){$(b[0]).addEventListener('click',function(){setMode(b[1]);});});
+[['zNorth','north'],['zCity','city'],['zTj','tj'],['zFull','full']].forEach(function(b){$(b[0]).addEventListener('click',function(){if(!dragged)setMode(b[1]);});});
 
 /* ---------- 八塊布 ----------
    繩子上掛八塊布，一塊是一個分類。點一下或往上推，那塊布掀起來，地圖和下面的照片跟著換；再往上推，整塊板子升上來看全部。 */
@@ -1706,7 +1708,9 @@ rack.addEventListener('keydown',function(e){
 
 /* ---------- 布後面的那一列 ---------- */
 var strip=null,mids=[],settle=0,atN=0;
-function ph(i){return THUMB.indexOf(i)>=0?'<img src="th/'+i+'.webp" alt="" loading="lazy" decoding="async"'+(i===51?' class="whole"':'')+'>':'<span class="noimg">'+BED+'</span>';}
+/* 橫條比照片扁：頭和屋頂在上面的，往上對齊 */
+var TOPS={20:0,46:25,47:10,48:18,49:4,18:30,50:15};
+function ph(i){return THUMB.indexOf(i)>=0?'<img src="th/'+i+'.webp" alt="" loading="lazy" decoding="async"'+(i===51?' class="whole"':'')+(TOPS[i]===undefined?'':' style="object-position:50% '+TOPS[i]+'%"')+'>':'<span class="noimg">'+BED+'</span>';}
 var BED='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V11a8 8 0 0 1 16 0v10M9 21v-6a3 3 0 0 1 6 0v6M2 21h20"/></svg>';
 function names(i){return i===5?U('kabulCity'):tr(LB[i]);}
 function sightCard(i){
@@ -1911,7 +1915,7 @@ function pushUi(k){try{history.pushState({afg:k},'');}catch(e){}}
 function popUi(k){try{if(history.state&&history.state.afg===k){skipPop++;history.back();}}catch(e){}}
 window.addEventListener('popstate',function(){
   if(skipPop){skipPop--;return;}
-  if(lb.classList.contains('show'))closeLb(true);else if(card.classList.contains('show'))show(-1,true);else if(!sos.hidden)help(false,true);else if(up)lift(false,true);
+  if(lb.classList.contains('show'))closeLb(true);else if(card.classList.contains('show'))show(-1,true);else if(!sos.hidden)help(false,true);else if(up&&!(history.state&&history.state.afg==='pan'))lift(false,true);           /* 回到的就是升起來的板子（統計的小視窗剛關）：板子不動 */
 });
 
 function show(i,viaBack){
@@ -2147,7 +2151,7 @@ function setLang(l){
   document.querySelectorAll('.copybtn').forEach(function(b){
     b.removeAttribute('data-label');b.classList.remove('copied');
   });
-  crAll();langs(false);titles();renderRack();renderPeek();if(up||wide())renderFull();say();place();
+  crAll();langs(false);titles();renderRack();renderPeek();if(up||wide())renderFull();say();refit();
   if(cur>=0){var c=cur;cur=-1;show(c);}
 }
 crAll();
@@ -2404,7 +2408,7 @@ function titles(){
   var v=!!window.VEIL&&!!window.VEIL.replay,a=$('again');a.textContent=v?T('title'):tr('阿富汗旅行地圖');a.disabled=!v;if(v)a.setAttribute('aria-label',T('title')+' · '+T('again'));else a.removeAttribute('aria-label');
   $('sost').textContent=tr('緊急聯絡');$('sosx').setAttribute('aria-label',U('close'));$('sosb').setAttribute('aria-label',tr('緊急聯絡'));
 }
-$('again').addEventListener('click',function(){if(window.VEIL&&VEIL.replay)VEIL.replay();});
+$('again').addEventListener('click',function(){if(window.VEIL&&VEIL.replay){VEIL.replay();app.inert=true;}});
 
 /* ---------- 統計：升上來才下載 ---------- */
 var statsOn=0;
@@ -2419,14 +2423,11 @@ map.scrollIntoView=function(){if(up)lift(false);};
 window.AFG={
   ids:IDS,id:function(i){return IDS[i]||null;},idx:function(n){return IDS.indexOf(n);},
   name:function(i){return i===5?U('kabulCity'):title(i);},kind:kind,thumb:function(i){return THUMB.indexOf(i)>=0?'thumb/'+i+'.jpg':'';},
-  lang:function(){return LANG;},tr:tr,show:function(i){if(i>=0&&!up){var k=kind(i);if(k==='city')go('sight',{mode:'city'});else if(k!==cat)go(k);}show(i);},scope:function(){return mode;},setScope:function(m){if(cat!=='sight')go('sight',{mode:m});else setMode(m);},box:map,ver:{"css":"d279b61a","js":"c69d6395","own":"152f2bac"},
+  lang:function(){return LANG;},tr:tr,show:function(i){if(i>=0&&!up){var k=kind(i);if(k==='city')go('sight',{mode:'city'});else if(k!==cat)go(k);}show(i);},scope:function(){return mode;},setScope:function(m){if(cat!=='sight')go('sight',{mode:m});else setMode(m);},box:map,ver:{"css":"d279b61a","js":"c69d6395","own":"71c88128"},
   pin:function(i){return PIN[i]||null;},cat:function(){return cat;},
-  /* 現在停在哪裡：卡片 → 升起來的那一塊 → 地圖高度 */
-  where:function(){
-    var S={permit:'permit',border:'border',ethnic:'ethnic',cash:'money',stats:'stats'};
-    if(card.classList.contains('show')&&cur>=0)return IDS[cur];if(!sos.hidden)return 'sec:sos';if(S[cat]&&(up||wide()))return 'sec:'+S[cat];
-    return 'map:'+{north:'north',city:'kabul',tj:'tajikistan',town:'shirkhan',full:'full'}[mode];
-  },
+  /* 現在停在哪裡：卡片 → 求救 → 哪一塊布（景點用地圖高度分）。at＝現在這張圖 */
+  where:function(){return card.classList.contains('show')&&cur>=0?IDS[cur]:!sos.hidden?'sec:sos':{trans:'layer:trans',hotel:'layer:hotel',permit:'sec:permit',border:'sec:border',ethnic:'sec:ethnic',cash:'sec:money',stats:'sec:stats'}[cat]||AFG.at();},
+  at:function(){return 'map:'+{north:'north',city:'kabul',tj:'tajikistan',town:'shirkhan',full:'full'}[mode];},go:function(k){if(k!==cat)go(k);},
   ctm:function(){return base1().getScreenCTM();},
   unit:function(x,y){var m=this.ctm(),p=svg.createSVGPoint();if(!m)return null;p.x=x;p.y=y;p=p.matrixTransform(m.inverse());return [Math.round(p.x),Math.round(p.y)];}
 };
@@ -2442,11 +2443,11 @@ function start(){
   else if(q.has('stats')||/^#stats/.test(h))go('stats',{up:true});
   if(wide())renderFull();
 }
-start();
-var rz=0;addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(function(){if(fitPhotos)fitPhotos();LAYC={};renderRack();fitPeek();C=camFor(region());put(base1(),C);place();measure();if(cat==='stats'&&!up)loom();});});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){renderRack();fitPeek();LAYC={};C=camFor(region());put(base1(),C);place();});
+start();if(OPENING)app.inert=true;
+var rz=0;addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(function(){if(fitPhotos)fitPhotos();renderRack();fitPeek();refit();measure();if(cat==='stats'&&!up)loom();});});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){renderRack();fitPeek();refit();});
 /* 開場結束：從第一張開始掀 */
-document.addEventListener('veil',function(){OPENING=false;titles();C=camFor(region());put(base1(),C);place();burst();setTimeout(settled,still?0:900);});
+document.addEventListener('veil',function(){OPENING=false;app.inert=false;titles();refit();burst();setTimeout(settled,still?0:900);});
 /* 掀開的一瞬間：所有的點從喀布爾散開，落到自己的位置 */
 function burst(){
   if(still||!pins.animate)return;var k=px(KB);
