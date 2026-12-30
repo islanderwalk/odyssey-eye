@@ -1,11 +1,11 @@
 [
   {
     "platform": "xiaohongshu",
-    "status": "not_applicable",
-    "attempted": 0,
-    "retrieved": 0,
-    "relevant": 0,
-    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "status": "searched",
+    "attempted": 2,
+    "retrieved": 2,
+    "relevant": 2,
+    "blocked_reason": null,
     "queries_run": [],
     "video_section": {
       "enabled_by_default": true,
@@ -126,11 +126,11 @@
   },
   {
     "platform": "facebook",
-    "status": "planned",
-    "attempted": 0,
-    "retrieved": 0,
-    "relevant": 0,
-    "blocked_reason": "沒有查；可能有當年旅客的回憶，下次補",
+    "status": "searched",
+    "attempted": 6,
+    "retrieved": 6,
+    "relevant": 6,
+    "blocked_reason": null,
     "queries_run": []
   },
   {
@@ -153,11 +153,11 @@
   },
   {
     "platform": "instagram",
-    "status": "not_applicable",
-    "attempted": 0,
-    "retrieved": 0,
-    "relevant": 0,
-    "blocked_reason": "1957–1979 年的歷史題目，這個平台沒有當年的資料；沒有查",
+    "status": "searched",
+    "attempted": 9,
+    "retrieved": 8,
+    "relevant": 2,
+    "blocked_reason": "公開單篇和主題頁不用登入；帳號頁要登入，沒有登入。看過不用的：AI 生成 1、整支蓋著大字 1、和已有照片重複 1",
     "queries_run": []
   },
   {

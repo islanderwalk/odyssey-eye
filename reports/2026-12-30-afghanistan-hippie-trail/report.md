@@ -29,25 +29,36 @@ Research Run ID：2026-12-30-afghanistan-hippie-trail｜狀態：完成，有缺
 
 ## 4. 照片
 
-五張都在 Wikimedia Commons，可以公開使用，作者、日期、授權逐張核對。擦鞋和布卡兩張是 Gerd Eichmann 同一天（1976 年 11 月 5 日）拍的。擦鞋那張的圖說沒寫街名，所以卡片不說它是雞街。兩張路線圖是自己畫的，國界用 Natural Earth（公有領域）。
+第一批五張在 Wikimedia Commons，可以公開使用，作者、日期、授權逐張核對。擦鞋和布卡兩張是 Gerd Eichmann 同一天（1976 年 11 月 5 日）拍的。擦鞋那張的圖說沒寫街名，所以卡片不說它是雞街。兩張路線圖是自己畫的，國界用 Natural Earth（公有領域）。
+
+第二批（2026-12-31）八張是私人照片，**沒有開放授權**，卡片寫作者、日期並連回原文，作者要求就要拿掉：Kenneth Porter 1972 年的雞街、Tony Walton 的 Sigi’s 招牌、Hawa Wright 1974 年聖誕節（Facebook）；burqasandbeer 轉貼的公路路牌，攝影者不明（Instagram）；又跑远了 2025 年 11 月兩張（小紅書）；Afghan Expeditions 2026 年 3 月影片的兩個畫面（Instagram）。
+
+看過、沒有用的：
+
+- 標成「現代實拍」的六張其實是借來的，其中一張是 Jeff Rozwadowski 2005 年拍的。
+- 兩張 AI 做的老照片、一張後來上色的照片；Instagram 上一支雞街地毯店的影片也是 AI 做的，招牌上是假字，同一個帳號有很多城市的同類影片。
+- 三個女生穿迷你裙那張（Laurence Brun 1972，Getty 有版權）只寫文字、連到出處，不放圖。
+- 一張街景其實在美國；幾張有 Getty 浮水印；其餘是真的老照片，但不是雞街或追不到出處。
 
 ## 5. Evidence Matrix
 
-25 筆，見 `evidence.jsonl`：A 2、B 3、C 11、D 9。`verified` 是讀過原頁，`unverified` 是只看到摘要或搜尋摘錄（5 筆）。
+39 筆，見 `evidence.jsonl`：A 2、B 15、C 12、D 10。`verified` 是讀過原頁，`unverified` 是只看到摘要、搜尋摘錄或別人的爬蟲結果（6 筆）。第 26 到 39 筆是第二批：當年旅客自己寫的回憶、Instagram、小紅書。
 
 ## 6. Platform Coverage
 
-- 查到：學術書和期刊、新聞、Wikipedia、Wikimedia Commons、獨立部落格。
+- 查到：學術書和期刊、新聞、Wikipedia、Wikimedia Commons、獨立部落格、Facebook 老旅客社團的公開貼文、Instagram 公開貼文和主題頁、小紅書。
 - 進不去：historyextra.com、richardgregory.org.uk（403）、ACKU 照片庫、Third World Quarterly 全文（有人機驗證，沒有開）、貼吧和知乎（這次的網路環境不放行）。
-- 沒查：Reddit、YouTube、Facebook，可能有當年旅客的回憶。
+- 沒查：Reddit、YouTube，可能有當年旅客的回憶。
+- Instagram 帳號頁和搜尋要登入，這次沒有登入，只看公開的單篇和主題頁。
 
 ## 7. 還沒確認的事
 
 - 英國遊客 33 名和 5,143 名的原始出處。
 - 蘇聯修赫拉特到坎達哈公路的年份，卡片沒有寫。
-- 1976 年擦鞋照片後面的招牌最上面一行褪色了，看起來像 Sigi’s Hotel，不能確定，卡片沒有寫。
+- 1976 年擦鞋照片後面的招牌，已經確認是 Sigi’s：和 Tony Walton 拍的那塊框、字形、排法一樣，只是第一行褪色。卡片寫了。還不能確定的是 Sigi’s 到底在哪條街。
+- 「到喀布爾 1000 公里」路牌的攝影者。
 - 專書讀了大約 56%，剩下的部分可能提到雞街。
 
 ## 8. Crawler Performance
 
-`python3 -m core.cli metrics`：平台覆蓋率 0.4，擷取成功率 0.857，第一手比例 0.2，欄位完整度 0.779，重複率 0，獨立證據 25 筆。「有效證據率」大於 1，因為有 5 筆只看到摘要或摘錄，算證據但不算擷取成功。
+`python3 -m core.cli metrics`：平台覆蓋率 0.529，擷取成功率 0.889，第一手比例 0.436，欄位完整度 0.813，重複率 0，獨立證據 39 筆。
