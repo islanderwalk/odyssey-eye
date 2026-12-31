@@ -13,3 +13,6 @@ reports/*/evidence_lane_*.jsonl
 *.transcript.json
 .venv/
 models/
+node_modules/
+.wrangler/
+.dev.vars

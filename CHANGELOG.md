@@ -1,4 +1,15 @@
 # Changelog
+## Unreleased — 2026-12-31
+
+### 用手機存 Instagram 貼文（取代沒有做完的 iPhone App）
+
+- 新增 Safari 腳本 `app/safari/odyssey.user.js`：在 iPhone 的 Safari 打開貼文，按右下角的「存」，照片、文字、作者、日期、地點存進自己的 Cloudflare D1。用免費的 Userscripts，不用電腦，也不用自簽 App。用手機自己的網路和平常的登入，cookie 和密碼不讀也不送。
+- 雲端多了 `worker/src/clip.js`（收貼文、向 Instagram 圖片伺服器拿照片、清單頁）和 `worker/schema.sql`。全部在 `/s/<CLIP_KEY>/` 底下，鑰匙不對一律 404。清單頁自己會寫安裝的四步。
+- 讀貼文依序試四層：頁面資料、同一頁再讀一次、畫面上看得到的、網頁標頭；發文時間缺的時候從貼文代碼算。每筆的 `how` 記下是哪一層讀到的。
+- 用真的公開貼文驗過（沒有登入）：13 張照片的輪播 3 秒存完，每張 1440 px 寬；Reels 存到封面和全文。真的 iPhone 加登入狀態還沒有測試紀錄。
+- 原本的「用手機 IP 爬」查清楚了：App 只送出平台名單，沒有打開任何平台，網頁卻顯示「已交給手機節點爬取」；也沒有能裝的 IPA。網頁上的這個按鈕、「登入中心」和「安裝真 App」拿掉。`docs/PHONE_NODE.md` 重寫，`docs/IOS_SIDELOAD.md`、`docs/IOS_TESTFLIGHT.md`、`docs/LOGIN_CENTER.md` 開頭註明現況。舊程式留著，沒有維護。
+- 給 agent：`adapters/instagram.md` 寫怎麼從 D1 讀存過的貼文。測試 `tests/test_clipper.py`。
+
 ## Unreleased — 2026-12-30
 
 - 阿富汗地圖：新主頁預覽（`docs/afghanistan/next.html`，正式頁沒有動）。開場改成一鏡到底：十字繡的字跟著布一起掀走 → 封面 → 鏡頭升高，山變成地圖、人縮成喀布爾 → 點位散開。主頁改成一個畫面：八塊布當分類，全部下拉選單拿掉；標題字用方庫法體格線重畫（骨架 Cubic 11，拉丁 Firjar，皆 OFL）。

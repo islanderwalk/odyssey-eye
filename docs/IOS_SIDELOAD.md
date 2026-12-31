@@ -1,5 +1,8 @@
 # iOS 免費側載教學（AltStore / SideStore）
 
+> **2026-12-31：目前沒有可以安裝的 IPA。** iPhone App 沒有做完，照這份做到最後一步沒有東西可以裝。
+> 要在手機上存貼文，用 Safari 就可以，不用自簽：看 [PHONE_NODE.md](PHONE_NODE.md)。
+
 ## 先講清楚
 - iOS 沒有 APK；App 必須用你的 Apple ID 簽名才能裝
 - 免費 Apple ID：App 有效 7 天，AltStore/SideStore 自動續簽

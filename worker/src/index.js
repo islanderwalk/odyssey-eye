@@ -1,4 +1,5 @@
 import puppeteer from "@cloudflare/puppeteer";
+import { handleClip } from "./clip.js";
 // ODYSSEY EYE Cloudflare Worker API v2.
 // POST /runs -> SSE: per-platform site queries, original-page fetch for
 // dates/snippets, dedupe, relevance ranking, honest coverage table.
@@ -384,6 +385,8 @@ const normTitle = t => t.toLowerCase().replace(/[\s｜|!！:：\-—]/g, "").sli
 
 export default {
   async fetch(request, env) {
+    const clip = await handleClip(request, env);   // phone clipper, /s/<key>/…
+    if (clip) return clip;
     const url = new URL(request.url);
     const cors = {"Access-Control-Allow-Origin": "*",
                   "Access-Control-Allow-Headers": "Content-Type",

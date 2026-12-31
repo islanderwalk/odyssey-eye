@@ -198,31 +198,14 @@ animation:scan 2.2s ease-in-out infinite}
   <p class="hint">一鍵加到手機主畫面，免電腦、免 App Store。</p>
   <div class="row">
     <button id="installBtn" type="button" style="font-size:18px;padding:16px 28px">👀 一鍵安裝（主畫面）</button>
-    <button id="iosAppBtn" type="button" style="font-size:18px;padding:16px 28px">🍎 安裝真 App 到 iOS</button>
   </div>
   <div class="hint" id="installHint"></div>
-  <div class="hint">真 App 免電腦安裝（iOS 27+）：<a href="https://sideinstaller.net/" target="_blank">SideInstaller</a> 手機自己簽名安裝，教學見 GitHub docs/IOS_SIDELOAD.md</div>
-</section>
-<section class="card" id="loginCenter">
-  <h2>🔐 登入中心（App 版）</h2>
-  <p class="hint">小紅書／Facebook／Threads／Instagram 在 App 內親自登入，
-  session 只留手機，雲端不碰帳密。登入後搜尋自動用你的 IP 和帳號爬。</p>
-  <div class="row">
-    <button type="button" data-login="https://www.xiaohongshu.com/login" data-platform="xiaohongshu">⚪ 小紅書</button>
-    <button type="button" data-login="https://www.facebook.com/login" data-platform="facebook">⚪ Facebook</button>
-    <button type="button" data-login="https://www.threads.net/login" data-platform="threads">⚪ Threads</button>
-    <button type="button" data-login="https://www.instagram.com/accounts/login/" data-platform="instagram">⚪ Instagram</button>
-  </div>
-  <div class="hint" id="loginStatus">點平台登入，綠燈亮起代表可爬取。</div>
 </section>
 <section class="card" id="phoneNode">
-  <h2>📱 手機節點（App 版）</h2>
-  <p class="hint">被擋/登入平台（小紅書、馬蜂窩、TripAdvisor…）用你手機的 IP 和登入狀態爬，
-  證據回傳雲端分級。憑證不離開手機。</p>
-  <div class="row">
-    <button id="phoneCrawl" type="button">📱 用手機 IP 爬勾選平台</button>
-  </div>
-  <div class="hint" id="phoneStatus">網頁版無法跨站讀取，請在 ODYSSEY EYE App 內使用此功能。</div>
+  <h2>📱 用手機存貼文</h2>
+  <p>在 iPhone 的 Safari 打開 Instagram 貼文，按右下角的「存」，照片、文字、作者、日期就存進你自己的雲端資料庫。用的是手機自己的網路和你平常的登入，帳密和 cookie 不會送出去。</p>
+  <p class="hint">一次存你正在看的那一篇，不會自己去爬。影片只存封面和文字。小紅書、Facebook、Threads 還沒有手機版。</p>
+  <a class="btn secondary" style="text-align:center;text-decoration:none" href="https://github.com/islanderwalk/odyssey-eye/blob/master/docs/PHONE_NODE.md">安裝步驟</a>
 </section>
 </main>
 
@@ -302,57 +285,6 @@ $("cloudsearch").onclick=async()=>{
   log("🏁 全部渠道爬完");
 };
 
-$("phoneCrawl").onclick=()=>{
-  const s=state();
-  const payload={platforms:s.routing.map(r=>r.platform),
-    destination:s.dest,question:s.q};
-  if(window.OdysseyEye&&window.OdysseyEye.submit){
-    window.OdysseyEye.submit("phone",JSON.stringify(payload));
-    $("phoneStatus").textContent="已交給手機節點爬取，證據將回傳雲端。";
-  }else if(window.webkit&&window.webkit.messageHandlers.odysseyEye){
-    window.webkit.messageHandlers.odysseyEye.postMessage(payload);
-    $("phoneStatus").textContent="已交給手機節點爬取，證據將回傳雲端。";
-  }else{
-    $("phoneStatus").textContent="目前是網頁版：請在 App 內開啟，或先用雲端深度搜尋查公開平台。";
-  }
-};
-
-function paintLogin(){
-  document.querySelectorAll("[data-login]").forEach(b=>{
-    const on=localStorage.getItem("oe-login-"+b.dataset.platform)==="1";
-    b.textContent=(on?"🟢 ":"⚪ ")+b.textContent.replace(/^(🟢|⚪|\s)+/,"");
-    b.style.borderColor=on?"#3fb950":"";
-  });
-}
-document.querySelectorAll("[data-login]").forEach(b=>b.onclick=()=>{
-  const url=b.dataset.login;
-  if(window.OdysseyEye&&window.OdysseyEye.openLogin){
-    window.OdysseyEye.openLogin(url);
-  }else if(window.webkit&&window.webkit.messageHandlers.odysseyEye){
-    window.webkit.messageHandlers.odysseyEye.postMessage({type:"login",url});
-  }else{
-    window.open(url,"_blank");
-  }
-  const plat=b.dataset.platform;
-  const check=()=>{
-    if(window.OdysseyEye&&window.OdysseyEye.isLoggedIn){
-      const ok=window.OdysseyEye.isLoggedIn(plat);
-      localStorage.setItem("oe-login-"+plat,ok?"1":"0");
-      paintLogin();
-      $("loginStatus").textContent=ok?"🟢 已確認登入（cookie 驗證），搜尋時自動爬取。"
-                                     :"⚪ 尚未登入完成，登入後再點一次確認。";
-      return ok;
-    }
-    return false;
-  };
-  if(!check()){
-    $("loginStatus").textContent="登入完成後回來再點一次，App 會驗證 cookie 才亮綠燈。";
-    const iv=setInterval(()=>{if(check())clearInterval(iv);},3000);
-    setTimeout(()=>clearInterval(iv),120000);
-  }
-});
-paintLogin();
-
 let deferredPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;});
 $("installBtn").onclick=async()=>{
@@ -366,23 +298,6 @@ $("installBtn").onclick=async()=>{
 };
 
 $("reloadBtn").onclick=()=>location.reload(true);
-
-$("iosAppBtn").onclick=()=>{
-  $("installHint").innerHTML=
-   "<b>照順序點，每步一鍵：</b><br>"+
-   "1. <a href='https://apps.apple.com/app/a-shell-mini/id1543537943' target='_blank'>裝 a-Shell mini</a> + "+
-   "<a href='https://apps.apple.com/app/wireguard/id1441195209' target='_blank'>裝 WireGuard</a><br>"+
-   "2. 設定→隱私與安全性→開發者模式 開啟重開機（系統規定，無法代按）<br>"+
-   "3. <button type='button' id='copyCmd'>📋 複製安裝指令</button> 貼到 a-Shell mini 執行<br>"+
-   "4. 開 SideInstaller 登入 Apple ID → Install SideStore<br>"+
-   "5. SideStore 安裝 ODYSSEY EYE IPA<br>"+
-   "只用官方 sideinstaller.net";
-  $("copyCmd").onclick=()=>{
-    navigator.clipboard.writeText(
-      "curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh");
-    $("copyCmd").textContent="✅ 已複製，去 a-Shell mini 貼上";
-  };
-};
 
 // Auto-update: if deployed version changed, reload once.
 (async()=>{

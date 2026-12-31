@@ -1,5 +1,9 @@
 # 登入型平台產品化（小紅書 / Facebook / Threads / Instagram）
 
+> **2026-12-31：這是當初的設計，沒有做完。** 登入中心的按鈕沒有作用，已經從網頁拿掉。
+> Instagram 現在的做法是在 Safari 平常登入，打開貼文按「存」：看 [PHONE_NODE.md](PHONE_NODE.md)。
+> 小紅書、Facebook、Threads 還沒有手機版。
+
 ## 原則
 - 使用者在 App 內建瀏覽器親自登入，帳密只進平台官網
 - Session/cookie 只存在手機 WebView，永遠不上傳雲端

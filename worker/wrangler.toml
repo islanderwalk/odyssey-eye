@@ -1,6 +1,20 @@
 name = "odyssey-eye"
 main = "src/index.js"
 compatibility_date = "2026-12-16"
+compatibility_flags = ["nodejs_compat"]
 
-# CF phase: add D1 (runs/evidence), R2 (reports), Queues (crawl jobs),
-# and LLM API key as a secret: wrangler secret put LLM_API_KEY
+[browser]
+binding = "BROWSER"
+
+# Posts saved from Safari on the phone (src/clip.js, schema.sql). The key in the address is a secret:
+#   wrangler secret put CLIP_KEY      (20 to 80 letters, digits, - or _)
+[[d1_databases]]
+binding = "DB"
+database_name = "odyssey-clips"
+database_id = "a96a25b1-d2f5-481e-bd81-f7a18c86cc02"
+
+# The Safari script is handed out as text, with the address filled in.
+[[rules]]
+type = "Text"
+globs = ["**/*.user.js"]
+fallthrough = true

@@ -24,7 +24,7 @@
 | 層 | 做什麼 | 限制 |
 |---|---|---|
 | Cloudflare Worker | 記錄影片覆蓋狀態 | 登入型平台爬不了、免費額度跑不了 Whisper → 標 `phone_node_required` |
-| 手機節點（使用者 IP/session） | 視頻分頁發現、回傳帶 token 連結與 metadata；可選抓平台字幕 | 不在手機跑 Whisper：small 模型約 488MB 下載、約 1.2GB RAM，耗電發熱；tiny/base 也只作使用者自選 |
+| 手機節點（使用者 IP/session；還沒做完，見 [PHONE_NODE.md](PHONE_NODE.md)） | 視頻分頁發現、回傳帶 token 連結與 metadata；可選抓平台字幕 | 不在手機跑 Whisper：small 模型約 488MB 下載、約 1.2GB RAM，耗電發熱；tiny/base 也只作使用者自選 |
 | 本機 agent 管線 | 下載低畫質流、抽音軌、字幕/Whisper 轉寫、全文搜、建證據 | 模型快取在本機，不進 repo；下載僅供轉寫查證，不重新散布 |
 
 Whisper 模型：tiny 75MB / base 145MB / small 488MB（預設）/ medium

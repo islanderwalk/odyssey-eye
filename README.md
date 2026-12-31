@@ -19,6 +19,8 @@
 SKILL.md                  agent 入口與硬規則
 prompts/master_prompt.md  可直接交給 agent 的完整 spec
 adapters/                 每平台存取策略與已知限制
+app/safari/               iPhone Safari 腳本：在 Instagram 貼文上按一下就存
+worker/                   Cloudflare 雲端程式與資料表
 core/                     query_planner / crawler_router / evidence / metrics
                           self_improvement / cli（stdlib only）
 schemas/                  evidence JSON schema
@@ -45,6 +47,11 @@ validate_evidence、compute_metrics、verify_run）。Codex／Cursor 設定與
 （複製貼給 AI agent，或下載 run.json 給 CLI）。欄位與選項受限，
 使用限制固定寫入指令不可修改。GitHub Issue 也走受限表單
 （.github/ISSUE_TEMPLATE/research-request.yml，blank issue 已關閉）。
+
+## 用手機存 Instagram 貼文
+在 iPhone 的 Safari 打開貼文，按右下角的「存」，照片、文字、作者、日期就進你自己的
+雲端資料庫，agent 直接從那裡讀。用的是手機自己的網路和你平常的登入，不用電腦。
+安裝和限制見 `docs/PHONE_NODE.md`。
 
 ## 使用
 開新研究（產生 run scaffold、展開查詢、平台路由、報告模板）：
