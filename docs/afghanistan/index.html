@@ -1187,6 +1187,8 @@ idpDunhuang:['IDP: Dunhuang timeline','','https://idp.bl.uk/learn/dunhuang/dunhu
 idpKabul:['IDP: Remembering Aurel Stein, died Kabul 1943','','https://idp.bl.uk/blog/remembering-aurel-stein-died-26-october-1943-in-kabul/'],
 iranicaStein:['Encyclopaedia Iranica: Stein','','https://www.iranicaonline.org/articles/stein-marc-aurel/'],
 lonelyStein:['Lonely Planet: European Cemetery','','https://www.Lonelyplanet.com/points-of-interest/european-cemetery/1107711'],
+idpStein:['IDP: Aurel Stein','','https://idp.bl.uk/blog/remembering-aurel-stein-died-26-october-1943-in-kabul/'],
+meconopsis:['Meconopsis・小紅書拜謁斯坦因墓','2024','x:6b07af1b000000002b018883'],
 hk01Wang:['HK01 敦煌遺書王圓籙爭議','2020','https://www.hk01.com/%E8%97%9D%E6%96%87/564972/%E6%95%A6%E7%85%8C%E9%81%BA%E6%9B%B8-%E5%8D%83%E5%8F%A4%E7%BD%B5%E5%90%8D%E6%83%B9%E7%88%AD%E8%AD%B0-%E9%81%93%E5%A3%AB%E8%B2%A9%E8%B3%A3%E5%9C%8B%E5%AF%B6%E5%8F%AA%E7%82%99%E7%82%BA%E4%BF%9D%E8%AD%B7%E6%9B%B4%E5%A4%9A%E6%96%87%E7%89%A9'],
 jin:['锦','2026-06-15','x:6a2f6c310000000017008494:ABboQarakA9ROmH8-I2YdsUzQcGlTgS-fXp7WW7cFfxwc='],
 li1:['袁李星','2026-10-01','x:6abdc2890000000018005f6c:AB_Y8CvgPw73hqMnh-KzrILA7E78fnODC6p_pIAkMmLO0='],
@@ -1410,7 +1412,7 @@ function srcUrl(u,t){
   return u;
 }
 function credit(k){
-  var a=k.split('@'),s=SRC[a[0]],l=LIC[s[3]];
+  var a=k.split('@'),s=SRC[a[0]];if(!s)return '';var l=LIC[s[3]];
   if(!s[2])return '<span class="cr1"><span class="by"><span><bdi>'+s[0]+'</bdi>'+dot()+'<bdi class="dt">'+day(s[1])+'</bdi></span></span></span>';
   return '<span class="cr1"><a class="by" href="'+esc(srcUrl(s[2],a[1]))+'" target="_blank" rel="noopener"><span><bdi>'+tr(s[0])+'</bdi>'+(s[1]?dot()+'<bdi class="dt">'+day(s[1])+'</bdi>':'')+'</span></a>'
     +(l?'<a class="lic" href="https://creativecommons.org/licenses/'+l[1]+'/" target="_blank" rel="noopener">'+l[0]+'</a>':s[3]==='pd'?'<span class="lic">'+lb7('pd')+'</span>':'')+'</span>';
